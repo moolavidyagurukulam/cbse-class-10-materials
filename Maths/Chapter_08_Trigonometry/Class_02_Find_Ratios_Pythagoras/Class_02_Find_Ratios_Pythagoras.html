@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths · Chapter 8 · Class 2: Find Ratios &amp; Pythagoras | MoolaVidya Gurukulam</title>
+<style>
+  :root{
+    --bg:#f1f5f9;
+    --stage:#ffffff;
+    --ink:#182840;
+    --muted:#52657d;
+    --blue:#1d63b8;
+    --orange:#e06d1b;
+    --green:#187a4e;
+    --purple:#7342b8;
+    --red:#c93b2b;
+    --gold:#e59d14;
+    --border:#dbe4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#132033;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    user-select:none;
+  }
+  #topbar{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    border-bottom:1px solid #223552;
+  }
+  .brand-pill{
+    color:#ffd269;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:.06em;
+    margin-right:8px;
+    text-transform:uppercase;
+  }
+  button{
+    font:inherit;
+    font-weight:800;
+    border:0;
+    border-radius:999px;
+    padding:7px 14px;
+    background:#ffffff;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s, background .15s;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.sel{background:#ffb83d;color:#182840}
+
+  #wrap{flex:1;position:relative;overflow:hidden}
+  #stage{
+    position:absolute;
+    width:1280px;
+    height:720px;
+    left:50%;
+    top:50%;
+    background:var(--stage);
+    border-radius:22px;
+    padding:18px 34px 20px;
+    transform-origin:center;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:4px;
+  }
+  #tag{
+    display:inline-block;
+    background:#eef5ff;
+    border:2px solid #bfd7f5;
+    color:var(--blue);
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:.07em;
+    padding:4px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .ch-brand{
+    font-size:13px;
+    font-weight:900;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  h1{
+    margin:2px 0 10px;
+    font-size:38px;
+    line-height:1.12;
+    text-align:center;
+    color:var(--ink);
+  }
+  #body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+    min-height:0;
+  }
+  .progress-bar{
+    position:absolute;
+    left:0;
+    bottom:0;
+    height:6px;
+    background:var(--blue);
+    transition:width .25s ease;
+  }
+  #note{
+    display:none;
+    text-align:center;
+    background:#fff6cc;
+    color:#3a2f00;
+    padding:9px 18px;
+    font-size:18.5px;
+    font-weight:700;
+    border-top:2px solid #f0d775;
+  }
+  #note.show{display:block}
+  #nav{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    color:#fff;
+    font-size:14px;
+  }
+  #pos{min-width:160px;text-align:center;font-weight:800;color:#cbd5e1}
+
+  .rv{transition:opacity .45s ease, transform .6s cubic-bezier(.25,1.25,.45,1);opacity:0;transform:translateY(12px)}
+  .rv.on{opacity:1;transform:none}
+
+  .two{display:flex;gap:24px;align-items:center;justify-content:center}
+  .two>*{flex:1;min-width:0}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+  .box{
+    border-radius:18px;
+    padding:14px 18px;
+    text-align:center;
+    font-size:21px;
+    line-height:1.38;
+    border:2px solid transparent;
+  }
+  .box h3{margin:0 0 6px;font-size:24px}
+  .g{background:#e7f7ed;border-color:#9cd6b5}
+  .y{background:#fff6d6;border-color:#f0ce6e}
+  .p{background:#f2ebfc;border-color:#c6a9ec}
+  .r{background:#fde9e6;border-color:#efaba2}
+  .b{background:#e6f2fc;border-color:#9ec6ec}
+
+  .say{font-size:24px;text-align:center;line-height:1.35;font-weight:700}
+  .answer{
+    font-size:25px;
+    font-weight:900;
+    background:#ffdf78;
+    border:2px solid #dfa218;
+    border-radius:16px;
+    padding:10px 22px;
+    text-align:center;
+    align-self:center;
+  }
+  .warn{
+    font-size:20px;
+    font-weight:800;
+    background:#fde9e6;
+    border:2px solid #e79990;
+    color:#8e2217;
+    border-radius:14px;
+    padding:10px 18px;
+    text-align:center;
+  }
+
+  .svg{width:100%;max-height:340px}
+  svg text{font-size:24px;text-anchor:middle;font-weight:900;fill:#182840}
+  svg text.sm{font-size:19px;fill:#334155}
+  svg text.lbl-p{fill:#c93b2b}
+  svg text.lbl-b{fill:#1d63b8}
+  svg text.lbl-h{fill:#187a4e}
+  .soft{fill:#e6f2fc;stroke:#1d63b8;stroke-width:3.5}
+  .mint{fill:#e7f7ed;stroke:#187a4e;stroke-width:3.5}
+  .amber{fill:#fff6d6;stroke:#d97706;stroke-width:3.5}
+
+  .proof{flex:2.2!important;display:flex;flex-direction:column;gap:8px}
+  .pl{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    background:#f8fafc;
+    border:1px solid var(--border);
+    border-left:8px solid var(--blue);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:21px;
+    font-weight:700;
+  }
+  .pl em{min-width:155px;color:#c0560c;font-weight:900;font-style:normal}
+
+  .q-list{display:flex;flex-direction:column;gap:12px}
+  .q-card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:#f8fafc;
+    border:2px solid var(--border);
+    border-radius:16px;
+    padding:13px 18px;
+    font-size:22px;
+    font-weight:700;
+  }
+  .q-badge{
+    background:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    min-width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    font-size:20px;
+    font-weight:900;
+  }
+  table{border-collapse:collapse;margin:auto;font-size:24px;font-weight:800}
+  td,th{border:3px solid #cbd5e1;padding:10px 24px;text-align:center}
+  th{background:#fff6d6}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;font-weight:900;line-height:1.1}
+  .frac .num{border-bottom:2.5px solid currentColor;padding:0 5px 2px}
+  .frac .den{padding:2px 5px 0}
+  .sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 3px;font-weight:800}
+  .sqrt::before{content:"\221A";font-size:1.15em;line-height:1;margin-right:-1px;padding-top:1px}
+  .sqrt>span{border-top:2.2px solid currentColor;padding:1px 4px 0 3px;display:inline-block}
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <span class="brand-pill">MoolaVidya Gurukulam · Real Knowledge</span>
+  </div>
+  <div id="wrap">
+    <div id="stage">
+      <div class="stage-head">
+        <div id="tag"></div>
+        <div class="ch-brand">CBSE CLASS 10 · CHAPTER 8: TRIGONOMETRY (2025–27 SYLLABUS)</div>
+      </div>
+      <h1 id="title"></h1>
+      <div id="body"></div>
+      <div class="progress-bar" id="prog"></div>
+    </div>
+  </div>
+  <div id="note"></div>
+  <div id="nav">
+    <button id="pv">Back</button>
+    <button id="nx">Next</button>
+    <span id="pos"></span>
+    <button id="rp">Replay Slide</button>
+    <button id="tn">Teacher Script (T)</button>
+    <button id="fs">Full Screen</button>
+  </div>
+
+<script>
+const $ = s => document.querySelector(s);
+const names = [
+  "The 6 Ratios & Ex 8.1",
+  "Find Ratios & Pythagoras",
+  "Standard Angles (Ex 8.2)",
+  "Pythagorean Identities",
+  "Hard Proofs (Ex 8.3)",
+  "100/100 Board Booster"
+];
+
+const D_ALL = [
+  {
+    c: 2,
+    t: "Welcome to Class 2! One Ratio Unlocks All Six!",
+    b: `
+      <div class="grid3">
+        <div class="box b rv" data-s="1">
+          <h3>Step 1: Unpack</h3>
+          Write the given ratio as a fraction (e.g. P/H or B/P) and attach <b>k</b>.
+        </div>
+        <div class="box g rv" data-s="2">
+          <h3>Step 2: Pythagoras</h3>
+          Use <b>H<sup>2</sup> = P<sup>2</sup> + B<sup>2</sup></b> to find the missing 3rd side!
+        </div>
+        <div class="box y rv" data-s="3">
+          <h3>Step 3: Read Off</h3>
+          Read any ratio you want! The <b>k</b> cancels out at the end!
+        </div>
+      </div>
+      <div class="answer rv" data-s="4">One clue + Pythagoras = Full 3-Mark / 5-Mark Mastery!</div>
+    `,
+    n: "Slide 1: Welcome to Class 2 and the 3-step method to unlock all ratios from one given ratio."
+  },
+  {
+    c: 2,
+    t: "Why Do We Multiply by k? (Board Exam Rule!)",
+    b: `
+      <div class="two">
+        <div class="box b rv" data-s="1">
+          <h3>Triangle 1 (k = 1)</h3>
+          Sides: P = <b>3</b>, H = <b>4</b><br>
+          sin A = 3 / 4
+        </div>
+        <div class="box g rv" data-s="2">
+          <h3>Triangle 2 (k = 2)</h3>
+          Sides: P = <b>6</b>, H = <b>8</b><br>
+          sin A = 6 / 8 = <b>3 / 4</b>!
+        </div>
+      </div>
+      <div class="warn rv" data-s="3">
+        A ratio 3 / 4 does NOT mean the sides are literally 3 cm and 4 cm! Writing <b>P = 3k, H = 4k</b> (where k &gt; 0) guarantees full CBSE board marks!
+      </div>
+    `,
+    n: "Slide 2: Why the k-multiplier matters so you never lose marks in CBSE board exams."
+  },
+  {
+    c: 2,
+    t: "NCERT Ex 8.1 Q3: If sin A = 3/4, Find cos A and tan A",
+    b: `
+      <div class="box b" style="padding:9px 16px;font-size:20px">
+        <b>Question:</b> If sin A = 3/4, calculate cos A and tan A.
+      </div>
+      <div class="two">
+        <div class="box y">
+          <svg viewBox="0 0 300 220" class="svg">
+            <polygon points="75,180 250,180 75,45" class="amber"/>
+            <rect x="75" y="164" width="16" height="16" fill="none" stroke="#182840" stroke-width="2.5"/>
+            <text x="75" y="32">C</text><text x="58" y="194">B</text><text x="268" y="194">A</text>
+            <text x="38" y="118" class="sm lbl-p">P = 3k</text>
+            <text x="162" y="205" class="sm lbl-b">B = <tspan class="sm">&#8730;7 k</tspan></text>
+            <text x="186" y="102" class="sm lbl-h">H = 4k</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="pl rv" data-s="1"><em>1. Given</em> sin A = P / H = 3 / 4 &rarr; <b>P = 3k, H = 4k</b></div>
+          <div class="pl rv" data-s="2"><em>2. Pythagoras</em> (4k)<sup>2</sup> = (3k)<sup>2</sup> + B<sup>2</sup> &rarr; 16k<sup>2</sup> &minus; 9k<sup>2</sup> = B<sup>2</sup></div>
+          <div class="pl rv" data-s="3"><em>3. Base B</em> B<sup>2</sup> = 7k<sup>2</sup> &rarr; <b>B = <span class="sqrt"><span>7</span></span> k</b></div>
+          <div class="pl rv" data-s="4"><em>4. Ratios</em> cos A = B/H = <b><span class="sqrt"><span>7</span></span> / 4</b>, &nbsp; tan A = P/B = <b>3 / <span class="sqrt"><span>7</span></span></b></div>
+        </div>
+      </div>
+    `,
+    n: "Slide 3: Full step-by-step solution of NCERT Ex 8.1 Q3."
+  },
+  {
+    c: 2,
+    t: "NCERT Ex 8.1 Q4: Given 15 cot A = 8, Find sin A and sec A",
+    b: `
+      <div class="box b" style="padding:9px 16px;font-size:20px">
+        <b>Question:</b> Given 15 cot A = 8, find sin A and sec A.
+      </div>
+      <div class="two">
+        <div class="box g">
+          <svg viewBox="0 0 300 220" class="svg">
+            <polygon points="75,180 250,180 75,45" class="mint"/>
+            <rect x="75" y="164" width="16" height="16" fill="none" stroke="#182840" stroke-width="2.5"/>
+            <text x="75" y="32">C</text><text x="58" y="194">B</text><text x="268" y="194">A</text>
+            <text x="36" y="118" class="sm lbl-p">P = 15k</text>
+            <text x="162" y="205" class="sm lbl-b">B = 8k</text>
+            <text x="188" y="102" class="sm lbl-h">H = 17k</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="pl rv" data-s="1"><em>1. Isolate cot A</em> 15 cot A = 8 &rarr; <b>cot A = 8 / 15 = B / P</b></div>
+          <div class="pl rv" data-s="2"><em>2. Assign k</em> B = 8k, &nbsp; P = 15k</div>
+          <div class="pl rv" data-s="3"><em>3. Pythagoras</em> H<sup>2</sup> = (15k)<sup>2</sup> + (8k)<sup>2</sup> = 225k<sup>2</sup> + 64k<sup>2</sup> = 289k<sup>2</sup> &rarr; <b>H = 17k</b></div>
+          <div class="pl rv" data-s="4"><em>4. Answers</em> sin A = P/H = <b>15 / 17</b>, &nbsp; sec A = H/B = <b>17 / 8</b></div>
+        </div>
+      </div>
+    `,
+    n: "Slide 4: Full step-by-step solution of NCERT Ex 8.1 Q4."
+  },
+  {
+    c: 2,
+    t: "NCERT Ex 8.1 Q7: The Identity Shortcut!",
+    b: `
+      <div class="box b" style="padding:9px 16px;font-size:20px">
+        <b>Question:</b> If cot &theta; = 7/8, evaluate: (i) <span class="frac"><span class="num">(1 + sin &theta;)(1 &minus; sin &theta;)</span><span class="den">(1 + cos &theta;)(1 &minus; cos &theta;)</span></span> &nbsp;&nbsp; (ii) cot<sup>2</sup> &theta;
+      </div>
+      <div class="proof">
+        <div class="pl rv" data-s="1"><em>1. Formula</em> Use <b>(a + b)(a &minus; b) = a<sup>2</sup> &minus; b<sup>2</sup></b> in both numerator &amp; denominator!</div>
+        <div class="pl rv" data-s="2"><em>2. Simplify</em> <span class="frac"><span class="num">1 &minus; sin<sup>2</sup> &theta;</span><span class="den">1 &minus; cos<sup>2</sup> &theta;</span></span> = <span class="frac"><span class="num">cos<sup>2</sup> &theta;</span><span class="den">sin<sup>2</sup> &theta;</span></span> = (cos &theta; / sin &theta;)<sup>2</sup> = <b>cot<sup>2</sup> &theta;</b></div>
+        <div class="pl rv" data-s="3"><em>3. Substitute</em> cot<sup>2</sup> &theta; = (7 / 8)<sup>2</sup> = <b>49 / 64</b> (Same answer for both parts! Zero messy roots!)</div>
+        <div class="pl rv" data-s="4"><em>4. Check Via Sides</em> P = 8k, B = 7k, H = <span class="sqrt"><span>113</span></span> k &rarr; (1 &minus; 64/113) / (1 &minus; 49/113) = 49 / 64!</div>
+      </div>
+    `,
+    n: "Slide 5: Full solution of NCERT Ex 8.1 Q7 using both the shortcut and direct substitution."
+  },
+  {
+    c: 2,
+    t: "NCERT Ex 8.1 Q8: Check LHS = RHS With 3 cot A = 4",
+    b: `
+      <div class="box b" style="padding:9px 16px;font-size:20px">
+        <b>Question:</b> If 3 cot A = 4, check whether <span class="frac"><span class="num">1 &minus; tan<sup>2</sup> A</span><span class="den">1 + tan<sup>2</sup> A</span></span> = cos<sup>2</sup> A &minus; sin<sup>2</sup> A or not.
+      </div>
+      <div class="proof">
+        <div class="pl rv" data-s="1"><em>1. Sides</em> cot A = 4/3 &rarr; B = 4k, P = 3k &rarr; H = <span class="sqrt"><span>16k<sup>2</sup> + 9k<sup>2</sup></span></span> = <b>5k</b></div>
+        <div class="pl rv" data-s="2"><em>2. Ratios</em> tan A = <b>3/4</b>, &nbsp; sin A = <b>3/5</b>, &nbsp; cos A = <b>4/5</b></div>
+        <div class="pl rv" data-s="3"><em>3. LHS</em> <span class="frac"><span class="num">1 &minus; (3/4)<sup>2</sup></span><span class="den">1 + (3/4)<sup>2</sup></span></span> = <span class="frac"><span class="num">1 &minus; 9/16</span><span class="den">1 + 9/16</span></span> = <span class="frac"><span class="num">7/16</span><span class="den">25/16</span></span> = <b>7 / 25</b></div>
+        <div class="pl rv" data-s="4"><em>4. RHS</em> (4/5)<sup>2</sup> &minus; (3/5)<sup>2</sup> = 16/25 &minus; 9/25 = <b>7 / 25</b> &rarr; <b>YES, LHS = RHS!</b></div>
+      </div>
+    `,
+    n: "Slide 6: Full step-by-step verification of NCERT Ex 8.1 Q8."
+  },
+  {
+    c: 2,
+    t: "HOTS! NCERT Ex 8.1 Q10: PR + QR = 25, PQ = 5",
+    b: `
+      <div class="box b" style="padding:9px 16px;font-size:20px">
+        <b>Question:</b> In &Delta;PQR, right-angled at Q, PR + QR = 25 cm and PQ = 5 cm. Determine sin P, cos P, and tan P.
+      </div>
+      <div class="two">
+        <div class="box p">
+          <svg viewBox="0 0 300 220" class="svg">
+            <polygon points="75,180 245,180 75,45" class="soft"/>
+            <rect x="75" y="164" width="16" height="16" fill="none" stroke="#182840" stroke-width="2.5"/>
+            <text x="75" y="32">P</text><text x="58" y="194">Q</text><text x="262" y="194">R</text>
+            <text x="36" y="118" class="sm">5 cm</text>
+            <text x="160" y="205" class="sm lbl-p">x = 12 cm</text>
+            <text x="195" y="100" class="sm lbl-h">25&minus;x = 13</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="pl rv" data-s="1"><em>1. Let QR = x</em> Then PR = <b>25 &minus; x</b></div>
+          <div class="pl rv" data-s="2"><em>2. Pythagoras</em> (25 &minus; x)<sup>2</sup> = 5<sup>2</sup> + x<sup>2</sup> &rarr; 625 &minus; 50x + x<sup>2</sup> = 25 + x<sup>2</sup></div>
+          <div class="pl rv" data-s="3"><em>3. Solve for x</em> 625 &minus; 25 = 50x &rarr; 600 = 50x &rarr; <b>x = 12 cm = QR</b>, <b>PR = 13 cm</b></div>
+          <div class="pl rv" data-s="4"><em>4. Ratios at P</em> sin P = <b>12/13</b>, &nbsp; cos P = <b>5/13</b>, &nbsp; tan P = <b>12/5</b></div>
+        </div>
+      </div>
+    `,
+    n: "Slide 7: Full step-by-step solution of HOTS NCERT Ex 8.1 Q10."
+  },
+  {
+    c: 2,
+    t: "5-Second Speed-Builder: Pythagorean Triplets",
+    b: `
+      <table>
+        <tr><th>Triplet (P, B, H)</th><th>Quick Check</th><th>Where It Appears</th></tr>
+        <tr class="rv" data-s="1"><td><b>3, 4, 5</b> (and 6, 8, 10)</td><td>9 + 16 = 25</td><td>MCQs &amp; Warm-ups</td></tr>
+        <tr class="rv" data-s="2"><td><b>5, 12, 13</b></td><td>25 + 144 = 169</td><td>Ex 8.1 Q2 &amp; Q10</td></tr>
+        <tr class="rv" data-s="3"><td><b>8, 15, 17</b></td><td>64 + 225 = 289</td><td>Ex 8.1 Q4 (15 cot A = 8)</td></tr>
+        <tr class="rv" data-s="4"><td><b>7, 24, 25</b></td><td>49 + 576 = 625</td><td>Ex 8.1 Q1</td></tr>
+        <tr class="rv" data-s="5"><td><b>20, 21, 29</b></td><td>400 + 441 = 841</td><td>Board HOTS MCQs</td></tr>
+      </table>
+    `,
+    n: "Slide 8: Five must-know Pythagorean triplets for 5-second MCQ checking."
+  },
+  {
+    c: 2,
+    t: "NCERT Ex 8.1 Q11: True or False Concept Traps",
+    b: `
+      <div class="q-list">
+        <div class="q-card rv" data-s="1">
+          <div class="q-badge">1</div>
+          <div>"The value of tan A is always less than 1." &rarr; <b>FALSE!</b> In a 12-5-13 triangle, tan A = 12/5 = 2.4 &gt; 1!</div>
+        </div>
+        <div class="q-card rv" data-s="2">
+          <div class="q-badge">2</div>
+          <div>"sec A = 12/5 for some value of angle A." &rarr; <b>TRUE!</b> sec A = H/B, and H &gt; B (12 &gt; 5) is completely valid!</div>
+        </div>
+        <div class="q-card rv" data-s="3">
+          <div class="q-badge">3</div>
+          <div>"cos A is the abbreviation used for the cosecant of angle A." &rarr; <b>FALSE!</b> cos A = cosine; cosec A = cosecant!</div>
+        </div>
+      </div>
+    `,
+    n: "Slide 9: NCERT Ex 8.1 Q11 True or False concept traps."
+  },
+  {
+    c: 2,
+    t: "Your Turn! Pause and Solve All 3 Questions",
+    b: `
+      <div class="q-list">
+        <div class="q-card">
+          <div class="q-badge">Q1</div>
+          <div>Given <b>sec &theta; = 13 / 12</b>, calculate <b>sin &theta;</b>, <b>cos &theta;</b>, and <b>tan &theta;</b>.</div>
+        </div>
+        <div class="q-card">
+          <div class="q-badge">Q2</div>
+          <div>In &Delta;ABC, right-angled at B, if <b>tan A = 1 / <span class="sqrt"><span>3</span></span></b>, find the value of <b>sin A cos C + cos A sin C</b>.</div>
+        </div>
+        <div class="q-card">
+          <div class="q-badge">Q3</div>
+          <div><b>HOTS:</b> In &Delta;ABC, right-angled at B, <b>AC &minus; BC = 1 cm</b> and <b>AB = 7 cm</b>. Find <b>sin A + cos A</b>.</div>
+        </div>
+      </div>
+      <div class="box y" style="font-size:21px"><b>Pause the video!</b> Use the k-multiplier and show every step of Pythagoras!</div>
+    `,
+    n: "Slide 10: Your Turn practice questions for Class 2."
+  },
+  {
+    c: 2,
+    t: "Your Turn Solutions: Q1 &amp; Q2 (Step-by-Step)",
+    b: `
+      <div class="two">
+        <div class="proof">
+          <div class="box b" style="font-size:19px;padding:8px"><b>Solution Q1:</b> sec &theta; = 13 / 12 = H / B</div>
+          <div class="pl rv" data-s="1"><em>Sides</em> H = 13k, B = 12k</div>
+          <div class="pl rv" data-s="2"><em>Pythagoras</em> P<sup>2</sup> = 169k<sup>2</sup> &minus; 144k<sup>2</sup> = 25k<sup>2</sup> &rarr; <b>P = 5k</b></div>
+          <div class="pl rv" data-s="3"><em>Answers</em> sin &theta; = <b>5/13</b>, cos &theta; = <b>12/13</b>, tan &theta; = <b>5/12</b></div>
+        </div>
+        <div class="proof">
+          <div class="box g" style="font-size:19px;padding:8px"><b>Solution Q2:</b> tan A = 1 / <span class="sqrt"><span>3</span></span> (Ex 8.1 Q9)</div>
+          <div class="pl rv" data-s="4"><em>Sides</em> BC = 1k, AB = <span class="sqrt"><span>3</span></span>k &rarr; AC = <span class="sqrt"><span>1k<sup>2</sup>+3k<sup>2</sup></span></span> = <b>2k</b></div>
+          <div class="pl rv" data-s="5"><em>At A &amp; C</em> sin A = 1/2, cos A = <span class="sqrt"><span>3</span></span>/2; cos C = 1/2, sin C = <span class="sqrt"><span>3</span></span>/2</div>
+          <div class="pl rv" data-s="6"><em>Sum</em> (1/2)(1/2) + (<span class="sqrt"><span>3</span></span>/2)(<span class="sqrt"><span>3</span></span>/2) = 1/4 + 3/4 = <b>1</b></div>
+        </div>
+      </div>
+    `,
+    n: "Slide 11: Full step-by-step solutions for Your Turn Q1 and Q2."
+  },
+  {
+    c: 2,
+    t: "Your Turn Solution Q3 (HOTS) &amp; Class 2 Wrap-Up!",
+    b: `
+      <div class="two">
+        <div class="box p">
+          <svg viewBox="0 0 300 220" class="svg">
+            <polygon points="75,180 245,180 75,45" class="amber"/>
+            <rect x="75" y="164" width="16" height="16" fill="none" stroke="#182840" stroke-width="2.5"/>
+            <text x="75" y="32">A</text><text x="58" y="194">B</text><text x="262" y="194">C</text>
+            <text x="36" y="118" class="sm">7 cm</text>
+            <text x="160" y="205" class="sm lbl-p">x = 24 cm</text>
+            <text x="195" y="100" class="sm lbl-h">x+1 = 25</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="pl rv" data-s="1"><em>1. Let BC = x</em> Then AC = <b>x + 1</b></div>
+          <div class="pl rv" data-s="2"><em>2. Pythagoras</em> (x + 1)<sup>2</sup> = 7<sup>2</sup> + x<sup>2</sup> &rarr; x<sup>2</sup> + 2x + 1 = 49 + x<sup>2</sup></div>
+          <div class="pl rv" data-s="3"><em>3. Solve</em> 2x = 48 &rarr; <b>BC = 24 cm</b>, <b>AC = 25 cm</b></div>
+          <div class="pl rv" data-s="4"><em>4. Sum</em> sin A + cos A = 24/25 + 7/25 = <b>31 / 25</b></div>
+        </div>
+      </div>
+      <div class="answer rv" data-s="5">Brilliant! Next in Class 3: Memorise the 0&deg;–90&deg; Trig Table in 10 seconds!</div>
+    `,
+    n: "Slide 12: Full step-by-step solution for Your Turn Q3 HOTS and Class 2 wrap-up."
+  }
+];
+const D = D_ALL.filter(d => d.c === 2);
+let i = 0, step = 0, max = 0;
+
+function show(n, s = 0){
+  i = Math.max(0, Math.min(D.length - 1, n));
+  const d = D[i];
+  $('#tag').textContent = `CLASS ${d.c} · ${names[d.c - 1]}`;
+  $('#title').innerHTML = d.t;
+  $('#body').innerHTML = d.b;
+  $('#note').textContent = 'Teacher Script: ' + d.n;
+  $('#prog').style.width = (((i + 1) / D.length) * 100) + '%';
+  max = Math.max(0, ...[...document.querySelectorAll('#body [data-s]')].map(e => +e.dataset.s));
+  step = s < 0 ? max : s;
+  $('#stage').offsetWidth;
+  apply();
+  document.querySelectorAll('#topbar [data-c]').forEach(b => b.classList.toggle('sel', +b.dataset.c === d.c));
+}
+
+function apply(){
+  document.querySelectorAll('#body [data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s <= step));
+  $('#pos').textContent = `Slide ${i + 1}/${D.length} · Step ${step}/${max}`;
+}
+
+const next = () => { if(step < max){ step++; apply(); } else if(i < D.length - 1) show(i + 1); };
+const prev = () => { if(step > 0){ step--; apply(); } else if(i > 0) show(i - 1, -1); };
+
+function fit(){
+  const w = $('#wrap');
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(w.clientWidth / 1296, w.clientHeight / 736)})`;
+}
+
+names.forEach((n, k) => {
+  if(k + 1 !== 2) return;
+  const b = document.createElement('button');
+  b.dataset.c = k + 1;
+  b.textContent = `${k + 1}. ${n}`;
+  b.onclick = () => { show(0); b.blur(); };
+  $('#topbar').append(b);
+});
+
+$('#nx').onclick = next;
+$('#pv').onclick = prev;
+$('#rp').onclick = () => show(i);
+$('#tn').onclick = () => { $('#note').classList.toggle('show'); fit(); };
+$('#fs').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
+$('#stage').onclick = next;
+
+addEventListener('keydown', e => {
+  if(['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft', 'PageUp'].includes(e.key)) prev();
+  else if(e.key.toLowerCase() === 't') $('#tn').click();
+});
+addEventListener('resize', fit);
+fit();
+show(0);
+</script>
+<!-- MVG-FIT-START: size-up + overflow guard (injected enhancement) -->
+<style id="mvg-bump">
+ :root{--muted:#334155 !important}
+ .why{color:#1e293b !important}
+ h1{font-size:38px !important;margin:2px 0 13px !important}
+ .box{font-size:24px !important}
+ .say{font-size:27px !important}
+ .pl{font-size:23px !important;padding:11px 18px !important}
+ .pl em{min-width:150px !important;font-size:22px !important}
+ .pl .why{font-size:21px !important}
+ .svg{max-height:480px !important}
+ #body{gap:16px !important}
+</style>
+<script>
+(function(){
+  function fitSvgs(bd){
+    bd.querySelectorAll('svg').forEach(function(svg){
+      var vb=svg.getAttribute('viewBox');
+      if(!vb) return;
+      var parts=vb.trim().split(/[\s,]+/).map(Number);
+      if(parts.length!==4||parts.some(isNaN)) return;
+      if(!svg.dataset.origVb) svg.dataset.origVb=vb;
+      else parts=svg.dataset.origVb.trim().split(/[\s,]+/).map(Number);
+      try{
+        var bb=svg.getBBox();
+        if(!bb||bb.width<=0||bb.height<=0) return;
+        var pad=10;
+        var nx=Math.min(parts[0], Math.floor(bb.x-pad));
+        var ny=Math.min(parts[1], Math.floor(bb.y-pad));
+        var nr=Math.max(parts[0]+parts[2], Math.ceil(bb.x+bb.width+pad));
+        var nb=Math.max(parts[1]+parts[3], Math.ceil(bb.y+bb.height+pad));
+        svg.setAttribute('viewBox', nx+' '+ny+' '+(nr-nx)+' '+(nb-ny));
+      }catch(e){}
+    });
+  }
+  function fit(){
+    var bd=document.getElementById('body'); if(!bd||!bd.children.length) return;
+    fitSvgs(bd);
+    bd.style.transformOrigin='top center';
+    bd.style.transform='none';
+    var sy=(bd.clientHeight-16)/Math.max(bd.scrollHeight,1);
+    var sx=(bd.clientWidth-16)/Math.max(bd.scrollWidth,1);
+    var sc=Math.min(1,sx,sy);
+    var tgt=(sc<1)?('scale('+sc.toFixed(4)+')'):'none';
+    if(bd.style.transform!==tgt) bd.style.transform=tgt;
+  }
+  window.__mvgFit=fit;
+  function init(){
+    var bd=document.getElementById('body'); if(!bd) return;
+    var rafId=0;
+    try{
+      new MutationObserver(function(){
+        cancelAnimationFrame(rafId);
+        rafId=requestAnimationFrame(fit);
+      }).observe(bd,{childList:true,subtree:true,attributeFilter:['class']});
+    }catch(e){}
+    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- MVG-FIT-END -->
+<!-- MVG-MIDROLL-START -->
+<style id="mvg-midroll-css">
+  .mr-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;width:100%;height:100%;align-items:stretch}
+  .mr-card{border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .mr-p{background:#ecfdf5;border:3px solid #10b981}
+  .mr-l{background:#fff1f2;border:3px solid #f43f5e}
+  .mr-s{background:linear-gradient(165deg,#fffbeb 0%,#e0f2fe 100%);border:3px solid #0284c7;box-shadow:0 8px 22px rgba(2,132,199,.14)}
+  .mr-ct{font-size:23px;font-weight:900;line-height:1.15}
+  .mr-p .mr-ct{color:#065f46}
+  .mr-l .mr-ct{color:#9f1239}
+  .mr-s .mr-ct{color:#0c4a6e}
+  .mr-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .mr-tag{border-radius:12px;padding:9px 10px;font-size:18px;font-weight:900}
+  .mr-tg{background:#d1fae5;border:2px solid #059669;color:#065f46}
+  .mr-tr{background:#ffe4e6;border:2px solid #e11d48;color:#9f1239}
+  .mr-chips{display:flex;gap:8px;width:100%}
+  .mr-cu,.mr-cc{flex:1;border-radius:12px;padding:8px 6px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mr-cu{background:#ffffff;border:2px solid #0284c7;color:#0369a1}
+  .mr-cc{background:#fef3c7;border:2px solid #d97706;color:#92400e}
+  .mr-cta{width:100%;background:#0284c7;color:#fff;border-radius:12px;padding:9px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mr-bob{animation:mrBob 2.6s ease-in-out infinite}
+  .mr-pop{animation:mrPop 2s ease-in-out infinite}
+  .mr-tilt{animation:mrTilt 2.4s ease-in-out infinite;transform-origin:center}
+  .mr-st1{animation:mrSteam 1.8s ease-in-out infinite}
+  .mr-st2{animation:mrSteam 1.8s ease-in-out .5s infinite}
+  .mr-tw{animation:mrTw 1.5s ease-in-out infinite;transform-origin:center}
+  .mr-ar{animation:mrAr 1.4s ease-in-out infinite}
+  @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes mrPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.08) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+  @keyframes mrTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  @keyframes mrSteam{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+  @keyframes mrTw{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  @keyframes mrAr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+</style>
+<script>
+(function(){
+  if (typeof D === 'undefined' || !Array.isArray(D) || !D.length) return;
+  if (D.some(function(x){ return x && x._mvgMidRoll; })) return;
+  var mid = Math.floor(D.length / 2);
+  var bodyHtml =
+    '<div class="mr-grid">' +
+      '<div class="mr-card mr-p">' +
+        '<div class="mr-ct">PRACTICE &amp; FREE NOTES</div>' +
+        '<svg class="mr-bob" width="145" height="145" viewBox="0 0 160 160">' +
+          '<rect x="30" y="24" width="88" height="112" rx="14" fill="#fff" stroke="#059669" stroke-width="5"/>' +
+          '<rect x="30" y="24" width="22" height="112" rx="8" fill="#10b981"/>' +
+          '<line x1="64" y1="54" x2="104" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="76" x2="104" y2="76" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="98" x2="94" y2="98" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<g class="mr-tilt"><rect x="96" y="64" width="18" height="58" rx="4" transform="rotate(32 105 93)" fill="#fbbf24" stroke="#92400e" stroke-width="3.5"/><polygon points="82,118 96,126 80,136" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g>' +
+          '<polygon class="mr-tw" points="132,30 136,40 146,44 136,48 132,58 128,48 118,44 128,40" fill="#f59e0b"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tg">Re-Try Examples</div><div class="mr-tag mr-tg">Free PDF in Description</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-l">' +
+        '<div class="mr-ct">LIKE, SUBSCRIBE &amp; SHARE</div>' +
+        '<svg class="mr-pop" width="150" height="150" viewBox="0 0 160 160">' +
+          '<circle cx="80" cy="84" r="56" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>' +
+          '<path d="M54 78 L54 114 L40 114 L40 78 Z" fill="#e11d48"/>' +
+          '<path d="M58 78 L72 48 C75 41 85 43 85 52 L83 68 L108 68 C116 68 120 75 117 83 L111 106 C109 112 104 115 97 115 L58 115 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path class="mr-tw" d="M122 36 C122 29 131 27 135 33 C139 27 148 29 148 36 C148 45 135 54 135 54 C135 54 122 45 122 36 Z" fill="#f43f5e"/>' +
+          '<circle cx="38" cy="44" r="18" fill="#ef4444" stroke="#fff" stroke-width="3"/>' +
+          '<path d="M38 34 C33 34 30 38 30 43 L30 49 L27 52 L49 52 L46 49 L46 43 C46 38 43 34 38 34 Z" fill="#fff"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tr">Tap Like &amp; Bell</div><div class="mr-tag mr-tr">Share With Friends</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-s">' +
+        '<div class="mr-ct">SUPPORT REAL KNOWLEDGE</div>' +
+        '<svg width="150" height="150" viewBox="0 0 170 170">' +
+          '<path class="mr-st1" d="M64 46 C58 34 72 28 66 16" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="mr-st2" d="M88 44 C82 32 96 26 90 14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 58 L112 58 L104 118 C102 130 92 136 76 136 C60 136 50 130 48 118 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<path d="M111 68 C130 68 134 98 109 102" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="64" cy="86" r="4.5" fill="#78350f"/><circle cx="88" cy="86" r="4.5" fill="#78350f"/>' +
+          '<path d="M66 99 Q76 109 86 99" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="mr-pop"><circle cx="132" cy="120" r="24" fill="#0284c7" stroke="#fff" stroke-width="3.5"/><text x="132" y="127" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">UPI</text></g>' +
+        '</svg>' +
+        '<div class="mr-chips"><div class="mr-cu">UPI LINK</div><div class="mr-cc">BUY ME A COFFEE</div></div>' +
+        '<div class="mr-cta"><span>LINKS IN DESCRIPTION BELOW</span><svg class="mr-ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>' +
+      '</div>' +
+    '</div>';
+  D.splice(mid, 0, {
+    _mvgMidRoll: true,
+    c: D[0].c,
+    t: 'Pause &amp; Practice Time!',
+    b: bodyHtml,
+    n: 'Quick pause right here! Take a moment to practice the examples we just solved, and remember, all free study materials and practice sheets for this class are linked in the description below! If you are enjoying this video, please tap Like, Subscribe to Real Knowledge, and Share it with your friends and classmates. Alright, let us jump right back into the next part!'
+  });
+  if (typeof show === 'function') show(0);
+})();
+</script>
+<!-- MVG-MIDROLL-END -->
+</body>
+</html>

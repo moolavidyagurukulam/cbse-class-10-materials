@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths · Chapter 9 · Class 5: 100/100 Board Booster | MoolaVidya Gurukulam</title>
+<style>
+  :root{
+    --bg:#f1f5f9;
+    --stage:#ffffff;
+    --ink:#182840;
+    --muted:#52657d;
+    --blue:#1d63b8;
+    --orange:#e06d1b;
+    --green:#187a4e;
+    --purple:#7342b8;
+    --red:#c93b2b;
+    --gold:#e59d14;
+    --border:#dbe4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#132033;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    user-select:none;
+  }
+  #topbar{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    border-bottom:1px solid #223552;
+  }
+  .brand-pill{
+    color:#ffd269;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:.06em;
+    margin-right:8px;
+    text-transform:uppercase;
+  }
+  button{
+    font:inherit;
+    font-weight:800;
+    border:0;
+    border-radius:999px;
+    padding:7px 14px;
+    background:#ffffff;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s, background .15s;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.sel{background:#ffb83d;color:#182840}
+
+  #wrap{flex:1;position:relative;overflow:hidden}
+  #stage{
+    position:absolute;
+    width:1280px;
+    height:720px;
+    left:50%;
+    top:50%;
+    background:var(--stage);
+    border-radius:22px;
+    padding:20px 46px 24px;
+    transform-origin:center;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:4px;
+  }
+  #tag{
+    display:inline-block;
+    background:#eef5ff;
+    border:2px solid #bfd7f5;
+    color:var(--blue);
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:.07em;
+    padding:4px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .ch-brand{
+    font-size:13px;
+    font-weight:900;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  h1{
+    margin:2px 0 10px;
+    font-size:35px;
+    line-height:1.12;
+    text-align:center;
+    color:var(--ink);
+  }
+  #body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+    min-height:0;
+  }
+  .progress-bar{
+    position:absolute;
+    left:0;
+    bottom:0;
+    height:6px;
+    background:var(--blue);
+    transition:width .25s ease;
+  }
+
+  #note{
+    display:none;
+    text-align:center;
+    background:#fff6cc;
+    color:#3a2f00;
+    padding:9px 18px;
+    font-size:16px;
+    font-weight:700;
+    border-top:2px solid #f0d775;
+  }
+  #note.show{display:block}
+  #nav{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    color:#fff;
+    font-size:14px;
+  }
+  #pos{min-width:160px;text-align:center;font-weight:800;color:#cbd5e1}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease, transform .65s cubic-bezier(.25,1.25,.45,1)}
+  .rv.on{opacity:1;transform:none}
+
+  .two{display:flex;gap:24px;align-items:center;justify-content:center}
+  .two>*{flex:1;min-width:0}
+  .center{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+  .box{
+    border-radius:18px;
+    padding:14px 18px;
+    text-align:center;
+    font-size:20px;
+    line-height:1.36;
+    border:2px solid transparent;
+  }
+  .box h3{margin:0 0 6px;font-size:23px}
+  .g{background:#e7f7ed;border-color:#9cd6b5}
+  .y{background:#fff6d6;border-color:#f0ce6e}
+  .p{background:#f2ebfc;border-color:#c6a9ec}
+  .r{background:#fde9e6;border-color:#efaba2}
+  .b{background:#e6f2fc;border-color:#9ec6ec}
+
+  .answer{
+    font-size:25px;
+    font-weight:900;
+    background:#ffdf78;
+    border:2px solid #dfa218;
+    border-radius:16px;
+    padding:8px 22px;
+    text-align:center;
+    align-self:center;
+  }
+  .warn{
+    font-size:20px;
+    font-weight:800;
+    background:#fde9e6;
+    border:2px solid #e79990;
+    color:#8e2217;
+    border-radius:14px;
+    padding:9px 16px;
+    text-align:center;
+  }
+
+  .svg{width:100%;max-height:350px}
+  svg text{font-size:22px;text-anchor:middle;font-weight:900;fill:#182840}
+  svg text.sm{font-size:17px;fill:#475569}
+  svg text.or{fill:#e06d1b}
+  svg text.bl{fill:#1d63b8}
+  svg text.gr{fill:#187a4e}
+  svg text.rd{fill:#c93b2b}
+  svg text.pu{fill:#7342b8}
+  .soft{fill:#e6f2fc;stroke:#1d63b8;stroke-width:3}
+  .hot{fill:#ffe8a3;stroke:#d59600;stroke-width:3}
+  .mint{fill:#e7f7ed;stroke:#187a4e;stroke-width:3}
+  .purp{fill:#f2ebfc;stroke:#7342b8;stroke-width:3}
+  .dash{stroke:#64748b;stroke-width:2.5;stroke-dasharray:7,5;fill:none}
+  .line{stroke:#182840;stroke-width:3;fill:none}
+
+  .quiz{display:flex;flex-direction:column;gap:10px}
+  .q{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:#f8fafc;
+    border:2px solid var(--border);
+    border-radius:16px;
+    padding:10px 16px;
+    font-size:20px;
+    font-weight:700;
+    min-height:66px;
+  }
+  .q>b{
+    background:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    min-width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    font-size:20px;
+  }
+  .q span{flex:1}
+  .hint{text-align:center;color:var(--muted);font-size:18px;font-weight:800}
+
+  .proof{flex:1.8!important;display:flex;flex-direction:column;gap:8px}
+  .pl{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    background:#f8fafc;
+    border:1px solid var(--border);
+    border-left:8px solid var(--blue);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:20px;
+    font-weight:700;
+    line-height:1.36;
+  }
+  .pl em{min-width:165px;color:#c0560c;font-weight:900;font-style:normal}
+
+  .sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px;font-weight:900}
+  .sqrt::before{content:"\221A";font-size:1.12em;line-height:1;margin-right:-1px;padding-top:1px}
+  .sqrt>span{border-top:2.2px solid currentColor;padding:1px 4px 0 3px;display:inline-block}
+
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;font-size:.9em;line-height:1.05}
+  .frac>span:first-child{border-bottom:2.2px solid currentColor;padding:0 5px 2px}
+  .frac>span:last-child{padding:2px 5px 0}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="brand-pill">MoolaVidya Gurukulam · Class 10 Maths</span>
+</div>
+<div id="wrap">
+  <div id="stage">
+    <div class="stage-head">
+      <div id="tag"></div>
+      <div class="ch-brand">REAL KNOWLEDGE · CH 9 · APPLICATIONS OF TRIGONOMETRY</div>
+    </div>
+    <h1 id="title"></h1>
+    <div id="body"></div>
+    <div class="progress-bar" id="prog"></div>
+  </div>
+</div>
+<div id="note"></div>
+<div id="nav">
+  <button id="pv">&#9664; Prev</button>
+  <button id="nx">Next &#9654;</button>
+  <span id="pos"></span>
+  <button id="rp">&#8635; Replay</button>
+  <button id="tn">Teacher Script (T)</button>
+  <button id="fs">&#9974; Fullscreen</button>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const names = ['Elevation & Depression', 'Single Triangle Models', '2 Triangles: Same Side & Road', 'Depression & Moving Objects', '100/100 Board Booster'];
+
+const D = [
+  {
+    c: 5,
+    t: "Welcome to Class 5! Chapter 9 Master Formula Map",
+    b: `
+      <div class="grid2">
+        <div class="box b rv" data-s="1"><h3>1. Single Triangle</h3>Pick <b>tan</b> (P/B), <b>sin</b> (P/H), or <b>cos</b> (B/H). Always rationalise <span class="sqrt"><span>3</span></span>!</div>
+        <div class="box y rv" data-s="2"><h3>2. Stacked / Same Side (2&Delta;)</h3>Write <b>tan &theta;</b> and <b>tan &phi;</b> with shared base <b>x</b>. Subtract or use conjugate (<span class="sqrt"><span>3</span></span> + 1)!</div>
+        <div class="box g rv" data-s="3"><h3>3. Opposite Sides of Road</h3>Split road W into <b>x</b> &amp; <b>W &minus; x</b>. Equate equal heights <b>h</b>!</div>
+        <div class="box p rv" data-s="4"><h3>4. Depression &amp; Motion</h3>Draw horizontal eye line &rarr; <b>Z-Rule</b> &rarr; subtract eye height &rarr; <b>Speed = d / t</b>!</div>
+      </div>
+    `,
+    n: "Welcome to the 100/100 Board Booster! Here is every Chapter 9 pattern on one screen before we crush MCQs, Case Studies, and HOTS PYQs."
+  },
+  {
+    c: 5,
+    t: "1-Mark MCQ Traps (Part 1): Shadow vs Height Speed Rules!",
+    b: `
+      <div class="grid3">
+        <div class="box g rv" data-s="1">
+          <h3>Trap 1: Shadow = Height</h3>
+          tan &theta; = <span class="frac"><span>h</span><span>h</span></span> = <b>1</b><br><br>
+          <b>&theta; = 45&deg;</b>!
+        </div>
+        <div class="box y rv" data-s="2">
+          <h3>Trap 2: Height = <span class="sqrt"><span>3</span></span> &times; Shadow</h3>
+          tan &theta; = <span class="frac"><span>s<span class="sqrt"><span>3</span></span></span><span>s</span></span> = <b><span class="sqrt"><span>3</span></span></b><br><br>
+          <b>&theta; = 60&deg;</b>!
+        </div>
+        <div class="box r rv" data-s="3">
+          <h3>Trap 3: Shadow = <span class="sqrt"><span>3</span></span> &times; Height</h3>
+          tan &theta; = <span class="frac"><span>h</span><span>h<span class="sqrt"><span>3</span></span></span></span> = <span class="frac"><span>1</span><span><span class="sqrt"><span>3</span></span></span></span><br><br>
+          <b>&theta; = 30&deg;</b>!
+        </div>
+      </div>
+      <div class="rv warn" data-s="4">Read which one is <span class="sqrt"><span>3</span></span> times larger! Taller height &rArr; 60&deg; | Longer shadow &rArr; 30&deg;!</div>
+    `,
+    n: "These three 1-mark MCQ traps appear in almost every CBSE sample paper! Taller height means 60 degrees, longer shadow means 30 degrees."
+  },
+  {
+    c: 5,
+    t: "1-Mark MCQ Traps (Part 2): Depression, Eyes &amp; Ratios",
+    b: `
+      <div class="proof">
+        <div class="rv pl" data-s="1"><em>Trap 4: Depression</em><span>From A to B, Angle of Depression = Angle of Elevation from B to A (by <b>Z-Rule</b>).</span></div>
+        <div class="rv pl" data-s="2"><em>Trap 5: Eye Height</em><span>If an observer is <b>1.5 m</b> tall looking at a <b>30 m</b> tower, triangle height is <b>28.5 m</b>!</span></div>
+        <div class="rv pl" data-s="3"><em>Trap 6: Closer = Bigger</em><span>As you walk <b>toward</b> a tower, the angle of elevation <b>INCREASES</b> (30&deg; &rarr; 45&deg; &rarr; 60&deg;).</span></div>
+        <div class="rv pl" data-s="4"><em>Trap 7: Same Side vs Opp</em><span>Two ships on <b>same side</b> &rArr; subtract bases; on <b>opposite sides</b> &rArr; ADD bases!</span></div>
+      </div>
+    `,
+    n: "Four instant 1-mark checkpoints! Remember: closer to the tower always means a bigger angle of elevation."
+  },
+  {
+    c: 5,
+    t: "Assertion-Reason Mastery (CBSE 1-Mark Must-Know)",
+    b: `
+      <div class="grid2">
+        <div class="box b rv" data-s="1" style="text-align:left">
+          <h3>Question 1</h3>
+          <b>Assertion (A):</b> If a pole's height equals its shadow length, the Sun's altitude is <b>45&deg;</b>.<br>
+          <b>Reason (R):</b> In a right triangle, <b>tan 45&deg; = 1</b>.<br><br>
+          <span class="rv" data-s="2"><b>Verdict:</b> Both A &amp; R are True, and R explains A &rArr; <b>Option (A)</b>!</span>
+        </div>
+        <div class="box p rv" data-s="3" style="text-align:left">
+          <h3>Question 2</h3>
+          <b>Assertion (A):</b> Angle of depression of a car from a cliff is always <b>less than</b> angle of elevation from the car to the cliff.<br>
+          <b>Reason (R):</b> Alternate interior angles are equal.<br><br>
+          <span class="rv" data-s="4"><b>Verdict:</b> A is False (they are equal!), R is True &rArr; <b>Option (D)</b>!</span>
+        </div>
+      </div>
+    `,
+    n: "In Assertion-Reason, test A and R independently first! In Q2, A is false because elevation equals depression by alternate interior angles."
+  },
+  {
+    c: 5,
+    t: "4-Mark CBSE Case Study: Hot Air Balloon Rescue (Parts i &amp; ii)",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 340 225" class="svg">
+            <line x1="25" y1="185" x2="320" y2="185" class="line"/>
+            <polygon points="45,185 155,185 155,40" class="hot"/>
+            <line x1="45" y1="185" x2="285" y2="40" stroke="#1d63b8" stroke-width="3"/>
+            <line x1="285" y1="40" x2="285" y2="185" class="dash"/>
+            <circle cx="155" cy="40" r="10" fill="#e06d1b"/>
+            <circle cx="285" cy="40" r="10" fill="#1d63b8"/>
+            <text x="35" y="204">O</text><text x="155" y="204">A</text><text x="285" y="204">B</text>
+            <text x="95" y="176" class="or">60&deg;</text>
+            <text x="190" y="176" class="bl">30&deg;</text>
+            <text x="128" y="110" class="sm">90&radic;3 m</text>
+            <text x="220" y="30" class="bl">d</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Case Setup</em><span>A drone spots a hot air balloon at constant height <b>90<span class="sqrt"><span>3</span></span> m</b> from ground point O. Elevation shifts from <b>60&deg; (A) to 30&deg; (B)</b> in <b>10 s</b>.</span></div>
+          <div class="rv pl" data-s="2"><em>(i) Find OA [1M]</em><span>tan 60&deg; = <span class="frac"><span>90<span class="sqrt"><span>3</span></span></span><span>OA</span></span> &rArr; <span class="sqrt"><span>3</span></span> = <span class="frac"><span>90<span class="sqrt"><span>3</span></span></span><span>OA</span></span> &rArr; <b>OA = 90 m</b></span></div>
+          <div class="rv pl" data-s="3"><em>(ii) Find OB [1M]</em><span>tan 30&deg; = <span class="frac"><span>90<span class="sqrt"><span>3</span></span></span><span>OB</span></span> &rArr; <span class="frac"><span>1</span><span><span class="sqrt"><span>3</span></span></span></span> = <span class="frac"><span>90<span class="sqrt"><span>3</span></span></span><span>OB</span></span> &rArr; <b>OB = 270 m</b></span></div>
+        </div>
+      </div>
+    `,
+    n: "In CBSE 4-mark Case Studies, sub-questions (i) and (ii) are direct 1-mark wins! Use them as stepping stones for part (iii)."
+  },
+  {
+    c: 5,
+    t: "4-Mark CBSE Case Study (Cont.): Part (iii) 2-Mark Choice",
+    b: `
+      <div class="grid2">
+        <div class="box b rv" data-s="1" style="text-align:left">
+          <h3>(iii) Main Question [2 Marks]</h3>
+          <b>Find horizontal distance d flown by the balloon from A to B.</b><br><br>
+          <div class="rv" data-s="2">
+            From (i) and (ii): OA = 90 m, OB = 270 m.<br>
+            d = AB = OB &minus; OA<br>
+            d = 270 &minus; 90 = <b>180 m</b>!
+          </div>
+        </div>
+        <div class="box g rv" data-s="3" style="text-align:left">
+          <h3>(iii) OR Question [2 Marks]</h3>
+          <b>Find the speed of the balloon in m/s and km/h.</b><br><br>
+          <div class="rv" data-s="4">
+            Speed = <span class="frac"><span>180 m</span><span>10 s</span></span> = <b>18 m/s</b>!<br>
+            In km/h: 18 &times; <span class="frac"><span>18</span><span>5</span></span> = <b>64.8 km/h</b>!
+          </div>
+        </div>
+      </div>
+      <div class="rv hint" data-s="4">Tip: Multiply m/s by 18/5 to convert into km/h!</div>
+    `,
+    n: "Four out of four marks locked! Notice how part (iii) uses the answers from (i) and (ii) directly."
+  },
+  {
+    c: 5,
+    t: "HOTS Board PYQ 1 (Ex 9.1 Q16): Prove Height h = &radic;(ab)!",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 340 236" class="svg">
+            <polygon points="35,185 295,185 295,35" class="purp"/>
+            <line x1="180" y1="185" x2="295" y2="35" stroke="#e06d1b" stroke-width="3"/>
+            <rect x="281" y="171" width="14" height="14" fill="none" stroke="#182840" stroke-width="2"/>
+            <text x="26" y="204">D</text><text x="180" y="204">C</text>
+            <text x="305" y="204">B</text><text x="305" y="34">A</text>
+            <text x="82" y="176" class="pu">&theta;</text>
+            <text x="208" y="176" class="or">90&deg;&minus;&theta;</text>
+            <line x1="180" y1="204" x2="295" y2="204" stroke="#e06d1b" stroke-width="1.5"/>
+            <line x1="180" y1="200" x2="180" y2="208" stroke="#e06d1b" stroke-width="1.5"/>
+            <line x1="295" y1="200" x2="295" y2="208" stroke="#e06d1b" stroke-width="1.5"/>
+            <text x="237" y="199" class="or sm">a</text>
+            <line x1="35" y1="219" x2="295" y2="219" stroke="#7342b8" stroke-width="1.5"/>
+            <line x1="35" y1="215" x2="35" y2="223" stroke="#7342b8" stroke-width="1.5"/>
+            <line x1="295" y1="215" x2="295" y2="223" stroke="#7342b8" stroke-width="1.5"/>
+            <text x="165" y="233" class="pu sm">b</text>
+            <text x="318" y="112" class="sm">h</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>Angles of elevation of tower top from two points at distances <b>a and b</b> from base are <b>complementary</b>. Prove <b>h = <span class="sqrt"><span>ab</span></span></b>.</span></div>
+          <div class="rv pl" data-s="2"><em>1. Write Both Ratios</em><span>tan &theta; = <span class="frac"><span>h</span><span>b</span></span> &nbsp;(Eq. 1) &nbsp;|&nbsp; tan(90&deg; &minus; &theta;) = <span class="frac"><span>h</span><span>a</span></span> &rArr; <b>cot &theta; = <span class="frac"><span>h</span><span>a</span></span></b> &nbsp;(Eq. 2)</span></div>
+          <div class="rv pl" data-s="3"><em>2. Multiply Eq. 1 &times; 2</em><span>tan &theta; &middot; cot &theta; = <span class="frac"><span>h</span><span>b</span></span> &times; <span class="frac"><span>h</span><span>a</span></span> &rArr; 1 = <span class="frac"><span>h<sup>2</sup></span><span>ab</span></span></span></div>
+          <div class="rv answer" data-s="4">h<sup>2</sup> = ab &rArr; h = <span class="sqrt"><span>ab</span></span> (Hence Proved!)</div>
+        </div>
+      </div>
+    `,
+    n: "Complementary angles means they add up to 90 degrees! Multiply tan theta and cot theta to get 1, and h squared equals a times b!"
+  },
+  {
+    c: 5,
+    t: "HOTS Board PYQ 2: Eagle Flying Away From an 80 m Tree",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 360 225" class="svg">
+            <line x1="25" y1="185" x2="340" y2="185" class="line"/>
+            <polygon points="45,185 165,185 165,45" class="mint"/>
+            <line x1="45" y1="185" x2="295" y2="45" stroke="#1d63b8" stroke-width="3"/>
+            <line x1="295" y1="45" x2="295" y2="185" class="dash"/>
+            <text x="35" y="204">P</text><text x="165" y="204">A</text><text x="295" y="204">B</text>
+            <text x="95" y="176" class="gr">45&deg;</text>
+            <text x="195" y="176" class="bl">30&deg;</text>
+            <text x="142" y="112" class="sm">80 m</text>
+            <text x="320" y="112" class="sm">80 m</text>
+            <text x="230" y="34" class="bl">d (2 s)</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>An eagle on an <b>80 m</b> tree has elevation <b>45&deg;</b> from point P. It flies horizontally for <b>2 s</b>; elevation becomes <b>30&deg;</b>. Find its speed.</span></div>
+          <div class="rv pl" data-s="2"><em>1. Initial PA (45&deg;)</em><span>tan 45&deg; = <span class="frac"><span>80</span><span>PA</span></span> &rArr; <b>PA = 80 m</b></span></div>
+          <div class="rv pl" data-s="3"><em>2. Final PB (30&deg;)</em><span>tan 30&deg; = <span class="frac"><span>80</span><span>PB</span></span> &rArr; <b>PB = 80<span class="sqrt"><span>3</span></span> m</b> &rArr; d = 80(<span class="sqrt"><span>3</span></span> &minus; 1) m</span></div>
+          <div class="rv answer" data-s="4">Speed = <span class="frac"><span>80(<span class="sqrt"><span>3</span></span> &minus; 1)</span><span>2</span></span> = 40(<span class="sqrt"><span>3</span></span> &minus; 1) m/s</div>
+        </div>
+      </div>
+    `,
+    n: "Exact CBSE PYQ! Find PA = 80 m, PB = 80 root 3 m, subtract to get d, and divide by 2 seconds!"
+  },
+  {
+    c: 5,
+    t: "HOTS Board PYQ 3: Boat Sailing Away From a 60 m Cliff",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 360 225" class="svg">
+            <polygon points="50,40 50,185 320,185" class="hot"/>
+            <line x1="50" y1="40" x2="195" y2="185" stroke="#e06d1b" stroke-width="3"/>
+            <line x1="50" y1="40" x2="325" y2="40" class="dash"/>
+            <rect x="50" y="171" width="14" height="14" fill="none" stroke="#182840" stroke-width="2"/>
+            <text x="38" y="34">A</text><text x="38" y="204">B</text>
+            <text x="195" y="204">C</text><text x="320" y="204">D</text>
+            <text x="172" y="176" class="or">45&deg;</text>
+            <text x="275" y="176" class="bl">30&deg;</text>
+            <text x="25" y="114" class="sm">60 m</text>
+            <text x="258" y="208" class="bl">d (2 min)</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>From a <b>60 m</b> cliff, depression of a boat changes from <b>45&deg; to 30&deg; in 2 minutes</b>. Find boat speed in m/min.</span></div>
+          <div class="rv pl" data-s="2"><em>1. Near BC (45&deg;)</em><span>tan 45&deg; = <span class="frac"><span>60</span><span>BC</span></span> &rArr; <b>BC = 60 m</b></span></div>
+          <div class="rv pl" data-s="3"><em>2. Far BD (30&deg;)</em><span>tan 30&deg; = <span class="frac"><span>60</span><span>BD</span></span> &rArr; <b>BD = 60<span class="sqrt"><span>3</span></span> m</b> &rArr; d = 60(<span class="sqrt"><span>3</span></span> &minus; 1) m</span></div>
+          <div class="rv answer" data-s="4">Speed = <span class="frac"><span>60(<span class="sqrt"><span>3</span></span> &minus; 1)</span><span>2</span></span> = 30(<span class="sqrt"><span>3</span></span> &minus; 1) m/min</div>
+        </div>
+      </div>
+    `,
+    n: "Notice how changing 45 to 30 degrees in 2 minutes always gives half of 60 times (root 3 - 1) m/min!"
+  },
+  {
+    c: 5,
+    t: "Final Boss Challenge! Pause &amp; Solve All 4 Board Questions",
+    b: `
+      <div class="quiz">
+        <div class="q rv" data-s="1"><b>1</b><span><b>[1M MCQ Trap]</b> If a vertical pole is <b><span class="sqrt"><span>3</span></span> times</b> its shadow, what is the Sun's altitude?</span></div>
+        <div class="q rv" data-s="2"><b>2</b><span><b>[1M A-R]</b> Assertion: If shadow = height, Sun's elevation is <b>30&deg;</b>. Reason: tan 45&deg; = <b>1</b>. Check A, R &amp; Explanation!</span></div>
+        <div class="q rv" data-s="3"><b>3</b><span><b>[3M PYQ]</b> Angles of elevation of a tower top from <b>4 m and 9 m</b> away are complementary. Find tower height!</span></div>
+        <div class="q rv" data-s="4"><b>4</b><span><b>[4M HOTS]</b> A drone at <b>50 m</b> height shifts elevation from <b>45&deg; to 30&deg; in 5 s</b>. Find drone speed in m/s.</span></div>
+      </div>
+      <div class="hint">Final Boss! Pause now and test your 100/100 Board readiness!</div>
+    `,
+    n: "Pause the video and complete the Final Boss Challenge! Full solutions are on the next two slides."
+  },
+  {
+    c: 5,
+    t: "Final Boss Solutions: Questions 1 &amp; 2",
+    b: `
+      <div class="two">
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Q1 Setup</em><span>Height = s<span class="sqrt"><span>3</span></span> &rArr; tan &theta; = <span class="frac"><span>s<span class="sqrt"><span>3</span></span></span><span>s</span></span> = <span class="sqrt"><span>3</span></span></span></div>
+          <div class="rv pl" data-s="2"><em>Q1 Answer</em><span>&theta; = <b>60&deg;</b>!</span></div>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="3"><em>Q2 Check</em><span>Assertion is <b>False</b> (shadow = height gives 45&deg;, not 30&deg;!). Reason (tan 45&deg; = 1) is <b>True</b>.</span></div>
+          <div class="rv pl" data-s="4"><em>Q2 Answer</em><span><b>Option (D)</b>: A is false, R is true!</span></div>
+        </div>
+      </div>
+    `,
+    n: "Great job spotting the 30-degree fakeout in Question 2!"
+  },
+  {
+    c: 5,
+    t: "Final Boss Solutions: Questions 3 &amp; 4 + 100/100 Victory!",
+    b: `
+      <div class="two">
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Q3 Shortcut</em><span>Complementary angles &rArr; <b>h = <span class="sqrt"><span>ab</span></span></b></span></div>
+          <div class="rv pl" data-s="2"><em>Q3 Solve</em><span>h = <span class="sqrt"><span>4 &times; 9</span></span> = <span class="sqrt"><span>36</span></span> = <b>6 m</b>!</span></div>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="3"><em>Q4 Distance</em><span>x<sub>1</sub> = 50 m, x<sub>2</sub> = 50<span class="sqrt"><span>3</span></span> m &rArr; d = 50(<span class="sqrt"><span>3</span></span> &minus; 1) m</span></div>
+          <div class="rv pl" data-s="4"><em>Q4 Speed</em><span>Speed = <span class="frac"><span>50(<span class="sqrt"><span>3</span></span> &minus; 1)</span><span>5</span></span> = <b>10(<span class="sqrt"><span>3</span></span> &minus; 1) m/s</b>!</span></div>
+        </div>
+      </div>
+      <div class="rv answer" data-s="4">Chapter 9 Complete! You Are 100% Board Exam Ready!</div>
+    `,
+    n: "Congratulations! You have mastered 100% of Chapter 9 Applications of Trigonometry. See you in Chapter 10 Circles!"
+  }
+];
+
+let i = 0, step = 0, max = 0;
+
+function show(n, s = 0){
+  i = Math.max(0, Math.min(D.length - 1, n));
+  const d = D[i];
+  $('#tag').textContent = `CLASS ${d.c} · ${names[d.c - 1]}`;
+  $('#title').innerHTML = d.t;
+  $('#body').innerHTML = d.b;
+  $('#note').textContent = 'Teacher Script: ' + d.n;
+  $('#prog').style.width = (((i + 1) / D.length) * 100) + '%';
+
+  max = Math.max(0, ...[...document.querySelectorAll('#body [data-s]')].map(e => +e.dataset.s));
+  step = s < 0 ? max : s;
+  $('#stage').offsetWidth;
+  apply();
+  document.querySelectorAll('#topbar [data-c]').forEach(b => b.classList.toggle('sel', +b.dataset.c === d.c));
+}
+
+function apply(){
+  document.querySelectorAll('#body [data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s <= step));
+  $('#pos').textContent = `Slide ${i + 1}/${D.length} · Step ${step}/${max}`;
+}
+
+const next = () => { if(step < max){ step++; apply(); } else if(i < D.length - 1) show(i + 1); };
+const prev = () => { if(step > 0){ step--; apply(); } else if(i > 0) show(i - 1, -1); };
+
+function fit(){
+  const w = $('#wrap');
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(w.clientWidth / 1296, w.clientHeight / 736)})`;
+}
+
+names.forEach((n, k) => {
+  if(k + 1 !== 5) return;
+  const b = document.createElement('button');
+  b.dataset.c = k + 1;
+  b.textContent = `${k + 1}. ${n}`;
+  b.onclick = () => { show(0); b.blur(); };
+  $('#topbar').append(b);
+});
+
+$('#nx').onclick = next;
+$('#pv').onclick = prev;
+$('#rp').onclick = () => show(i);
+$('#tn').onclick = () => { $('#note').classList.toggle('show'); fit(); };
+$('#fs').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
+$('#stage').onclick = next;
+
+addEventListener('keydown', e => {
+  if(['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft', 'PageUp'].includes(e.key)) prev();
+  else if(e.key.toLowerCase() === 't') $('#tn').click();
+});
+addEventListener('resize', fit);
+fit();
+show(0);
+</script>
+<!-- MVG-FIT-START: size-up + overflow guard (injected enhancement) -->
+<style id="mvg-bump">
+ :root{--muted:#334155 !important}
+ .why{color:#1e293b !important}
+ h1{font-size:38px !important;margin:2px 0 13px !important}
+ .box{font-size:24px !important}
+ .say{font-size:27px !important}
+ .pl{font-size:23px !important;padding:11px 18px !important}
+ .pl em{min-width:150px !important;font-size:22px !important}
+ .pl .why{font-size:21px !important}
+ .svg{max-height:480px !important}
+ #body{gap:16px !important}
+</style>
+<script>
+(function(){
+  function fitSvgs(bd){
+    bd.querySelectorAll('svg').forEach(function(svg){
+      var vb=svg.getAttribute('viewBox');
+      if(!vb) return;
+      var parts=vb.trim().split(/[\s,]+/).map(Number);
+      if(parts.length!==4||parts.some(isNaN)) return;
+      if(!svg.dataset.origVb) svg.dataset.origVb=vb;
+      else parts=svg.dataset.origVb.trim().split(/[\s,]+/).map(Number);
+      try{
+        var bb=svg.getBBox();
+        if(!bb||bb.width<=0||bb.height<=0) return;
+        var pad=10;
+        var nx=Math.min(parts[0], Math.floor(bb.x-pad));
+        var ny=Math.min(parts[1], Math.floor(bb.y-pad));
+        var nr=Math.max(parts[0]+parts[2], Math.ceil(bb.x+bb.width+pad));
+        var nb=Math.max(parts[1]+parts[3], Math.ceil(bb.y+bb.height+pad));
+        svg.setAttribute('viewBox', nx+' '+ny+' '+(nr-nx)+' '+(nb-ny));
+      }catch(e){}
+    });
+  }
+  function fit(){
+    var bd=document.getElementById('body'); if(!bd||!bd.children.length) return;
+    fitSvgs(bd);
+    bd.style.transformOrigin='top center';
+    bd.style.transform='none';
+    var sy=(bd.clientHeight-16)/Math.max(bd.scrollHeight,1);
+    var sx=(bd.clientWidth-16)/Math.max(bd.scrollWidth,1);
+    var sc=Math.min(1,sx,sy);
+    var tgt=(sc<1)?('scale('+sc.toFixed(4)+')'):'none';
+    if(bd.style.transform!==tgt) bd.style.transform=tgt;
+  }
+  window.__mvgFit=fit;
+  function init(){
+    var bd=document.getElementById('body'); if(!bd) return;
+    var rafId=0;
+    try{
+      new MutationObserver(function(){
+        cancelAnimationFrame(rafId);
+        rafId=requestAnimationFrame(fit);
+      }).observe(bd,{childList:true,subtree:true,attributeFilter:['class']});
+    }catch(e){}
+    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- MVG-FIT-END -->
+<!-- MVG-MIDROLL-START -->
+<style id="mvg-midroll-css">
+  .mr-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;width:100%;height:100%;align-items:stretch}
+  .mr-card{border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .mr-p{background:#ecfdf5;border:3px solid #10b981}
+  .mr-l{background:#fff1f2;border:3px solid #f43f5e}
+  .mr-s{background:linear-gradient(165deg,#fffbeb 0%,#e0f2fe 100%);border:3px solid #0284c7;box-shadow:0 8px 22px rgba(2,132,199,.14)}
+  .mr-ct{font-size:23px;font-weight:900;line-height:1.15}
+  .mr-p .mr-ct{color:#065f46}
+  .mr-l .mr-ct{color:#9f1239}
+  .mr-s .mr-ct{color:#0c4a6e}
+  .mr-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .mr-tag{border-radius:12px;padding:9px 10px;font-size:18px;font-weight:900}
+  .mr-tg{background:#d1fae5;border:2px solid #059669;color:#065f46}
+  .mr-tr{background:#ffe4e6;border:2px solid #e11d48;color:#9f1239}
+  .mr-chips{display:flex;gap:8px;width:100%}
+  .mr-cu,.mr-cc{flex:1;border-radius:12px;padding:8px 6px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mr-cu{background:#ffffff;border:2px solid #0284c7;color:#0369a1}
+  .mr-cc{background:#fef3c7;border:2px solid #d97706;color:#92400e}
+  .mr-cta{width:100%;background:#0284c7;color:#fff;border-radius:12px;padding:9px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mr-bob{animation:mrBob 2.6s ease-in-out infinite}
+  .mr-pop{animation:mrPop 2s ease-in-out infinite}
+  .mr-tilt{animation:mrTilt 2.4s ease-in-out infinite;transform-origin:center}
+  .mr-st1{animation:mrSteam 1.8s ease-in-out infinite}
+  .mr-st2{animation:mrSteam 1.8s ease-in-out .5s infinite}
+  .mr-tw{animation:mrTw 1.5s ease-in-out infinite;transform-origin:center}
+  .mr-ar{animation:mrAr 1.4s ease-in-out infinite}
+  @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes mrPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.08) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+  @keyframes mrTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  @keyframes mrSteam{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+  @keyframes mrTw{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  @keyframes mrAr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+</style>
+<script>
+(function(){
+  if (typeof D === 'undefined' || !Array.isArray(D) || !D.length) return;
+  if (D.some(function(x){ return x && x._mvgMidRoll; })) return;
+  var mid = Math.floor(D.length / 2);
+  var bodyHtml =
+    '<div class="mr-grid">' +
+      '<div class="mr-card mr-p">' +
+        '<div class="mr-ct">PRACTICE &amp; FREE NOTES</div>' +
+        '<svg class="mr-bob" width="145" height="145" viewBox="0 0 160 160">' +
+          '<rect x="30" y="24" width="88" height="112" rx="14" fill="#fff" stroke="#059669" stroke-width="5"/>' +
+          '<rect x="30" y="24" width="22" height="112" rx="8" fill="#10b981"/>' +
+          '<line x1="64" y1="54" x2="104" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="76" x2="104" y2="76" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="98" x2="94" y2="98" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<g class="mr-tilt"><rect x="96" y="64" width="18" height="58" rx="4" transform="rotate(32 105 93)" fill="#fbbf24" stroke="#92400e" stroke-width="3.5"/><polygon points="82,118 96,126 80,136" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g>' +
+          '<polygon class="mr-tw" points="132,30 136,40 146,44 136,48 132,58 128,48 118,44 128,40" fill="#f59e0b"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tg">Re-Try Examples</div><div class="mr-tag mr-tg">Free PDF in Description</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-l">' +
+        '<div class="mr-ct">LIKE, SUBSCRIBE &amp; SHARE</div>' +
+        '<svg class="mr-pop" width="150" height="150" viewBox="0 0 160 160">' +
+          '<circle cx="80" cy="84" r="56" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>' +
+          '<path d="M54 78 L54 114 L40 114 L40 78 Z" fill="#e11d48"/>' +
+          '<path d="M58 78 L72 48 C75 41 85 43 85 52 L83 68 L108 68 C116 68 120 75 117 83 L111 106 C109 112 104 115 97 115 L58 115 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path class="mr-tw" d="M122 36 C122 29 131 27 135 33 C139 27 148 29 148 36 C148 45 135 54 135 54 C135 54 122 45 122 36 Z" fill="#f43f5e"/>' +
+          '<circle cx="38" cy="44" r="18" fill="#ef4444" stroke="#fff" stroke-width="3"/>' +
+          '<path d="M38 34 C33 34 30 38 30 43 L30 49 L27 52 L49 52 L46 49 L46 43 C46 38 43 34 38 34 Z" fill="#fff"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tr">Tap Like &amp; Bell</div><div class="mr-tag mr-tr">Share With Friends</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-s">' +
+        '<div class="mr-ct">SUPPORT REAL KNOWLEDGE</div>' +
+        '<svg width="150" height="150" viewBox="0 0 170 170">' +
+          '<path class="mr-st1" d="M64 46 C58 34 72 28 66 16" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="mr-st2" d="M88 44 C82 32 96 26 90 14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 58 L112 58 L104 118 C102 130 92 136 76 136 C60 136 50 130 48 118 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<path d="M111 68 C130 68 134 98 109 102" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="64" cy="86" r="4.5" fill="#78350f"/><circle cx="88" cy="86" r="4.5" fill="#78350f"/>' +
+          '<path d="M66 99 Q76 109 86 99" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="mr-pop"><circle cx="132" cy="120" r="24" fill="#0284c7" stroke="#fff" stroke-width="3.5"/><text x="132" y="127" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">UPI</text></g>' +
+        '</svg>' +
+        '<div class="mr-chips"><div class="mr-cu">UPI LINK</div><div class="mr-cc">BUY ME A COFFEE</div></div>' +
+        '<div class="mr-cta"><span>LINKS IN DESCRIPTION BELOW</span><svg class="mr-ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>' +
+      '</div>' +
+    '</div>';
+  D.splice(mid, 0, {
+    _mvgMidRoll: true,
+    c: D[0].c,
+    t: 'Pause &amp; Practice Time!',
+    b: bodyHtml,
+    n: 'Quick pause right here! Take a moment to practice the examples we just solved, and remember, all free study materials and practice sheets for this class are linked in the description below! If you are enjoying this video, please tap Like, Subscribe to Real Knowledge, and Share it with your friends and classmates. Alright, let us jump right back into the next part!'
+  });
+  if (typeof show === 'function') show(0);
+})();
+</script>
+<!-- MVG-MIDROLL-END -->
+</body>
+</html>

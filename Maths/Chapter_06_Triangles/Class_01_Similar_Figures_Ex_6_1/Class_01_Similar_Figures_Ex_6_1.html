@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths · Chapter 6 · Class 1: Similar Figures (Ex 6.1) | MoolaVidya Gurukulam</title>
+<style>
+  :root{
+    --stage:#ffffff;
+    --ink:#182840;
+    --muted:#52657d;
+    --blue:#1d63b8;
+    --orange:#e06d1b;
+    --green:#187a4e;
+    --purple:#7342b8;
+    --red:#c93b2b;
+    --border:#dbe4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#132033;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    user-select:none;
+  }
+  #topbar{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    border-bottom:1px solid #223552;
+  }
+  .brand-pill{
+    color:#ffd269;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:.06em;
+    margin-right:8px;
+    text-transform:uppercase;
+  }
+  button{
+    font:inherit;
+    font-weight:800;
+    border:0;
+    border-radius:999px;
+    padding:7px 14px;
+    background:#ffffff;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s, background .15s;
+    font-size:14px;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.sel{background:#ffb83d;color:#182840}
+
+  #wrap{flex:1;position:relative;overflow:hidden}
+  #stage{
+    position:absolute;
+    width:1280px;
+    height:720px;
+    left:50%;
+    top:50%;
+    background:var(--stage);
+    border-radius:22px;
+    padding:18px 36px 22px;
+    transform-origin:center;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:4px;
+  }
+  #tag{
+    display:inline-block;
+    background:#eef5ff;
+    border:2px solid #bfd7f5;
+    color:var(--blue);
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:.07em;
+    padding:4px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .ch-brand{
+    font-size:13px;
+    font-weight:900;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  h1{
+    margin:2px 0 10px;
+    font-size:36px;
+    line-height:1.12;
+    text-align:center;
+    color:var(--ink);
+  }
+  #body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+    min-height:0;
+  }
+  .progress-bar{
+    position:absolute;
+    left:0;
+    bottom:0;
+    height:6px;
+    background:var(--blue);
+    transition:width .25s ease;
+  }
+
+  #note{
+    display:none;
+    text-align:center;
+    background:#fff6cc;
+    color:#3a2f00;
+    padding:9px 18px;
+    font-size:16px;
+    font-weight:700;
+    border-top:2px solid #f0d775;
+  }
+  #note.show{display:block}
+  #nav{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    color:#fff;
+    font-size:14px;
+  }
+  #pos{min-width:170px;text-align:center;font-weight:800;color:#cbd5e1}
+
+  .rv{transition:opacity .45s ease, transform .75s cubic-bezier(.25,1.25,.45,1);opacity:0;transform:translateY(12px)}
+  .rv.on{opacity:1;transform:none}
+
+  .two{display:flex;gap:24px;align-items:center;justify-content:center}
+  .two>*{flex:1;min-width:0}
+  .center{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+  .box{
+    border-radius:18px;
+    padding:14px 18px;
+    text-align:center;
+    font-size:21px;
+    line-height:1.36;
+    border:2px solid transparent;
+  }
+  .box h3{margin:0 0 8px;font-size:25px}
+  .g{background:#e7f7ed;border-color:#9cd6b5}
+  .y{background:#fff6d6;border-color:#f0ce6e}
+  .p{background:#f2ebfc;border-color:#c6a9ec}
+  .r{background:#fde9e6;border-color:#efaba2}
+  .b{background:#e6f2fc;border-color:#9ec6ec}
+  code{font-family:Consolas,monospace;font-size:20px;font-weight:800;background:rgba(255,255,255,.8);padding:2px 8px;border-radius:8px}
+
+  .say{font-size:24px;text-align:center;line-height:1.35;font-weight:700}
+  .answer{
+    font-size:24px;
+    font-weight:900;
+    background:#ffdf78;
+    border:2px solid #dfa218;
+    border-radius:14px;
+    padding:10px 22px;
+    text-align:center;
+    align-self:center;
+  }
+  .warn{
+    font-size:20px;
+    font-weight:800;
+    background:#fde9e6;
+    border:2px solid #e79990;
+    color:#8e2217;
+    border-radius:14px;
+    padding:10px 18px;
+    text-align:center;
+  }
+
+  .svg{width:100%;max-height:360px}
+  svg text{font-size:20px;text-anchor:middle;font-weight:900;fill:#182840}
+  svg text.sm{font-size:15.5px;fill:#334155}
+  .ax{stroke:#64748b;stroke-width:2.5}
+  .dash{stroke:#64748b;stroke-width:2.2;stroke-dasharray:5,4;fill:none}
+  .l1{fill:none;stroke:#1d63b8;stroke-width:3.5;stroke-linejoin:round}
+  .l2{fill:none;stroke:#e06d1b;stroke-width:3.5;stroke-linejoin:round}
+  .l3{fill:none;stroke:#187a4e;stroke-width:3.5;stroke-linejoin:round}
+  .soft{fill:#e6f2fc;stroke:#1d63b8;stroke-width:3}
+  .hot{fill:#fff6d6;stroke:#d59600;stroke-width:3}
+  .mint{fill:#e7f7ed;stroke:#187a4e;stroke-width:3}
+  .rose{fill:#fde9e6;stroke:#c93b2b;stroke-width:3}
+
+  .proof{flex:1.8!important;display:flex;flex-direction:column;gap:8px}
+  .pl{
+    display:flex;
+    gap:12px;
+    background:#f8fafc;
+    border:1px solid var(--border);
+    border-left:7px solid var(--blue);
+    border-radius:12px;
+    padding:9px 15px;
+    font-size:20px;
+    font-weight:700;
+    line-height:1.32;
+    align-items:center;
+  }
+  .pl em{min-width:165px;color:#c0560c;font-weight:900;font-style:normal}
+
+  .quiz{display:flex;flex-direction:column;gap:10px}
+  .q{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:#f8fafc;
+    border:2px solid var(--border);
+    border-radius:14px;
+    padding:10px 16px;
+    font-size:20px;
+    font-weight:700;
+    min-height:64px;
+  }
+  .q>b{
+    background:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    min-width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    font-size:18px;
+  }
+  .q span{flex:1}
+  .ans{
+    background:#e7f7ed;
+    border:2px solid #52b788;
+    color:#14532d;
+    border-radius:10px;
+    padding:6px 14px;
+    font-weight:900;
+    font-size:18px;
+  }
+  .hint{text-align:center;color:var(--muted);font-size:17px;font-weight:800}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;line-height:1.15;font-family:Consolas,monospace;font-weight:800}
+  .frac>span:first-child{border-bottom:2.5px solid #182840;padding:0 5px 2px}
+  .frac>span:last-child{padding:2px 5px 0}
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <span class="brand-pill">MoolaVidya Gurukulam · Real Knowledge</span>
+  </div>
+  <div id="wrap">
+    <div id="stage">
+      <div class="stage-head">
+        <div id="tag"></div>
+        <div class="ch-brand">CBSE CLASS 10 · CHAPTER 6: TRIANGLES (2026–27 SYLLABUS)</div>
+      </div>
+      <h1 id="title"></h1>
+      <div id="body"></div>
+      <div class="progress-bar" id="prog"></div>
+    </div>
+  </div>
+  <div id="note"></div>
+  <div id="nav">
+    <button id="pv">Back</button>
+    <button id="nx">Next</button>
+    <span id="pos"></span>
+    <button id="rp">Replay Slide</button>
+    <button id="tn">Teacher Script (T)</button>
+    <button id="fs">Full Screen</button>
+  </div>
+
+<script>
+const $ = s => document.querySelector(s);
+const names = [
+  "Similar Figures (Ex 6.1)",
+  "BPT / Thales Proof",
+  "BPT Numericals & Trapezium",
+  "Similarity Criteria (Ex 6.3)",
+  "Shadow & Similarity Proofs",
+  "100/100 Board Booster"
+];
+
+const D = [
+  {
+    c: 1,
+    t: "Welcome! Camera Zoom (~) vs Exact Photocopy (&cong;)",
+    b: `
+      <div class="grid2">
+        <div class="rv box g" data-s="1">
+          <h3>Congruent (&cong;)</h3>
+          <svg viewBox="0 0 280 120">
+            <polygon points="35,100 115,100 75,20" class="mint"/>
+            <polygon points="165,100 245,100 205,20" class="mint"/>
+            <text x="75" y="116" class="sm">4 cm</text>
+            <text x="205" y="116" class="sm">4 cm</text>
+          </svg>
+          <b>Same Shape AND Same Size!</b><br>Exact photocopy (fit right on top!)
+        </div>
+        <div class="rv box b" data-s="2">
+          <h3>Similar (~)</h3>
+          <svg viewBox="0 0 280 120">
+            <polygon points="35,100 95,100 65,40" class="soft"/>
+            <polygon points="145,100 255,100 200,10" class="soft"/>
+            <text x="65" y="116" class="sm">3 cm</text>
+            <text x="200" y="116" class="sm">6 cm (Zoom 2x)</text>
+          </svg>
+          <b>Same Shape, Different Size!</b><br>Like zooming in or out on a photo!
+        </div>
+      </div>
+      <div class="rv answer" data-s="3">Golden Rule: Every Congruent pair is Similar, but Similar pairs need NOT be Congruent!</div>
+    `,
+    n: "Use the camera zoom vs photocopy analogy so students never confuse congruent with similar.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Always-Similar Superstars (1-Mark Guaranteed!)",
+    b: `
+      <div class="grid3">
+        <div class="rv box b" data-s="1">
+          <h3>1. ALL Circles</h3>
+          <svg viewBox="0 0 200 110">
+            <circle cx="55" cy="55" r="24" class="soft"/>
+            <circle cx="140" cy="55" r="42" class="soft"/>
+            <text x="55" y="60" class="sm">r=2</text>
+            <text x="140" y="60" class="sm">r=4</text>
+          </svg>
+          Every circle is round! Only the radius zooms!
+        </div>
+        <div class="rv box g" data-s="2">
+          <h3>2. ALL Squares</h3>
+          <svg viewBox="0 0 200 110">
+            <rect x="25" y="38" width="42" height="42" class="mint"/>
+            <rect x="105" y="16" width="76" height="76" class="mint"/>
+            <text x="46" y="100" class="sm">90&deg; each</text>
+            <text x="143" y="106" class="sm">90&deg; each</text>
+          </svg>
+          All angles 90&deg;, all sides equal ratio!
+        </div>
+        <div class="rv box y" data-s="3">
+          <h3>3. Equilateral &Delta;s</h3>
+          <svg viewBox="0 0 200 110">
+            <polygon points="25,90 75,90 50,46" class="hot"/>
+            <polygon points="105,90 185,90 145,20" class="hot"/>
+            <text x="50" y="106" class="sm">60&deg;-60&deg;-60&deg;</text>
+            <text x="145" y="106" class="sm">60&deg;-60&deg;-60&deg;</text>
+          </svg>
+          All angles 60&deg;, all sides equal ratio!
+        </div>
+      </div>
+      <div class="rv warn" data-s="4">TRAP: Are ALL isosceles triangles similar? NO! One can have 90&deg;-45&deg;-45&deg;, another 40&deg;-70&deg;-70&deg;!</div>
+    `,
+    n: "Highlight the three always-similar shapes and warn about the isosceles triangle trap.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Two Golden Rules for Similar Polygons",
+    b: `
+      <div class="say rv" data-s="1">Two polygons with the <b>same number of sides</b> are similar if and only if:</div>
+      <div class="grid2">
+        <div class="rv box b" data-s="2">
+          <h3>Condition 1: Angles</h3>
+          <b>Corresponding angles are EQUAL</b><br>
+          <code>&ang;A = &ang;P, &ang;B = &ang;Q, &ang;C = &ang;R, &ang;D = &ang;S</code>
+        </div>
+        <div class="rv box g" data-s="3">
+          <h3>Condition 2: Sides</h3>
+          <b>Corresponding sides are in the SAME RATIO</b><br>
+          <span class="frac"><span>AB</span><span>PQ</span></span> = <span class="frac"><span>BC</span><span>QR</span></span> = <span class="frac"><span>CD</span><span>RS</span></span> = <span class="frac"><span>DA</span><span>SP</span></span>
+        </div>
+      </div>
+      <div class="rv warn" data-s="4">BOTH conditions must hold! If even ONE fails, the polygons are NOT similar!</div>
+    `,
+    n: "Emphasize that BOTH equal angles AND proportional sides are required.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Famous Counterexample: Square vs Rhombus (Ex 6.1 Q3)",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 360 190" class="svg">
+            <polygon points="30,150 110,150 140,70 60,70" class="rose"/>
+            <text x="52" y="60">P</text><text x="148" y="60">Q</text>
+            <text x="116" y="172">R</text><text x="20" y="172">S</text>
+            <text x="85" y="142" class="sm">60&deg;</text>
+            <text x="102" y="60" class="sm">1.5 cm</text>
+
+            <rect x="200" y="30" width="130" height="130" class="soft"/>
+            <text x="190" y="24">A</text><text x="340" y="24">B</text>
+            <text x="340" y="176">C</text><text x="190" y="176">D</text>
+            <text x="220" y="148" class="sm">90&deg;</text>
+            <text x="265" y="22" class="sm">3 cm</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>State whether PQRS (rhombus, side 1.5 cm) and ABCD (square, side 3 cm) are similar.</span></div>
+          <div class="rv pl" data-s="2"><em>Check Sides</em><span><span class="frac"><span>PQ</span><span>AB</span></span> = <span class="frac"><span>1.5</span><span>3</span></span> = <span class="frac"><span>1</span><span>2</span></span> for ALL four sides! (Proportional: YES)</span></div>
+          <div class="rv pl" data-s="3"><em>Check Angles</em><span>In Square, &ang;A = &ang;B = &ang;C = &ang;D = <b>90&deg;</b>. In Rhombus, angles are <b>NOT 90&deg;</b>!</span></div>
+          <div class="rv answer" data-s="4">NOT Similar! (Proportional sides alone are not enough!)</div>
+        </div>
+      </div>
+    `,
+    n: "Show why NCERT Ex 6.1 Q3 is the ultimate counterexample for proportional sides without equal angles.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Easy Level: NCERT Ex 6.1 Q1 (Fill in the Blanks)",
+    b: `
+      <div class="quiz">
+        <div class="rv q" data-s="1"><b>1</b><span>All circles are __________ (congruent / similar).</span><div class="ans">similar</div></div>
+        <div class="rv q" data-s="2"><b>2</b><span>All squares are __________ (similar / congruent).</span><div class="ans">similar</div></div>
+        <div class="rv q" data-s="3"><b>3</b><span>All __________ triangles are similar (isosceles / equilateral).</span><div class="ans">equilateral</div></div>
+        <div class="rv q" data-s="4"><b>4</b><span>Two polygons of the same number of sides are similar if (a) their corresponding angles are ________ and (b) their corresponding sides are __________.</span><div class="ans">equal, proportional</div></div>
+      </div>
+      <div class="rv hint" data-s="5">Master these 4 blanks — CBSE loves turning them into 1-mark MCQs!</div>
+    `,
+    n: "Walk through all four parts of NCERT Ex 6.1 Q1 with crisp reasoning.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Medium Level: NCERT Ex 6.1 Q2 (Give Two Examples Each)",
+    b: `
+      <div class="grid2">
+        <div class="rv box g" data-s="1">
+          <h3>(i) Similar Figures</h3>
+          <svg viewBox="0 0 260 110">
+            <rect x="20" y="35" width="45" height="45" class="mint"/>
+            <rect x="85" y="15" width="75" height="75" class="mint"/>
+            <circle cx="210" cy="55" r="22" class="mint"/>
+            <circle cx="210" cy="55" r="38" fill="none" stroke="#187a4e" stroke-width="2.5" stroke-dasharray="4,3"/>
+          </svg>
+          1. Two squares of sides 2 cm &amp; 5 cm<br>
+          2. Two circles of radii 3 cm &amp; 7 cm
+        </div>
+        <div class="rv box r" data-s="2">
+          <h3>(ii) Non-Similar Figures</h3>
+          <svg viewBox="0 0 260 110">
+            <polygon points="20,90 80,90 50,25" class="rose"/>
+            <rect x="110" y="25" width="55" height="55" class="rose"/>
+            <rect x="185" y="35" width="55" height="35" class="rose"/>
+          </svg>
+          1. A triangle and a square<br>
+          2. A square and a rectangle (2&times;5)
+        </div>
+      </div>
+      <div class="rv answer" data-s="3">Tip: Different number of sides = INSTANTLY not similar!</div>
+    `,
+    n: "Give clear, memorable examples for NCERT Ex 6.1 Q2.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Medium Level: Square vs Rectangle (Angles Equal, Sides Fail!)",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 340 180" class="svg">
+            <rect x="30" y="48" width="72" height="72" class="soft"/>
+            <text x="66" y="40" class="sm">3 cm</text>
+            <text x="120" y="88" class="sm">3 cm</text>
+            <text x="66" y="90">Square</text>
+
+            <rect x="150" y="48" width="144" height="72" class="rose"/>
+            <text x="222" y="40" class="sm">6 cm</text>
+            <text x="312" y="88" class="sm">3 cm</text>
+            <text x="222" y="90">Rectangle</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>Are a square (3 cm &times; 3 cm) and a rectangle (6 cm &times; 3 cm) similar?</span></div>
+          <div class="rv pl" data-s="2"><em>Check Angles</em><span>All angles in BOTH are 90&deg;! (Condition 1: PASS)</span></div>
+          <div class="rv pl" data-s="3"><em>Check Ratios</em><span>Top ratio = <span class="frac"><span>3</span><span>6</span></span> = <span class="frac"><span>1</span><span>2</span></span>, Side ratio = <span class="frac"><span>3</span><span>3</span></span> = 1!</span></div>
+          <div class="rv answer" data-s="4"><span class="frac"><span>1</span><span>2</span></span> &ne; 1 &rArr; NOT Similar! (Condition 2 FAILS!)</div>
+        </div>
+      </div>
+    `,
+    n: "Show the mirror-image counterexample: equal angles alone do not guarantee similarity.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Hard / HOTS: Find Unknown Side x &amp; Angle y in Similar Polygons",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 340 185" class="svg">
+            <polygon points="30,150 110,150 130,60 40,60" class="soft"/>
+            <text x="32" y="52">A</text><text x="136" y="52">B</text>
+            <text x="118" y="168">C</text><text x="22" y="168">D</text>
+            <text x="85" y="50" class="sm">4 cm</text><text x="70" y="168" class="sm">6 cm</text>
+            <text x="58" y="138" class="sm">70&deg;</text>
+
+            <polygon points="180,155 300,155 330,20 195,20" class="mint"/>
+            <text x="187" y="15">P</text><text x="336" y="15">Q</text>
+            <text x="308" y="172">R</text><text x="172" y="172">S</text>
+            <text x="262" y="14" class="sm">6 cm</text><text x="240" y="172" class="sm">x</text>
+            <text x="210" y="142" class="sm">y</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>If quad ABCD ~ quad PQRS, AB = 4 cm, DC = 6 cm, PQ = 6 cm, &ang;D = 70&deg;, find x (SR) and y (&ang;S).</span></div>
+          <div class="rv pl" data-s="2"><em>Find y (&ang;S)</em><span>Corresponding angles are equal &rArr; &ang;S = &ang;D &rArr; <b>y = 70&deg;</b></span></div>
+          <div class="rv pl" data-s="3"><em>Set Ratio</em><span><span class="frac"><span>AB</span><span>PQ</span></span> = <span class="frac"><span>DC</span><span>SR</span></span> &rArr; <span class="frac"><span>4</span><span>6</span></span> = <span class="frac"><span>6</span><span>x</span></span></span></div>
+          <div class="rv pl" data-s="4"><em>Solve for x</em><span>4 &times; x = 6 &times; 6 &rArr; 4x = 36 &rArr; x = <span class="frac"><span>36</span><span>4</span></span> = <b>9 cm</b></span></div>
+        </div>
+      </div>
+    `,
+    n: "Walk through extracting corresponding vertices, setting the ratio, and cross-multiplying without skipping a step.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "1-Mark MCQ Traps &amp; Assertion&ndash;Reason",
+    b: `
+      <div class="two">
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Trap 1</em><span>"Two congruent figures are always similar." &rarr; <b>TRUE!</b> (Scale factor = 1)</span></div>
+          <div class="rv pl" data-s="2"><em>Trap 2</em><span>"Two similar figures are always congruent." &rarr; <b>FALSE!</b> (Sizes may differ)</span></div>
+          <div class="rv pl" data-s="3"><em>Trap 3</em><span>"All regular polygons with same sides are similar." &rarr; <b>TRUE!</b></span></div>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="4"><em>Assertion (A)</em><span>All squares of different sides are similar.</span></div>
+          <div class="rv pl" data-s="5"><em>Reason (R)</em><span>In squares, all angles are 90&deg; and sides are proportional.</span></div>
+          <div class="rv answer" data-s="6" style="font-size:19px">Both A &amp; R TRUE, R explains A &rarr; Option (A)!</div>
+        </div>
+      </div>
+    `,
+    n: "Disarm the top three 1-mark MCQ traps and one classic Assertion-Reason question.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Your Turn! Pause and Solve All 4 Questions",
+    b: `
+      <div class="quiz">
+        <div class="rv q" data-s="1"><b>1</b><span>Which of these are ALWAYS similar: (a) All rectangles, (b) All equilateral triangles, (c) All rhombuses?</span></div>
+        <div class="rv q" data-s="2"><b>2</b><span>Are a square of side 5 cm and a rhombus of side 10 cm (with angle 60&deg;) similar? Why?</span></div>
+        <div class="rv q" data-s="3"><b>3</b><span>If quad ABCD ~ quad PQRS with AB = 5 cm, PQ = 15 cm, and BC = 4 cm, find QR.</span></div>
+        <div class="rv q" data-s="4"><b>4</b><span>True or False: If two polygons have equal corresponding angles, they MUST be similar.</span></div>
+      </div>
+      <div class="rv hint" data-s="5">Hit PAUSE! Solve all 4 in your notebook, then press Next for full step-by-step solutions!</div>
+    `,
+    n: "Strict Question-First rule: no answers shown on this slide!",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Your Turn Solutions: Q1 &amp; Q2 (Full Step-by-Step)",
+    b: `
+      <div class="proof">
+        <div class="rv pl" data-s="1"><em>Q1 Question</em><span>Which are ALWAYS similar: (a) Rectangles, (b) Equilateral triangles, (c) Rhombuses?</span></div>
+        <div class="rv pl" data-s="2"><em>Q1 Solution</em><span>Rectangles can have different side ratios (2&times;4 vs 2&times;10). Rhombuses can have different angles (60&deg; vs 80&deg;). Only <b>(b) All equilateral triangles</b> always have 60&deg; angles and equal side ratios!</span></div>
+        <div class="rv pl" data-s="3"><em>Q2 Question</em><span>Are a square (side 5 cm) and a rhombus (side 10 cm, angle 60&deg;) similar?</span></div>
+        <div class="rv pl" data-s="4"><em>Q2 Solution</em><span>Side ratios are all <span class="frac"><span>5</span><span>10</span></span> = <span class="frac"><span>1</span><span>2</span></span>, BUT square angles are 90&deg; while rhombus angle is 60&deg; &ne; 90&deg;. Therefore, <b>NO, NOT similar!</b></span></div>
+      </div>
+    `,
+    n: "Explain Q1 and Q2 cleanly without skipping any check.",
+    init: null
+  },
+  {
+    c: 1,
+    t: "Your Turn Solutions: Q3 &amp; Q4 + Class 1 Wrap-Up!",
+    b: `
+      <div class="proof">
+        <div class="rv pl" data-s="1"><em>Q3 Question</em><span>Quad ABCD ~ quad PQRS, AB = 5 cm, PQ = 15 cm, BC = 4 cm. Find QR.</span></div>
+        <div class="rv pl" data-s="2"><em>Q3 Solution</em><span>Corresponding sides are proportional &rArr; <span class="frac"><span>AB</span><span>PQ</span></span> = <span class="frac"><span>BC</span><span>QR</span></span> &rArr; <span class="frac"><span>5</span><span>15</span></span> = <span class="frac"><span>4</span><span>QR</span></span> &rArr; <span class="frac"><span>1</span><span>3</span></span> = <span class="frac"><span>4</span><span>QR</span></span> &rArr; <b>QR = 12 cm</b>!</span></div>
+        <div class="rv pl" data-s="3"><em>Q4 Question</em><span>True or False: Equal corresponding angles alone guarantee similarity.</span></div>
+        <div class="rv pl" data-s="4"><em>Q4 Solution</em><span><b>FALSE!</b> Counterexample: a 3&times;3 square and a 3&times;6 rectangle both have all 90&deg; angles, yet are NOT similar!</span></div>
+      </div>
+      <div class="rv answer" data-s="5">Awesome! Next in Class 2: The 5-Mark BPT (Thales Theorem) Proof!</div>
+    `,
+    n: "Wrap up Class 1 and tease Class 2 (BPT / Thales Theorem).",
+    init: null
+  }
+];
+
+let i = 0, step = 0, max = 0;
+function show(n, s = 0){
+  i = Math.max(0, Math.min(D.length - 1, n));
+  const d = D[i];
+  $('#tag').textContent = `CLASS ${d.c} · ${names[d.c - 1]}`;
+  $('#title').innerHTML = d.t;
+  $('#body').innerHTML = d.b;
+  $('#note').textContent = 'Teacher Script: ' + d.n;
+  $('#prog').style.width = (((i + 1) / D.length) * 100) + '%';
+  max = Math.max(0, ...[...document.querySelectorAll('#body [data-s]')].map(e => +e.dataset.s).filter(v => v !== 9));
+  step = s < 0 ? max : s;
+  $('#stage').offsetWidth;
+  apply();
+  document.querySelectorAll('#topbar [data-c]').forEach(b => b.classList.toggle('sel', +b.dataset.c === d.c));
+}
+function apply(){
+  document.querySelectorAll('#body [data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s !== 9 && +e.dataset.s <= step));
+  $('#pos').textContent = `Slide ${i + 1}/${D.length} · Step ${step}/${max}`;
+}
+const next = () => { if(step < max){ step++; apply(); } else if(i < D.length - 1) show(i + 1); };
+const prev = () => { if(step > 0){ step--; apply(); } else if(i > 0) show(i - 1, -1); };
+function fit(){
+  const w = $('#wrap');
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(w.clientWidth / 1296, w.clientHeight / 736)})`;
+}
+names.forEach((n, k) => {
+  if(k + 1 !== 1) return;
+  const b = document.createElement('button');
+  b.dataset.c = k + 1;
+  b.textContent = `${k + 1}. ${n}`;
+  b.onclick = () => { show(0); b.blur(); };
+  $('#topbar').append(b);
+});
+$('#nx').onclick = next;
+$('#pv').onclick = prev;
+$('#rp').onclick = () => show(i);
+$('#tn').onclick = () => { $('#note').classList.toggle('show'); fit(); };
+$('#fs').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
+$('#stage').onclick = next;
+addEventListener('keydown', e => {
+  if(['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft', 'PageUp'].includes(e.key)) prev();
+  else if(e.key.toLowerCase() === 't') $('#tn').click();
+});
+addEventListener('resize', fit);
+fit();
+show(0);
+</script>
+<!-- MVG-FIT-START: size-up + overflow guard (injected enhancement) -->
+<style id="mvg-bump">
+ :root{--muted:#334155 !important}
+ .why{color:#1e293b !important}
+ h1{font-size:38px !important;margin:2px 0 13px !important}
+ .box{font-size:24px !important}
+ .say{font-size:27px !important}
+ .pl{font-size:23px !important;padding:11px 18px !important}
+ .pl em{min-width:150px !important;font-size:22px !important}
+ .pl .why{font-size:21px !important}
+ .svg{max-height:480px !important}
+ #body{gap:16px !important}
+</style>
+<script>
+(function(){
+  function fitSvgs(bd){
+    bd.querySelectorAll('svg').forEach(function(svg){
+      var vb=svg.getAttribute('viewBox');
+      if(!vb) return;
+      var parts=vb.trim().split(/[\s,]+/).map(Number);
+      if(parts.length!==4||parts.some(isNaN)) return;
+      if(!svg.dataset.origVb) svg.dataset.origVb=vb;
+      else parts=svg.dataset.origVb.trim().split(/[\s,]+/).map(Number);
+      try{
+        var bb=svg.getBBox();
+        if(!bb||bb.width<=0||bb.height<=0) return;
+        var pad=10;
+        var nx=Math.min(parts[0], Math.floor(bb.x-pad));
+        var ny=Math.min(parts[1], Math.floor(bb.y-pad));
+        var nr=Math.max(parts[0]+parts[2], Math.ceil(bb.x+bb.width+pad));
+        var nb=Math.max(parts[1]+parts[3], Math.ceil(bb.y+bb.height+pad));
+        svg.setAttribute('viewBox', nx+' '+ny+' '+(nr-nx)+' '+(nb-ny));
+      }catch(e){}
+    });
+  }
+  function fit(){
+    var bd=document.getElementById('body'); if(!bd||!bd.children.length) return;
+    fitSvgs(bd);
+    bd.style.transformOrigin='top center';
+    bd.style.transform='none';
+    var sy=(bd.clientHeight-16)/Math.max(bd.scrollHeight,1);
+    var sx=(bd.clientWidth-16)/Math.max(bd.scrollWidth,1);
+    var sc=Math.min(1,sx,sy);
+    var tgt=(sc<1)?('scale('+sc.toFixed(4)+')'):'none';
+    if(bd.style.transform!==tgt) bd.style.transform=tgt;
+  }
+  window.__mvgFit=fit;
+  function init(){
+    var bd=document.getElementById('body'); if(!bd) return;
+    var rafId=0;
+    try{
+      new MutationObserver(function(){
+        cancelAnimationFrame(rafId);
+        rafId=requestAnimationFrame(fit);
+      }).observe(bd,{childList:true,subtree:true,attributeFilter:['class']});
+    }catch(e){}
+    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- MVG-FIT-END -->
+<!-- MVG-MIDROLL-START -->
+<style id="mvg-midroll-css">
+  .mr-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;width:100%;height:100%;align-items:stretch}
+  .mr-card{border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .mr-p{background:#ecfdf5;border:3px solid #10b981}
+  .mr-l{background:#fff1f2;border:3px solid #f43f5e}
+  .mr-s{background:linear-gradient(165deg,#fffbeb 0%,#e0f2fe 100%);border:3px solid #0284c7;box-shadow:0 8px 22px rgba(2,132,199,.14)}
+  .mr-ct{font-size:23px;font-weight:900;line-height:1.15}
+  .mr-p .mr-ct{color:#065f46}
+  .mr-l .mr-ct{color:#9f1239}
+  .mr-s .mr-ct{color:#0c4a6e}
+  .mr-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .mr-tag{border-radius:12px;padding:9px 10px;font-size:18px;font-weight:900}
+  .mr-tg{background:#d1fae5;border:2px solid #059669;color:#065f46}
+  .mr-tr{background:#ffe4e6;border:2px solid #e11d48;color:#9f1239}
+  .mr-chips{display:flex;gap:8px;width:100%}
+  .mr-cu,.mr-cc{flex:1;border-radius:12px;padding:8px 6px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mr-cu{background:#ffffff;border:2px solid #0284c7;color:#0369a1}
+  .mr-cc{background:#fef3c7;border:2px solid #d97706;color:#92400e}
+  .mr-cta{width:100%;background:#0284c7;color:#fff;border-radius:12px;padding:9px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mr-bob{animation:mrBob 2.6s ease-in-out infinite}
+  .mr-pop{animation:mrPop 2s ease-in-out infinite}
+  .mr-tilt{animation:mrTilt 2.4s ease-in-out infinite;transform-origin:center}
+  .mr-st1{animation:mrSteam 1.8s ease-in-out infinite}
+  .mr-st2{animation:mrSteam 1.8s ease-in-out .5s infinite}
+  .mr-tw{animation:mrTw 1.5s ease-in-out infinite;transform-origin:center}
+  .mr-ar{animation:mrAr 1.4s ease-in-out infinite}
+  @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes mrPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.08) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+  @keyframes mrTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  @keyframes mrSteam{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+  @keyframes mrTw{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  @keyframes mrAr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+</style>
+<script>
+(function(){
+  if (typeof D === 'undefined' || !Array.isArray(D) || !D.length) return;
+  if (D.some(function(x){ return x && x._mvgMidRoll; })) return;
+  var mid = Math.floor(D.length / 2);
+  var bodyHtml =
+    '<div class="mr-grid">' +
+      '<div class="mr-card mr-p">' +
+        '<div class="mr-ct">PRACTICE &amp; FREE NOTES</div>' +
+        '<svg class="mr-bob" width="145" height="145" viewBox="0 0 160 160">' +
+          '<rect x="30" y="24" width="88" height="112" rx="14" fill="#fff" stroke="#059669" stroke-width="5"/>' +
+          '<rect x="30" y="24" width="22" height="112" rx="8" fill="#10b981"/>' +
+          '<line x1="64" y1="54" x2="104" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="76" x2="104" y2="76" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="98" x2="94" y2="98" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<g class="mr-tilt"><rect x="96" y="64" width="18" height="58" rx="4" transform="rotate(32 105 93)" fill="#fbbf24" stroke="#92400e" stroke-width="3.5"/><polygon points="82,118 96,126 80,136" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g>' +
+          '<polygon class="mr-tw" points="132,30 136,40 146,44 136,48 132,58 128,48 118,44 128,40" fill="#f59e0b"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tg">Re-Try Examples</div><div class="mr-tag mr-tg">Free PDF in Description</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-l">' +
+        '<div class="mr-ct">LIKE, SUBSCRIBE &amp; SHARE</div>' +
+        '<svg class="mr-pop" width="150" height="150" viewBox="0 0 160 160">' +
+          '<circle cx="80" cy="84" r="56" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>' +
+          '<path d="M54 78 L54 114 L40 114 L40 78 Z" fill="#e11d48"/>' +
+          '<path d="M58 78 L72 48 C75 41 85 43 85 52 L83 68 L108 68 C116 68 120 75 117 83 L111 106 C109 112 104 115 97 115 L58 115 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path class="mr-tw" d="M122 36 C122 29 131 27 135 33 C139 27 148 29 148 36 C148 45 135 54 135 54 C135 54 122 45 122 36 Z" fill="#f43f5e"/>' +
+          '<circle cx="38" cy="44" r="18" fill="#ef4444" stroke="#fff" stroke-width="3"/>' +
+          '<path d="M38 34 C33 34 30 38 30 43 L30 49 L27 52 L49 52 L46 49 L46 43 C46 38 43 34 38 34 Z" fill="#fff"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tr">Tap Like &amp; Bell</div><div class="mr-tag mr-tr">Share With Friends</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-s">' +
+        '<div class="mr-ct">SUPPORT REAL KNOWLEDGE</div>' +
+        '<svg width="150" height="150" viewBox="0 0 170 170">' +
+          '<path class="mr-st1" d="M64 46 C58 34 72 28 66 16" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="mr-st2" d="M88 44 C82 32 96 26 90 14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 58 L112 58 L104 118 C102 130 92 136 76 136 C60 136 50 130 48 118 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<path d="M111 68 C130 68 134 98 109 102" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="64" cy="86" r="4.5" fill="#78350f"/><circle cx="88" cy="86" r="4.5" fill="#78350f"/>' +
+          '<path d="M66 99 Q76 109 86 99" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="mr-pop"><circle cx="132" cy="120" r="24" fill="#0284c7" stroke="#fff" stroke-width="3.5"/><text x="132" y="127" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">UPI</text></g>' +
+        '</svg>' +
+        '<div class="mr-chips"><div class="mr-cu">UPI LINK</div><div class="mr-cc">BUY ME A COFFEE</div></div>' +
+        '<div class="mr-cta"><span>LINKS IN DESCRIPTION BELOW</span><svg class="mr-ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>' +
+      '</div>' +
+    '</div>';
+  D.splice(mid, 0, {
+    _mvgMidRoll: true,
+    c: D[0].c,
+    t: 'Pause &amp; Practice Time!',
+    b: bodyHtml,
+    n: 'Quick pause right here! Take a moment to practice the examples we just solved, and remember, all free study materials and practice sheets for this class are linked in the description below! If you are enjoying this video, please tap Like, Subscribe to Real Knowledge, and Share it with your friends and classmates. Alright, let us jump right back into the next part!'
+  });
+  if (typeof show === 'function') show(0);
+})();
+</script>
+<!-- MVG-MIDROLL-END -->
+</body>
+</html>

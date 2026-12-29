@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths · Chapter 13 · Class 4: 100/100 Board Booster | MoolaVidya Gurukulam</title>
+<style>
+  :root{
+    --stage:#ffffff;
+    --ink:#182840;
+    --muted:#52657d;
+    --blue:#1d63b8;
+    --orange:#e06d1b;
+    --green:#187a4e;
+    --purple:#7342b8;
+    --red:#c93b2b;
+    --border:#dbe4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#132033;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    user-select:none;
+  }
+  #topbar{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    border-bottom:1px solid #223552;
+  }
+  .brand-pill{
+    color:#ffd269;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:.06em;
+    margin-right:6px;
+    text-transform:uppercase;
+  }
+  button{
+    font:inherit;
+    font-weight:800;
+    border:0;
+    border-radius:999px;
+    padding:6px 13px;
+    background:#ffffff;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s, background .15s;
+    font-size:14px;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.sel{background:#ffb83d;color:#182840}
+
+  #wrap{flex:1;position:relative;overflow:hidden}
+  #stage{
+    position:absolute;
+    width:1280px;
+    height:720px;
+    left:50%;
+    top:50%;
+    background:var(--stage);
+    border-radius:22px;
+    padding:18px 34px 20px;
+    transform-origin:center;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:4px;
+  }
+  #tag{
+    display:inline-block;
+    background:#eef5ff;
+    border:2px solid #bfd7f5;
+    color:var(--blue);
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:.07em;
+    padding:4px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .ch-brand{
+    font-size:13px;
+    font-weight:900;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  h1{
+    margin:2px 0 10px;
+    font-size:36px;
+    line-height:1.12;
+    text-align:center;
+    color:var(--ink);
+  }
+  #body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:10px;
+    min-height:0;
+  }
+  .progress-bar{
+    position:absolute;
+    left:0;bottom:0;height:5px;
+    background:linear-gradient(90deg,var(--blue),#3ba3ff);
+    transition:width .25s ease;
+  }
+  #note{
+    display:none;
+    background:#0d1726;
+    color:#ffe6a7;
+    font-size:15px;
+    font-weight:700;
+    text-align:center;
+    padding:8px 18px;
+    border-top:1px solid #223552;
+  }
+  #note.show{display:block}
+  #nav{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    align-items:center;
+    padding:9px;
+    background:#0d1726;
+    border-top:1px solid #223552;
+    color:#dbe4ee;
+  }
+  #pos{min-width:165px;text-align:center;font-weight:900;font-size:15px}
+
+  .rv{opacity:0;transform:translateY(8px);transition:opacity .28s ease, transform .28s ease;pointer-events:none}
+  .rv.on{opacity:1;transform:none;pointer-events:auto}
+
+  .two{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:center;min-height:0}
+  .two.eq{grid-template-columns:1fr 1fr}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+
+  .box{
+    background:#f8fbff;
+    border:2px solid var(--border);
+    border-radius:16px;
+    padding:12px 14px;
+    text-align:center;
+    font-size:18px;
+    line-height:1.4;
+  }
+  .box h3{margin:0 0 6px;font-size:20px;color:var(--blue)}
+  .box.g{background:#eefaf3;border-color:#9dd6b8}.box.g h3{color:var(--green)}
+  .box.y{background:#fff8eb;border-color:#f3cb85}.box.y h3{color:var(--orange)}
+  .box.p{background:#f5effd;border-color:#c9b2ec}.box.p h3{color:var(--purple)}
+
+  .proof{display:grid;gap:8px}
+  .pl{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    background:#f7faff;
+    border:1.5px solid var(--border);
+    border-left:5px solid var(--blue);
+    border-radius:12px;
+    padding:8px 14px;
+    font-size:17.5px;
+    line-height:1.35;
+  }
+  .pl em{font-style:normal;font-weight:900;color:var(--orange);min-width:130px;font-size:15.5px}
+  .pl span{flex:1}
+
+  .answer{
+    background:#e8f8ee;
+    border:2.5px solid #48b87a;
+    color:#14532d;
+    border-radius:14px;
+    padding:10px 16px;
+    font-size:19.5px;
+    font-weight:900;
+    text-align:center;
+  }
+  .qbar{
+    background:#eef5ff;
+    border:2px solid #bfd7f5;
+    border-radius:12px;
+    padding:8px 16px;
+    font-size:18px;
+    font-weight:800;
+    text-align:center;
+    color:var(--ink);
+  }
+
+  table{border-collapse:collapse;width:100%;font-size:15px;font-weight:800}
+  td,th{border:1.5px solid #cbd5e1;padding:4px 7px;text-align:center}
+  th{background:#fff6d6;color:#182840}
+  tr.hi td{background:#e7f7ed;color:#14532d}
+  tr.prev td{background:#fff8eb;color:#9a3412}
+  tr.tot td{background:#eef5ff;color:#1d63b8}
+
+  .quiz{display:grid;gap:10px}
+  .q{
+    background:#f7faff;
+    border:1.5px solid var(--border);
+    border-radius:13px;
+    padding:10px 16px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-size:19px;
+    font-weight:800;
+    min-height:58px;
+  }
+  .q b{
+    background:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    min-width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    font-size:18px;
+  }
+  .q span{flex:1}
+  .hint{text-align:center;color:var(--muted);font-size:17px;font-weight:800}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-family:Consolas,monospace;font-weight:800}
+  .frac>span:first-child{border-bottom:2.2px solid #182840;padding:0 5px 2px}
+  .frac>span:last-child{padding:2px 5px 0}
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <span class="brand-pill">MoolaVidya Gurukulam · Real Knowledge</span>
+  </div>
+  <div id="wrap">
+    <div id="stage">
+      <div class="stage-head">
+        <div id="tag"></div>
+        <div class="ch-brand">CBSE CLASS 10 · CHAPTER 13: STATISTICS (2026–27 SYLLABUS)</div>
+      </div>
+      <h1 id="title"></h1>
+      <div id="body"></div>
+      <div class="progress-bar" id="prog"></div>
+    </div>
+  </div>
+  <div id="note"></div>
+  <div id="nav">
+    <button id="pv">&larr; Back</button>
+    <span id="pos"></span>
+    <button id="nx">Next &rarr;</button>
+    <button id="rp">Replay</button>
+    <button id="tn">Teacher Script (T)</button>
+    <button id="fs">Fullscreen</button>
+  </div>
+
+<script>
+const $ = s => document.querySelector(s);
+const names = ["100/100 BOARD BOOSTER"];
+
+const D = [
+  {
+    c: 4,
+    t: "Welcome! Complete Chapter 13 Formula Cheat-Sheet",
+    b: `
+      <div class="grid2">
+        <div class="box rv" data-s="1">
+          <h3>1. Mean (3 Methods)</h3>
+          <p>Direct: x&#772; = &Sigma;f<sub>i</sub>x<sub>i</sub> / &Sigma;f<sub>i</sub></p>
+          <p>Assumed Mean: a + (&Sigma;f<sub>i</sub>d<sub>i</sub> / &Sigma;f<sub>i</sub>)</p>
+          <p>Step-Deviation: a + (&Sigma;f<sub>i</sub>u<sub>i</sub> / &Sigma;f<sub>i</sub>) &times; h</p>
+        </div>
+        <div class="box y rv" data-s="2">
+          <h3>2. Mode (0-1-2 Ladder)</h3>
+          <p>Mode = l + <span class="frac"><span>f<sub>1</sub> &minus; f<sub>0</sub></span><span>2f<sub>1</sub> &minus; f<sub>0</sub> &minus; f<sub>2</sub></span></span> &times; h</p>
+          <p style="font-size:16px">f<sub>1</sub> = max freq, f<sub>0</sub> = above, f<sub>2</sub> = below</p>
+        </div>
+        <div class="box g rv" data-s="3">
+          <h3>3. Median (Golden cf Trap!)</h3>
+          <p>Median = l + <span class="frac"><span>N/2 &minus; cf</span><span>f</span></span> &times; h</p>
+          <p style="font-size:16px">cf = cumulative freq of <b>preceding</b> class!</p>
+        </div>
+        <div class="box p rv" data-s="4">
+          <h3>4. Empirical Formula</h3>
+          <p style="font-size:24px"><b>3 Median = Mode + 2 Mean</b></p>
+          <p style="font-size:16px">(Ogive graphs are DELETED in 2025&ndash;27 syllabus!)</p>
+        </div>
+      </div>
+    `,
+    n: "Welcome to Class 4, our 100/100 Board Booster! Here is your complete Chapter 13 formula cheat-sheet: Mean, Mode, Median, and the Empirical Formula!"
+  },
+  {
+    c: 4,
+    t: "The Empirical Relationship: 3 Median = Mode + 2 Mean",
+    b: `
+      <div class="two eq">
+        <div class="box p">
+          <h3>Memory Trick: Alphabetical &amp; Coefficient!</h3>
+          <p style="font-size:25px"><b>3 Median = Mode + 2 Mean</b></p>
+          <div class="proof" style="text-align:left;margin-top:8px">
+            <div class="pl rv" data-s="1"><em>Find Mode</em><span>Mode = <b>3 Median &minus; 2 Mean</b></span></div>
+            <div class="pl rv" data-s="2"><em>Find Mean</em><span>Mean = <span class="frac"><span>3 Median &minus; Mode</span><span>2</span></span></span></div>
+          </div>
+        </div>
+        <div class="box g">
+          <h3>Worked Board MCQ (1 Mark)</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="3"><em>Question</em><span>If <b>Mean = 24</b> and <b>Mode = 30</b>, find <b>Median</b>.</span></div>
+            <div class="pl rv" data-s="4"><em>Substitute</em><span>3 Median = 30 + 2(24) = 30 + 48 = <b>78</b></span></div>
+            <div class="answer rv" data-s="5">Median = 78 / 3 = <b>26</b>!</div>
+          </div>
+        </div>
+      </div>
+    `,
+    n: "Remember 3 Median = Mode + 2 Mean! If Mean = 24 and Mode = 30, then 3 Median = 30 + 48 = 78, so Median = 26!"
+  },
+  {
+    c: 4,
+    t: "1-Mark MCQ Trap #1: Sum of Limits of Modal &amp; Median Class!",
+    b: `
+      <div class="qbar">Q (CBSE PYQ): Find the sum of the lower limit of the Modal Class and upper limit of the Median Class.</div>
+      <div class="two">
+        <table>
+          <tr><th>Class</th><th>f</th><th>cf</th></tr>
+          <tr><td>0&ndash;5</td><td>10</td><td>10</td></tr>
+          <tr><td>5&ndash;10</td><td>15</td><td>25</td></tr>
+          <tr class="hi"><td>10&ndash;15</td><td>12</td><td><b>37 (&ge;33)</b></td></tr>
+          <tr class="prev"><td>15&ndash;20</td><td><b>20 (MAX!)</b></td><td>57</td></tr>
+          <tr><td>20&ndash;25</td><td>9</td><td>66 (N)</td></tr>
+        </table>
+        <div class="proof">
+          <div class="pl rv" data-s="1"><em>Modal Class</em><span>Highest f = 20 &rArr; <b>15&ndash;20</b> &rArr; Lower limit = <b>15</b></span></div>
+          <div class="pl rv" data-s="2"><em>Median Class</em><span>N = 66 &rArr; N/2 = <b>33</b>; first cf &ge; 33 is 37 &rArr; <b>10&ndash;15</b></span></div>
+          <div class="pl rv" data-s="3"><em>Upper Limit</em><span>Upper limit of Median Class 10&ndash;15 = <b>15</b></span></div>
+          <div class="answer rv" data-s="4">Sum = 15 + 15 = <b>30</b>!</div>
+        </div>
+      </div>
+    `,
+    n: "Classic CBSE 1-mark MCQ! Modal Class is 15-20 (lower limit 15). N/2 = 33 gives Median Class 10-15 (upper limit 15). Sum = 15 + 15 = 30!"
+  },
+  {
+    c: 4,
+    t: "1-Mark MCQ Trap #2: Empirical Algebraic Manipulation",
+    b: `
+      <div class="qbar">Q (CBSE HOTS MCQ): If <b>Mode &minus; Mean = 12</b>, find <b>Median &minus; Mean</b>.</div>
+      <div class="proof">
+        <div class="pl rv" data-s="1"><em>Step 1 (Formula)</em><span>Start with <b>3 Median = Mode + 2 Mean</b></span></div>
+        <div class="pl rv" data-s="2"><em>Step 2 (Subtract 3 Mean)</em><span>3 Median &minus; 3 Mean = Mode + 2 Mean &minus; 3 Mean</span></div>
+        <div class="pl rv" data-s="3"><em>Step 3 (Factor 3)</em><span>3(Median &minus; Mean) = <b>Mode &minus; Mean</b></span></div>
+        <div class="pl rv" data-s="4"><em>Step 4 (Substitute 12)</em><span>3(Median &minus; Mean) = 12 &rArr; Median &minus; Mean = 12 / 3</span></div>
+        <div class="answer rv" data-s="5">Median &minus; Mean = <b>4</b>! (Golden Ratio: Mode&minus;Mean = 3(Median&minus;Mean)!)</div>
+      </div>
+    `,
+    n: "HOTS MCQ! Subtract 3 Mean from both sides of 3 Median = Mode + 2 Mean to get 3(Median - Mean) = Mode - Mean. So 12 / 3 = 4!"
+  },
+  {
+    c: 4,
+    t: "Assertion &amp; Reason Mastery (Questions 19 &amp; 20)",
+    b: `
+      <div class="two eq">
+        <div class="box y">
+          <h3>A&amp;R #1: Discontinuous Class Size</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="1"><em>Assertion (A)</em><span>For 11&ndash;20, 21&ndash;30, true class size h is <b>10</b> (not 9).</span></div>
+            <div class="pl rv" data-s="2"><em>Reason (R)</em><span>Continuous boundaries are 10.5&ndash;20.5, so h = 20.5 &minus; 10.5 = 10.</span></div>
+            <div class="answer rv" data-s="3">Both A &amp; R TRUE, R explains A &rarr; <b>Option (A)</b>!</div>
+          </div>
+        </div>
+        <div class="box p">
+          <h3>A&amp;R #2: Empirical Formula</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="4"><em>Assertion (A)</em><span>If Mean = 10 and Median = 12, then Mode = 16.</span></div>
+            <div class="pl rv" data-s="5"><em>Reason (R)</em><span>Empirical relation is Mode = 2 Median &minus; 3 Mean.</span></div>
+            <div class="answer rv" data-s="6">A is TRUE (3&times;12 &minus; 2&times;10 = 16), R is FALSE (3 Median &minus; 2 Mean) &rarr; <b>Option (C)</b>!</div>
+          </div>
+        </div>
+      </div>
+    `,
+    n: "In A&R 1, both are true and R explains A (Option A). In A&R 2, A is true (Mode=16) but R swaps the 2 and 3, so R is false (Option C)!"
+  },
+  {
+    c: 4,
+    t: "4-Mark CBSE Case Study (Part 1): 100m Sprint Race",
+    b: `
+      <div class="qbar">40 students ran a 100m sprint. Their finish times (in seconds) are recorded below:</div>
+      <div class="two">
+        <table>
+          <tr><th>Time (sec)</th><th>Students (f<sub>i</sub>)</th></tr>
+          <tr><td>0&ndash;20</td><td>8</td></tr>
+          <tr><td>20&ndash;40</td><td>10</td></tr>
+          <tr class="hi"><td>40&ndash;60</td><td><b>13</b></td></tr>
+          <tr><td>60&ndash;80</td><td>6</td></tr>
+          <tr><td>80&ndash;100</td><td>3</td></tr>
+          <tr class="tot"><td>Total</td><td><b>N = 40</b></td></tr>
+        </table>
+        <div class="proof">
+          <div class="pl rv" data-s="1"><em>(i) 1 Mark</em><span>Identify the <b>Modal Class</b> and write its lower limit <b>l</b>.</span></div>
+          <div class="pl rv" data-s="2"><em>(ii) 1 Mark</em><span>Find the <b>Mode</b> of the sprint times.</span></div>
+          <div class="pl rv" data-s="3"><em>(iii) 2 Marks</em><span>Find the <b>Mean</b> sprint time using Direct Method.</span></div>
+          <div class="pl rv" data-s="4"><em>OR (iii) 2 Marks</em><span>Find the <b>Median</b> sprint time.</span></div>
+        </div>
+      </div>
+    `,
+    n: "Here is a 4-mark CBSE Case Study on a 100-meter sprint race for 40 students. Read all sub-questions carefully before we solve them on the next slide!"
+  },
+  {
+    c: 4,
+    t: "4-Mark CBSE Case Study (Part 2): Full Step-by-Step Solutions",
+    b: `
+      <div class="grid2">
+        <div class="box g">
+          <h3>(i) &amp; (ii) Modal Class &amp; Mode</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="1"><em>(i) Modal Class</em><span>Max f = 13 &rArr; <b>40&ndash;60</b>, &nbsp; l = <b>40</b></span></div>
+            <div class="pl rv" data-s="2"><em>(ii) Mode</em><span>40 + <span class="frac"><span>13 &minus; 10</span><span>26 &minus; 10 &minus; 6</span></span> &times; 20 = 40 + <span class="frac"><span>3</span><span>10</span></span> &times; 20 = <b>46 sec</b></span></div>
+          </div>
+        </div>
+        <div class="box">
+          <h3>(iii) Mean &amp; OR Median</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="3"><em>Mean</em><span>&Sigma;f<sub>i</sub>x<sub>i</sub> = 8(10)+10(30)+13(50)+6(70)+3(90) = <b>1720</b><br>Mean = 1720 / 40 = <b>43 sec</b></span></div>
+            <div class="pl rv" data-s="4"><em>OR Median</em><span>N/2=20, cf=[8,18,31,37,40] &rArr; 40&ndash;60<br>40 + <span class="frac"><span>20 &minus; 18</span><span>13</span></span> &times; 20 = 40 + <span class="frac"><span>40</span><span>13</span></span> = <b>43.08 sec</b></span></div>
+          </div>
+        </div>
+      </div>
+    `,
+    n: "Solutions: (i) Modal class 40-60, l=40. (ii) Mode = 46 sec. (iii) Mean = 1720/40 = 43 sec. OR Median = 40 + 40/13 = 43.08 sec!"
+  },
+  {
+    c: 4,
+    t: "5-Mark HOTS PYQ (Part 1): Median = 525, N = 100 (Find x &amp; y)",
+    b: `
+      <div class="qbar">Q (CBSE Board 5-Mark): If the Median of the data below is <b>525</b> and N = <b>100</b>, find <b>x</b> and <b>y</b>.</div>
+      <div class="two">
+        <table>
+          <tr><th>Class</th><th>f</th><th>cf</th></tr>
+          <tr><td>0&ndash;100</td><td>2</td><td>2</td></tr>
+          <tr><td>100&ndash;200</td><td>5</td><td>7</td></tr>
+          <tr><td>200&ndash;300</td><td><b>x</b></td><td>7 + x</td></tr>
+          <tr><td>300&ndash;400</td><td>12</td><td>19 + x</td></tr>
+          <tr class="prev"><td>400&ndash;500</td><td>17</td><td><b>36 + x (cf!)</b></td></tr>
+        </table>
+        <table>
+          <tr><th>Class</th><th>f</th><th>cf</th></tr>
+          <tr class="hi"><td>500&ndash;600</td><td><b>20 (f!)</b></td><td>56 + x</td></tr>
+          <tr><td>600&ndash;700</td><td><b>y</b></td><td>56 + x + y</td></tr>
+          <tr><td>700&ndash;800</td><td>9</td><td>65 + x + y</td></tr>
+          <tr><td>800&ndash;900</td><td>7</td><td>72 + x + y</td></tr>
+          <tr><td>900&ndash;1000</td><td>4</td><td><b>76 + x + y</b></td></tr>
+        </table>
+      </div>
+      <div class="answer rv" data-s="1">Spot: Median = 525 lies in <b>500&ndash;600</b>! So l = 500, h = 100, f = 20, cf = 36 + x!</div>
+    `,
+    n: "Famous 5-mark Board PYQ! Build the cf column carefully: total frequency is 76 + x + y, and Median 525 lies in 500-600!"
+  },
+  {
+    c: 4,
+    t: "5-Mark HOTS PYQ (Part 2): Step-by-Step Solution",
+    b: `
+      <div class="proof">
+        <div class="pl rv" data-s="1"><em>Eq 1 (Total N=100)</em><span>76 + x + y = 100 &rArr; <b>x + y = 24</b></span></div>
+        <div class="pl rv" data-s="2"><em>Values</em><span>N/2 = 50, &nbsp; l = 500, &nbsp; h = 100, &nbsp; f = 20, &nbsp; cf = <b>36 + x</b></span></div>
+        <div class="pl rv" data-s="3"><em>Substitute</em><span>525 = 500 + <span class="frac"><span>50 &minus; (36 + x)</span><span>20</span></span> &times; 100</span></div>
+        <div class="pl rv" data-s="4"><em>Simplify</em><span>25 = (14 &minus; x) &times; 5 &rArr; 5 = 14 &minus; x &rArr; <b>x = 9</b></span></div>
+        <div class="pl rv" data-s="5"><em>Find y</em><span>y = 24 &minus; 9 = <b>15</b></span></div>
+        <div class="answer rv" data-s="6">x = 9 and y = 15! (Full 5/5 Marks!)</div>
+      </div>
+    `,
+    n: "Step-by-step: 76 + x + y = 100 gives x + y = 24. Then 25 = (14 - x)*5 gives 5 = 14 - x, so x = 9 and y = 15!"
+  },
+  {
+    c: 4,
+    t: "Final Boss Challenge! Pause &amp; Solve All 4 Board Questions",
+    b: `
+      <div class="quiz">
+        <div class="q"><b>1</b><span>[Empirical] If Median = <b>20</b> and Mean = <b>18</b>, find <b>Mode</b>.</span></div>
+        <div class="q"><b>2</b><span>[MCQ Trap] For <b>0&ndash;10 (5), 10&ndash;20 (12), 20&ndash;30 (8)</b>, find Mode!</span></div>
+        <div class="q"><b>3</b><span>[Median] For <b>0&ndash;10 (4), 10&ndash;20 (6), 20&ndash;30 (10)</b>, find Median!</span></div>
+        <div class="q"><b>4</b><span>[HOTS] If <b>Mode &minus; Median = 24</b>, find <b>Median &minus; Mean</b> using Empirical Formula!</span></div>
+      </div>
+      <div class="hint">Pause here! Solve all 4 Final Boss questions before checking the solutions!</div>
+    `,
+    n: "Final Boss Challenge! Pause the video and solve all 4 board-level questions before checking the solutions."
+  },
+  {
+    c: 4,
+    t: "Final Boss Solutions: Q1 &amp; Q2 (Full Step-by-Step)",
+    b: `
+      <div class="two eq">
+        <div class="box p">
+          <h3>Q1 Solution (Empirical)</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="1"><em>Formula</em><span>3 Median = Mode + 2 Mean</span></div>
+            <div class="pl rv" data-s="2"><em>Rearrange</em><span>Mode = 3(20) &minus; 2(18)</span></div>
+            <div class="pl rv" data-s="3"><em>Compute</em><span>60 &minus; 36 = <b>24</b></span></div>
+            <div class="answer rv" data-s="4">Mode = 24!</div>
+          </div>
+        </div>
+        <div class="box g">
+          <h3>Q2 Solution (Mode)</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="1"><em>Modal Class</em><span>Max f = 12 &rArr; <b>10&ndash;20</b> (l=10, h=10, f<sub>0</sub>=5, f<sub>1</sub>=12, f<sub>2</sub>=8)</span></div>
+            <div class="pl rv" data-s="2"><em>Substitute</em><span>10 + <span class="frac"><span>12 &minus; 5</span><span>24 &minus; 5 &minus; 8</span></span> &times; 10 = 10 + <span class="frac"><span>70</span><span>11</span></span></span></div>
+            <div class="answer rv" data-s="3">Mode = 10 + 6.36 = <b>16.36</b>!</div>
+          </div>
+        </div>
+      </div>
+    `,
+    n: "Q1 gives Mode = 60 - 36 = 24. Q2 gives Mode = 10 + 70/11 = 16.36."
+  },
+  {
+    c: 4,
+    t: "Final Boss Solutions: Q3 &amp; Q4 + Chapter 13 Victory!",
+    b: `
+      <div class="two eq">
+        <div class="box y">
+          <h3>Q3 Solution (Median)</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="1"><em>cf &amp; N/2</em><span>cf = [4, <b>10</b>, 20]; &nbsp; N = 20 &rArr; <b>N/2 = 10</b></span></div>
+            <div class="pl rv" data-s="2"><em>Exact Match!</em><span>10 &ge; 10 &rArr; Median Class = <b>10&ndash;20</b> (l=10, h=10, cf=4, f=6)</span></div>
+            <div class="answer rv" data-s="3">10 + <span class="frac"><span>10 &minus; 4</span><span>6</span></span> &times; 10 = 10 + 10 = <b>20</b>!</div>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Q4 Solution (HOTS Empirical)</h3>
+          <div class="proof" style="text-align:left">
+            <div class="pl rv" data-s="1"><em>Formula</em><span>3 Median = Mode + 2 Mean</span></div>
+            <div class="pl rv" data-s="2"><em>Subtract Median</em><span>2 Median &minus; 2 Mean = Mode &minus; Median</span></div>
+            <div class="answer rv" data-s="3">2(Median &minus; Mean) = 24 &rArr; Median &minus; Mean = <b>12</b>!</div>
+          </div>
+        </div>
+      </div>
+      <div class="answer rv" data-s="4">CHAPTER 13 COMPLETE! You are 100/100 Board Ready!</div>
+    `,
+    n: "Q3 gives Median = 20. Q4 gives 2(Median - Mean) = 24, so Median - Mean = 12! Congratulations on mastering Chapter 13 Statistics!"
+  }
+];
+
+let i = 0, step = 0, max = 0;
+function show(n, s = 0){
+  i = Math.max(0, Math.min(D.length - 1, n));
+  const d = D[i];
+  $('#tag').textContent = `CLASS ${d.c} · ${names[0]}`;
+  $('#title').innerHTML = d.t;
+  $('#body').innerHTML = d.b;
+  $('#note').textContent = 'Teacher Script: ' + d.n;
+  $('#prog').style.width = (((i + 1) / D.length) * 100) + '%';
+  max = Math.max(0, ...[...document.querySelectorAll('#body [data-s]')].map(e => +e.dataset.s));
+  step = s < 0 ? max : s;
+  $('#stage').offsetWidth;
+  apply();
+}
+function apply(){
+  document.querySelectorAll('#body [data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s <= step));
+  $('#pos').textContent = `Slide ${i + 1}/${D.length} · Step ${step}/${max}`;
+}
+const next = () => { if(step < max){ step++; apply(); } else if(i < D.length - 1) show(i + 1); };
+const prev = () => { if(step > 0){ step--; apply(); } else if(i > 0) show(i - 1, -1); };
+function fit(){
+  const w = $('#wrap');
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(w.clientWidth / 1296, w.clientHeight / 736)})`;
+}
+const b = document.createElement('button');
+b.className = 'sel';
+b.textContent = `4. ${names[0]}`;
+b.onclick = () => { show(0); b.blur(); };
+$('#topbar').append(b);
+$('#nx').onclick = next;
+$('#pv').onclick = prev;
+$('#rp').onclick = () => show(i);
+$('#tn').onclick = () => { $('#note').classList.toggle('show'); fit(); };
+$('#fs').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
+$('#stage').onclick = next;
+addEventListener('keydown', e => {
+  if(['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft', 'PageUp'].includes(e.key)) prev();
+  else if(e.key.toLowerCase() === 't') $('#tn').click();
+});
+addEventListener('resize', fit);
+fit();
+show(0);
+</script>
+<!-- MVG-FIT-START: size-up + overflow guard (injected enhancement) -->
+<style id="mvg-bump">
+ :root{--muted:#334155 !important}
+ .why{color:#1e293b !important}
+ h1{font-size:38px !important;margin:2px 0 13px !important}
+ .box{font-size:24px !important}
+ .say{font-size:27px !important}
+ .pl{font-size:23px !important;padding:11px 18px !important}
+ .pl em{min-width:150px !important;font-size:22px !important}
+ .pl .why{font-size:21px !important}
+ .svg{max-height:480px !important}
+ #body{gap:16px !important}
+</style>
+<script>
+(function(){
+  function fitSvgs(bd){
+    bd.querySelectorAll('svg').forEach(function(svg){
+      var vb=svg.getAttribute('viewBox');
+      if(!vb) return;
+      var parts=vb.trim().split(/[\s,]+/).map(Number);
+      if(parts.length!==4||parts.some(isNaN)) return;
+      if(!svg.dataset.origVb) svg.dataset.origVb=vb;
+      else parts=svg.dataset.origVb.trim().split(/[\s,]+/).map(Number);
+      try{
+        var bb=svg.getBBox();
+        if(!bb||bb.width<=0||bb.height<=0) return;
+        var pad=10;
+        var nx=Math.min(parts[0], Math.floor(bb.x-pad));
+        var ny=Math.min(parts[1], Math.floor(bb.y-pad));
+        var nr=Math.max(parts[0]+parts[2], Math.ceil(bb.x+bb.width+pad));
+        var nb=Math.max(parts[1]+parts[3], Math.ceil(bb.y+bb.height+pad));
+        svg.setAttribute('viewBox', nx+' '+ny+' '+(nr-nx)+' '+(nb-ny));
+      }catch(e){}
+    });
+  }
+  function fit(){
+    var bd=document.getElementById('body'); if(!bd||!bd.children.length) return;
+    fitSvgs(bd);
+    bd.style.transformOrigin='top center';
+    bd.style.transform='none';
+    var sy=(bd.clientHeight-16)/Math.max(bd.scrollHeight,1);
+    var sx=(bd.clientWidth-16)/Math.max(bd.scrollWidth,1);
+    var sc=Math.min(1,sx,sy);
+    var tgt=(sc<1)?('scale('+sc.toFixed(4)+')'):'none';
+    if(bd.style.transform!==tgt) bd.style.transform=tgt;
+  }
+  window.__mvgFit=fit;
+  function init(){
+    var bd=document.getElementById('body'); if(!bd) return;
+    var rafId=0;
+    try{
+      new MutationObserver(function(){
+        cancelAnimationFrame(rafId);
+        rafId=requestAnimationFrame(fit);
+      }).observe(bd,{childList:true,subtree:true,attributeFilter:['class']});
+    }catch(e){}
+    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- MVG-FIT-END -->
+<!-- MVG-MIDROLL-START -->
+<style id="mvg-midroll-css">
+  .mr-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;width:100%;height:100%;align-items:stretch}
+  .mr-card{border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .mr-p{background:#ecfdf5;border:3px solid #10b981}
+  .mr-l{background:#fff1f2;border:3px solid #f43f5e}
+  .mr-s{background:linear-gradient(165deg,#fffbeb 0%,#e0f2fe 100%);border:3px solid #0284c7;box-shadow:0 8px 22px rgba(2,132,199,.14)}
+  .mr-ct{font-size:23px;font-weight:900;line-height:1.15}
+  .mr-p .mr-ct{color:#065f46}
+  .mr-l .mr-ct{color:#9f1239}
+  .mr-s .mr-ct{color:#0c4a6e}
+  .mr-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .mr-tag{border-radius:12px;padding:9px 10px;font-size:18px;font-weight:900}
+  .mr-tg{background:#d1fae5;border:2px solid #059669;color:#065f46}
+  .mr-tr{background:#ffe4e6;border:2px solid #e11d48;color:#9f1239}
+  .mr-chips{display:flex;gap:8px;width:100%}
+  .mr-cu,.mr-cc{flex:1;border-radius:12px;padding:8px 6px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mr-cu{background:#ffffff;border:2px solid #0284c7;color:#0369a1}
+  .mr-cc{background:#fef3c7;border:2px solid #d97706;color:#92400e}
+  .mr-cta{width:100%;background:#0284c7;color:#fff;border-radius:12px;padding:9px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mr-bob{animation:mrBob 2.6s ease-in-out infinite}
+  .mr-pop{animation:mrPop 2s ease-in-out infinite}
+  .mr-tilt{animation:mrTilt 2.4s ease-in-out infinite;transform-origin:center}
+  .mr-st1{animation:mrSteam 1.8s ease-in-out infinite}
+  .mr-st2{animation:mrSteam 1.8s ease-in-out .5s infinite}
+  .mr-tw{animation:mrTw 1.5s ease-in-out infinite;transform-origin:center}
+  .mr-ar{animation:mrAr 1.4s ease-in-out infinite}
+  @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes mrPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.08) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+  @keyframes mrTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  @keyframes mrSteam{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+  @keyframes mrTw{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  @keyframes mrAr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+</style>
+<script>
+(function(){
+  if (typeof D === 'undefined' || !Array.isArray(D) || !D.length) return;
+  if (D.some(function(x){ return x && x._mvgMidRoll; })) return;
+  var mid = Math.floor(D.length / 2);
+  var bodyHtml =
+    '<div class="mr-grid">' +
+      '<div class="mr-card mr-p">' +
+        '<div class="mr-ct">PRACTICE &amp; FREE NOTES</div>' +
+        '<svg class="mr-bob" width="145" height="145" viewBox="0 0 160 160">' +
+          '<rect x="30" y="24" width="88" height="112" rx="14" fill="#fff" stroke="#059669" stroke-width="5"/>' +
+          '<rect x="30" y="24" width="22" height="112" rx="8" fill="#10b981"/>' +
+          '<line x1="64" y1="54" x2="104" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="76" x2="104" y2="76" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="98" x2="94" y2="98" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<g class="mr-tilt"><rect x="96" y="64" width="18" height="58" rx="4" transform="rotate(32 105 93)" fill="#fbbf24" stroke="#92400e" stroke-width="3.5"/><polygon points="82,118 96,126 80,136" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g>' +
+          '<polygon class="mr-tw" points="132,30 136,40 146,44 136,48 132,58 128,48 118,44 128,40" fill="#f59e0b"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tg">Re-Try Examples</div><div class="mr-tag mr-tg">Free PDF in Description</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-l">' +
+        '<div class="mr-ct">LIKE, SUBSCRIBE &amp; SHARE</div>' +
+        '<svg class="mr-pop" width="150" height="150" viewBox="0 0 160 160">' +
+          '<circle cx="80" cy="84" r="56" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>' +
+          '<path d="M54 78 L54 114 L40 114 L40 78 Z" fill="#e11d48"/>' +
+          '<path d="M58 78 L72 48 C75 41 85 43 85 52 L83 68 L108 68 C116 68 120 75 117 83 L111 106 C109 112 104 115 97 115 L58 115 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path class="mr-tw" d="M122 36 C122 29 131 27 135 33 C139 27 148 29 148 36 C148 45 135 54 135 54 C135 54 122 45 122 36 Z" fill="#f43f5e"/>' +
+          '<circle cx="38" cy="44" r="18" fill="#ef4444" stroke="#fff" stroke-width="3"/>' +
+          '<path d="M38 34 C33 34 30 38 30 43 L30 49 L27 52 L49 52 L46 49 L46 43 C46 38 43 34 38 34 Z" fill="#fff"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tr">Tap Like &amp; Bell</div><div class="mr-tag mr-tr">Share With Friends</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-s">' +
+        '<div class="mr-ct">SUPPORT REAL KNOWLEDGE</div>' +
+        '<svg width="150" height="150" viewBox="0 0 170 170">' +
+          '<path class="mr-st1" d="M64 46 C58 34 72 28 66 16" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="mr-st2" d="M88 44 C82 32 96 26 90 14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 58 L112 58 L104 118 C102 130 92 136 76 136 C60 136 50 130 48 118 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<path d="M111 68 C130 68 134 98 109 102" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="64" cy="86" r="4.5" fill="#78350f"/><circle cx="88" cy="86" r="4.5" fill="#78350f"/>' +
+          '<path d="M66 99 Q76 109 86 99" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="mr-pop"><circle cx="132" cy="120" r="24" fill="#0284c7" stroke="#fff" stroke-width="3.5"/><text x="132" y="127" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">UPI</text></g>' +
+        '</svg>' +
+        '<div class="mr-chips"><div class="mr-cu">UPI LINK</div><div class="mr-cc">BUY ME A COFFEE</div></div>' +
+        '<div class="mr-cta"><span>LINKS IN DESCRIPTION BELOW</span><svg class="mr-ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>' +
+      '</div>' +
+    '</div>';
+  D.splice(mid, 0, {
+    _mvgMidRoll: true,
+    c: D[0].c,
+    t: 'Pause &amp; Practice Time!',
+    b: bodyHtml,
+    n: 'Quick pause right here! Take a moment to practice the examples we just solved, and remember, all free study materials and practice sheets for this class are linked in the description below! If you are enjoying this video, please tap Like, Subscribe to Real Knowledge, and Share it with your friends and classmates. Alright, let us jump right back into the next part!'
+  });
+  if (typeof show === 'function') show(0);
+})();
+</script>
+<!-- MVG-MIDROLL-END -->
+</body>
+</html>

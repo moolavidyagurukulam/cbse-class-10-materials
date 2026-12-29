@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths · Chapter 12 · Class 3: Volume of Solids | MoolaVidya Gurukulam</title>
+<style>
+  :root{
+    --stage:#ffffff;
+    --ink:#182840;
+    --muted:#52657d;
+    --blue:#1d63b8;
+    --orange:#e06d1b;
+    --green:#187a4e;
+    --purple:#7342b8;
+    --red:#c93b2b;
+    --border:#dbe4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#132033;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    user-select:none;
+  }
+  #topbar{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    border-bottom:1px solid #223552;
+  }
+  .brand-pill{
+    color:#ffd269;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:.06em;
+    margin-right:6px;
+    text-transform:uppercase;
+  }
+  button{
+    font:inherit;
+    font-weight:800;
+    border:0;
+    border-radius:999px;
+    padding:6px 13px;
+    background:#ffffff;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s, background .15s;
+    font-size:14px;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.sel{background:#ffb83d;color:#182840}
+
+  #wrap{flex:1;position:relative;overflow:hidden}
+  #stage{
+    position:absolute;
+    width:1280px;
+    height:720px;
+    left:50%;
+    top:50%;
+    background:var(--stage);
+    border-radius:22px;
+    padding:14px 30px 16px;
+    transform-origin:center;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:4px;
+  }
+  #tag{
+    display:inline-block;
+    background:#eef5ff;
+    border:2px solid #bfd7f5;
+    color:var(--blue);
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:.07em;
+    padding:4px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .ch-brand{
+    font-size:13px;
+    font-weight:900;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  h1{
+    margin:2px 0 8px;
+    font-size:34px;
+    line-height:1.12;
+    text-align:center;
+    color:var(--ink);
+  }
+  #body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+    min-height:0;
+  }
+  .progress-bar{
+    position:absolute;
+    left:0;bottom:0;height:5px;
+    background:linear-gradient(90deg,var(--blue),#3ba3ff);
+    transition:width .25s ease;
+  }
+  #note{
+    display:none;
+    background:#0d1726;
+    color:#ffe6a7;
+    font-size:18.5px;
+    font-weight:700;
+    text-align:center;
+    padding:8px 18px;
+    border-top:1px solid #223552;
+  }
+  #note.show{display:block}
+  #nav{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    align-items:center;
+    padding:9px;
+    background:#0d1726;
+    border-top:1px solid #223552;
+    color:#dbe4ee;
+  }
+  #pos{min-width:165px;text-align:center;font-weight:900;font-size:15px}
+
+  .rv{opacity:0;transform:translateY(8px);transition:opacity .28s ease, transform .28s ease;pointer-events:none}
+  .rv.on{opacity:1;transform:none;pointer-events:auto}
+
+  .two{display:grid;grid-template-columns:1fr 1.38fr;gap:22px;align-items:center;min-height:0}
+  .two.eq{grid-template-columns:1fr 1fr}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+
+  .box{
+    background:#f8fbff;
+    border:2px solid var(--border);
+    border-radius:16px;
+    padding:12px 16px;
+    text-align:center;
+    font-size:20px;
+    line-height:1.38;
+  }
+  .box h3{margin:0 0 6px;font-size:22px;color:var(--blue)}
+  .box.g{background:#eefaf3;border-color:#9dd6b8}.box.g h3{color:var(--green)}
+  .box.y{background:#fff8eb;border-color:#f3cb85}.box.y h3{color:var(--orange)}
+
+  .proof{display:grid;gap:8px}
+  .pl{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    background:#f7faff;
+    border:1.5px solid var(--border);
+    border-left:5px solid var(--blue);
+    border-radius:12px;
+    padding:8px 14px;
+    font-size:18.5px;
+    line-height:1.35;
+  }
+  .pl em{font-style:normal;font-weight:900;color:var(--orange);min-width:142px;font-size:16px}
+  .pl span{flex:1}
+
+  .answer{
+    background:#e8f8ee;
+    border:2.5px solid #48b87a;
+    color:#14532d;
+    border-radius:14px;
+    padding:10px 18px;
+    font-size:20.5px;
+    font-weight:900;
+    text-align:center;
+  }
+  .warn{
+    background:#fff4f0;
+    border:2px solid #f0957d;
+    color:#9c2a1b;
+    border-radius:12px;
+    padding:9px 16px;
+    font-weight:800;
+    text-align:center;
+    font-size:18px;
+  }
+
+  .svg{width:100%;max-height:400px}
+  .svg text{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-weight:800;fill:#182840;font-size:13.5px;text-anchor:middle}
+  .svg text.sm{font-size:12px;fill:#2b3e58}
+  .svg text.bl{font-size:13.5px;fill:#1d63b8}
+  .svg text.or{font-size:13.5px;fill:#e06d1b}
+  .svg text.gr{font-size:13.5px;fill:#187a4e}
+  .svg text.rd{font-size:13.5px;fill:#c93b2b}
+  .line{stroke:#182840;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .dash{stroke:#52657d;stroke-width:1.9;stroke-dasharray:5 4;fill:none}
+  .soft{fill:#e9f2ff;stroke:#1d63b8;stroke-width:2.3}
+  .hot{fill:#fff1dc;stroke:#e06d1b;stroke-width:2.3}
+  .mint{fill:#e7f7ed;stroke:#187a4e;stroke-width:2.3}
+  .circ{fill:#f4f8ff;stroke:#1d63b8;stroke-width:2.3}
+  .redf{fill:#fde9e6;stroke:#c93b2b;stroke-width:2.3}
+
+  .quiz{display:grid;gap:6px}
+  .q{background:#f7faff;border:1.5px solid var(--border);border-radius:12px;padding:5px 12px;display:flex;align-items:center;gap:10px;font-size:15.5px;line-height:1.22;font-weight:800;min-height:36px;}
+  .q b{
+    background:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    min-width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    font-size:18px;
+  }
+  .q span{flex:1}
+  .hint{text-align:center;color:var(--muted);font-size:18px;font-weight:800}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-family:Consolas,monospace;font-weight:800}
+  .frac>span:first-child{border-bottom:2.2px solid #182840;padding:0 5px 2px}
+  .frac>span:last-child{padding:2px 5px 0}
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <span class="brand-pill">MoolaVidya Gurukulam · Real Knowledge</span>
+  </div>
+  <div id="wrap">
+    <div id="stage">
+      <div class="stage-head">
+        <div id="tag"></div>
+        <div class="ch-brand">CBSE CLASS 10 · CHAPTER 12: SURFACE AREAS &amp; VOLUMES (2026–27)</div>
+      </div>
+      <h1 id="title"></h1>
+      <div id="body"></div>
+      <div class="progress-bar" id="prog"></div>
+    </div>
+  </div>
+  <div id="note"></div>
+  <div id="nav">
+    <button id="pv">Back</button>
+    <button id="nx">Next</button>
+    <span id="pos"></span>
+    <button id="rp">Replay Slide</button>
+    <button id="tn">Teacher Script (T)</button>
+    <button id="fs">Full Screen</button>
+  </div>
+
+<script>
+const $ = s => document.querySelector(s);
+const names = [
+  "3D Formula Bank",
+  "Surface Area of Solids",
+  "Volume of Solids",
+  "100/100 Board Booster"
+];
+
+const D_ALL = [
+  {
+    c: 3,
+    t: "Welcome to Class 3! Golden Rules of Combined Volume",
+    b: `
+      <div class="two eq">
+        <div class="box g rv" data-s="1">
+          <h3>Rule 1: Joined Solids ADD!</h3>
+          Hidden glued faces do <b>NOT</b> matter for Volume!<br>
+          Just add: <b>V = V<sub>1</sub> + V<sub>2</sub></b>
+        </div>
+        <div class="box y rv" data-s="2">
+          <h3>Rule 2: Cavities SUBTRACT!</h3>
+          Scooping out material removes volume:<br>
+          <b>V = V<sub>outer</sub> &minus; V<sub>cavity</sub></b>
+        </div>
+      </div>
+      <div class="rv answer" data-s="3">Speed Tip: Factor out &pi;r&sup2; (or cancel &pi; on both sides) BEFORE multiplying by 22/7!</div>
+    `,
+    n: "Volume is super easy: glued faces do not affect volume at all! Add for joined solids, subtract for cavities.",
+    init: null
+  },
+  {
+    c: 3,
+    t: "NCERT Ex 12.2 Q1: Cone Standing on a Hemisphere",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 220 205" class="svg">
+            <polygon points="110,28 55,112 165,112" class="hot"/>
+            <path d="M55,112 A55,55 0 0,0 165,112 Z" class="soft"/>
+            <line x1="110" y1="28" x2="110" y2="112" class="dash"/>
+            <text x="128" y="80" class="or">h = 1</text>
+            <text x="110" y="135" class="bl">r = 1 cm</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>A solid is a cone standing on a hemisphere, both with radius <b>1 cm</b>, and cone height <b>h = 1 cm</b>. Find volume in terms of <b>&pi;</b>.</span></div>
+          <div class="rv pl" data-s="2"><em>1. Formula</em><span><b>V = V(Cone) + V(Hemisphere) = <span class="frac"><span>1</span><span>3</span></span>&pi;r&sup2;h + <span class="frac"><span>2</span><span>3</span></span>&pi;r&sup3;</b></span></div>
+          <div class="rv pl" data-s="3"><em>2. Substitute r=1, h=1</em><span>= <span class="frac"><span>1</span><span>3</span></span>&pi;(1)&sup2;(1) + <span class="frac"><span>2</span><span>3</span></span>&pi;(1)&sup3; = <span class="frac"><span>1</span><span>3</span></span>&pi; + <span class="frac"><span>2</span><span>3</span></span>&pi;</span></div>
+          <div class="rv answer" data-s="4">= <span class="frac"><span>3</span><span>3</span></span>&pi; = &pi; cm&sup3;!</div>
+        </div>
+      </div>
+    `,
+    n: "Leave the answer in terms of pi when the question asks for it! One-third pi plus two-thirds pi equals 1 pi.",
+    init: null
+  },
+  {
+    c: 3,
+    t: "NCERT Ex 12.2 Q2: Rachel's Engineering Model (Cylinder + 2 Cones)",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 260 175" class="svg">
+            <rect x="65" y="55" width="130" height="58" class="mint"/>
+            <polygon points="20,84 65,55 65,113" class="hot"/>
+            <polygon points="240,84 195,55 195,113" class="hot"/>
+            <text x="130" y="88" class="gr">h = 8 cm</text>
+            <text x="45" y="45" class="or">h<tspan dy="3" font-size="10">1</tspan><tspan dy="-3">=2</tspan></text>
+            <text x="215" y="45" class="or">h<tspan dy="3" font-size="10">1</tspan><tspan dy="-3">=2</tspan></text>
+            <text x="130" y="142" class="bl">Total = 12 cm, d = 3 &rArr; r = 1.5 cm</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>Rachel made a cylinder with two cones at its ends. Diameter = <b>3 cm</b>, total length = <b>12 cm</b>, each cone height = <b>2 cm</b>. Find volume of air inside.</span></div>
+          <div class="rv pl" data-s="2"><em>1. Dimensions</em><span><b>r = 1.5 cm</b>, <b>h<sub>1</sub> = 2 cm</b>.<br>Cylinder <b>h = 12 &minus; 2 &minus; 2 = 8 cm</b>.</span></div>
+          <div class="rv pl" data-s="3"><em>2. Factor &pi;r&sup2;</em><span><b>V = &pi;r&sup2;h + 2(<span class="frac"><span>1</span><span>3</span></span>&pi;r&sup2;h<sub>1</sub>) = &pi;r&sup2;(h + <span class="frac"><span>2</span><span>3</span></span>h<sub>1</sub>)</b></span></div>
+          <div class="rv pl" data-s="4"><em>3. Solve</em><span>= <span class="frac"><span>22</span><span>7</span></span> &times; (1.5)&sup2; &times; (8 + <span class="frac"><span>4</span><span>3</span></span>) = <span class="frac"><span>22</span><span>7</span></span> &times; 2.25 &times; <span class="frac"><span>28</span><span>3</span></span> = 22 &times; 0.75 &times; 4 = <b>66 cm&sup3;</b>!</span></div>
+        </div>
+      </div>
+    `,
+    n: "28 divided by 7 is 4, and 2.25 divided by 3 is 0.75. Multiplying 22 x 0.75 x 4 gives 66 cm³ cleanly!",
+    init: null
+  },
+  {
+    c: 3,
+    t: "NCERT Ex 12.2 Q3: Gulab Jamun Sugar Syrup (45 Jamuns, 30%)",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 250 175" class="svg">
+            <rect x="65" y="52" width="120" height="60" class="hot"/>
+            <path d="M65,52 A30,30 0 0,0 65,112 Z" class="hot"/>
+            <path d="M185,52 A30,30 0 0,1 185,112 Z" class="hot"/>
+            <text x="125" y="86" class="or">h = 2.2 cm</text>
+            <text x="125" y="140" class="bl">Total = 5 cm, d = 2.8 &rArr; r = 1.4 cm</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>A gulab jamun contains sugar syrup up to <b>30%</b> of its volume. Find syrup in <b>45</b> jamuns, each shaped like a cylinder + 2 hemispheres (length <b>5 cm</b>, diameter <b>2.8 cm</b>).</span></div>
+          <div class="rv pl" data-s="2"><em>1. Dimensions</em><span><b>r = 1.4 cm</b> &rArr; Cylinder <b>h = 5 &minus; 2.8 = 2.2 cm</b>.<br>2 Hemispheres = <b>1 full Sphere</b>!</span></div>
+          <div class="rv pl" data-s="3"><em>2. Volume of 1 Jamun</em><span><b>V(1) = &pi;r&sup2;h + <span class="frac"><span>4</span><span>3</span></span>&pi;r&sup3; = &pi;r&sup2;(h + <span class="frac"><span>4</span><span>3</span></span>r)</b><br>= <span class="frac"><span>22</span><span>7</span></span> &times; (1.4)&sup2; &times; (2.2 + <span class="frac"><span>5.6</span><span>3</span></span>) = 6.16 &times; <span class="frac"><span>12.2</span><span>3</span></span> = <b>25.05 cm&sup3;</b></span></div>
+          <div class="rv pl" data-s="4"><em>3. Syrup in 45 Jamuns</em><span><b>Syrup = <span class="frac"><span>30</span><span>100</span></span> &times; 45 &times; 25.05 = 338.17 &approx; 338 cm&sup3;</b>!</span></div>
+        </div>
+      </div>
+    `,
+    n: "Two hemispheres at the ends always combine into 1 full sphere! Keep 12.2/3 exact until multiplying by 45.",
+    init: null
+  },
+  {
+    c: 3,
+    t: "NCERT Ex 12.2 Q4: Pen Stand (Cuboid Minus 4 Conical Depressions)",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 250 185" class="svg">
+            <rect x="35" y="45" width="180" height="85" class="soft"/>
+            <polygon points="52,45 64,95 76,45" class="redf"/>
+            <polygon points="92,45 104,95 116,45" class="redf"/>
+            <polygon points="132,45 144,95 156,45" class="redf"/>
+            <polygon points="172,45 184,95 196,45" class="redf"/>
+            <text x="125" y="152" class="bl">Cuboid: 15 &times; 10 &times; 3.5 cm</text>
+            <text x="125" y="32" class="rd">4 Cones: r = 0.5 cm, h = 1.4 cm</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>A cuboidal pen stand (<b>15 &times; 10 &times; 3.5 cm</b>) has <b>4 conical depressions</b> (<b>r = 0.5 cm</b>, depth <b>h = 1.4 cm</b>). Find volume of wood.</span></div>
+          <div class="rv pl" data-s="2"><em>1. Cuboid Volume</em><span><b>V(Cuboid) = lbh = 15 &times; 10 &times; 3.5 = 525 cm&sup3;</b></span></div>
+          <div class="rv pl" data-s="3"><em>2. 4 Cones Removed</em><span><b>V(4 Cones) = 4 &times; <span class="frac"><span>1</span><span>3</span></span>&pi;r&sup2;h</b> = 4 &times; <span class="frac"><span>1</span><span>3</span></span> &times; <span class="frac"><span>22</span><span>7</span></span> &times; (0.5)&sup2; &times; 1.4 = <span class="frac"><span>4.4</span><span>3</span></span> = <b>1.47 cm&sup3;</b></span></div>
+          <div class="rv answer" data-s="4">Wood Volume = 525 &minus; 1.47 = 523.53 cm&sup3;!</div>
+        </div>
+      </div>
+    `,
+    n: "Notice 4 times (0.5)² is 4 x 0.25 = 1, and 1.4 divided by 7 is 0.2! That simplifies the 4 cones super fast.",
+    init: null
+  },
+  {
+    c: 3,
+    t: "NCERT Ex 12.2 Q5: Inverted Conical Vessel + Lead Shots",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 240 195" class="svg">
+            <polygon points="45,35 195,35 120,165" class="soft"/>
+            <ellipse cx="120" cy="35" rx="75" ry="12" class="circ"/>
+            <line x1="120" y1="35" x2="120" y2="165" class="dash"/>
+            <circle cx="110" cy="110" r="8" class="hot"/><circle cx="128" cy="116" r="8" class="hot"/><circle cx="118" cy="95" r="8" class="hot"/>
+            <text x="155" y="18" class="bl">r = 5 cm</text><text x="145" y="95" class="sm">h = 8</text>
+            <text x="120" y="184" class="or">Lead shots: r<tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> = 0.5 cm (&frac14; overflows)</tspan></text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>Inverted cone (<b>r = 5 cm, h = 8 cm</b>) is full of water. Spherical lead shots (<b>r<sub>1</sub> = 0.5 cm</b>) are dropped in; <b>&frac14; of water overflows</b>. Find number of shots n.</span></div>
+          <div class="rv pl" data-s="2"><em>1. Equate Volumes</em><span><b>n &times; <span class="frac"><span>4</span><span>3</span></span>&pi;r<sub>1</sub>&sup3; = <span class="frac"><span>1</span><span>4</span></span> &times; <span class="frac"><span>1</span><span>3</span></span>&pi;r&sup2;h</b></span></div>
+          <div class="rv pl" data-s="3"><em>2. Cancel &pi;/3 First!</em><span>n &times; 4 &times; (0.5)&sup3; = <span class="frac"><span>1</span><span>4</span></span> &times; 5&sup2; &times; 8 &rArr; n &times; 4 &times; 0.125 = 25 &times; 2 &rArr; <b>0.5n = 50</b></span></div>
+          <div class="rv answer" data-s="4">n = 50 &divide; 0.5 = 100 lead shots!</div>
+        </div>
+      </div>
+    `,
+    n: "Never plug in pi = 22/7 here! Cancel pi/3 on both sides and it solves in 10 seconds.",
+    init: null
+  },
+  {
+    c: 3,
+    t: "NCERT Ex 12.2 Q6: Solid Iron Pole (2 Cylinders + Mass!)",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 220 210" class="svg">
+            <rect x="65" y="90" width="90" height="95" class="soft"/>
+            <rect x="85" y="25" width="50" height="65" class="mint"/>
+            <text x="176" y="140" class="bl">H=220</text>
+            <text x="155" y="60" class="gr">h=60</text>
+            <text x="110" y="145" class="bl">R=12</text>
+            <text x="110" y="62" class="gr">r=8</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>A solid iron pole has a base cylinder (<b>H = 220 cm, d = 24 cm</b>) topped by another cylinder (<b>h = 60 cm, r = 8 cm</b>). Find mass if <b>1 cm&sup3; = 8 g</b> (&pi; = 3.14).</span></div>
+          <div class="rv pl" data-s="2"><em>1. Volume Formula</em><span><b>R = 12 cm</b>. <b>V = &pi;R&sup2;H + &pi;r&sup2;h = &pi;(12&sup2;&times;220 + 8&sup2;&times;60)</b></span></div>
+          <div class="rv pl" data-s="3"><em>2. Compute V</em><span>= 3.14(144&times;220 + 64&times;60) = 3.14(31680 + 3840) = 3.14 &times; 35520 = <b>111,532.8 cm&sup3;</b></span></div>
+          <div class="rv pl" data-s="4"><em>3. Convert to kg</em><span>Mass = 111,532.8 &times; 8 g = 892,262.4 g = <b>892.26 kg</b>!</span></div>
+        </div>
+      </div>
+    `,
+    n: "Remember to divide grams by 1000 at the end to convert the iron pole's mass into kilograms!",
+    init: null
+  },
+  {
+    c: 3,
+    t: "NCERT Ex 12.2 Q7: Cylinder With Cone + Hemisphere Inside Water",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 220 210" class="svg">
+            <rect x="60" y="25" width="100" height="155" class="soft"/>
+            <polygon points="110,25 60,120 160,120" class="hot"/>
+            <path d="M60,120 A50,50 0 0,0 160,120 Z" class="mint"/>
+            <text x="180" y="105" class="bl">H=180</text>
+            <text x="110" y="88" class="or">h=120</text>
+            <text x="110" y="150" class="gr">r=60</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>A solid (cone <b>h = 120 cm</b> on hemisphere <b>r = 60 cm</b>) is placed upright in a full cylinder (<b>R = 60 cm, H = 180 cm</b>). Find volume of water left in cylinder.</span></div>
+          <div class="rv pl" data-s="2"><em>1. Formula</em><span><b>V<sub>left</sub> = V(Cyl) &minus; [V(Cone) + V(Hemi)]</b> = &pi;r&sup2;H &minus; [<span class="frac"><span>1</span><span>3</span></span>&pi;r&sup2;h + <span class="frac"><span>2</span><span>3</span></span>&pi;r&sup3;]</span></div>
+          <div class="rv pl" data-s="3"><em>2. Factor &pi;r&sup2;</em><span>= &pi;(60)&sup2;[180 &minus; (<span class="frac"><span>1</span><span>3</span></span>(120) + <span class="frac"><span>2</span><span>3</span></span>(60))] = &pi;(3600)[180 &minus; (40 + 40)] = <b>360,000&pi; cm&sup3;</b></span></div>
+          <div class="rv answer" data-s="4">= <span class="frac"><span>360000 &times; 22</span><span>7 &times; 1000000</span></span> m&sup3; = 1.131 m&sup3;!</div>
+        </div>
+      </div>
+    `,
+    n: "Notice 1 m³ = 1,000,000 cm³! Factoring pi*r² turns 180 - 80 into 100 immediately.",
+    init: null
+  },
+  {
+    c: 3,
+    t: "NCERT Ex 12.2 Q8: Spherical Glass Vessel With Cylindrical Neck",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 220 205" class="svg">
+            <rect x="92" y="25" width="36" height="55" class="mint"/>
+            <circle cx="110" cy="128" r="52" class="soft"/>
+            <text x="155" y="55" class="gr">h=8, r=1</text>
+            <text x="110" y="132" class="bl">R = 4.25 cm</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Question</em><span>Spherical glass vessel has cylindrical neck (<b>h = 8 cm, d = 2 cm</b>) and sphere diameter <b>8.5 cm</b>. A child finds volume = <b>345 cm&sup3;</b>. Check if correct (&pi; = 3.14).</span></div>
+          <div class="rv pl" data-s="2"><em>1. Dimensions</em><span>Neck: <b>r = 1 cm, h = 8 cm</b>. Sphere: <b>R = 8.5/2 = 4.25 cm</b>.</span></div>
+          <div class="rv pl" data-s="3"><em>2. Add Volumes</em><span><b>V = &pi;r&sup2;h + <span class="frac"><span>4</span><span>3</span></span>&pi;R&sup3;</b> = 3.14[1&sup2;(8) + <span class="frac"><span>4</span><span>3</span></span>(4.25)&sup3;] = 3.14[8 + 102.354]</span></div>
+          <div class="rv answer" data-s="4">V = 3.14 &times; 110.354 = 346.51 cm&sup3; &rArr; Child is NOT correct!</div>
+        </div>
+      </div>
+    `,
+    n: "Always compute to two decimal places before comparing! 346.51 cm³ shows the child's 345 cm³ is incorrect.",
+    init: null
+  },
+  {
+    c: 3,
+    t: "Your Turn! Pause and Solve All 3 Questions",
+    b: `
+      <div class="quiz">
+        <div class="q"><b>1</b><span>A cone (<b>r = 3 cm, h = 4 cm</b>) stands on a hemisphere of the same radius <b>r = 3 cm</b>. Find total volume in terms of &pi;.</span></div>
+        <div class="q"><b>2</b><span>A cylinder (<b>r = 7 cm, h = 10 cm</b>) is topped by a cone (<b>r = 7 cm, h<sub>1</sub> = 3 cm</b>). Find total volume.</span></div>
+        <div class="q"><b>3</b><span>A conical vessel has total volume <b>200&pi; cm&sup3;</b>. If <b>&frac14;</b> of water overflows when lead spheres of volume <b>&pi;/2 cm&sup3;</b> each are dropped, find the number of spheres <b>n</b>.</span></div>
+      </div>
+      <div class="hint">Pause right here! Factor out &pi;r&sup2; or cancel &pi; before multiplying!</div>
+    `,
+    n: "Pause and solve all 3 questions cleanly before checking Slides 11 and 12!",
+    init: null
+  },
+  {
+    c: 3,
+    t: "Your Turn Solutions: Q1 &amp; Q2 (Step-by-Step)",
+    b: `
+      <div class="two eq">
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Q1 Formula</em><span><b>V = <span class="frac"><span>1</span><span>3</span></span>&pi;r&sup2;h + <span class="frac"><span>2</span><span>3</span></span>&pi;r&sup3;</b></span></div>
+          <div class="rv pl" data-s="2"><em>Q1 Substitute</em><span>= <span class="frac"><span>1</span><span>3</span></span>&pi;(3&sup2;)(4) + <span class="frac"><span>2</span><span>3</span></span>&pi;(3&sup3;) = 12&pi; + 18&pi;</span></div>
+          <div class="rv answer" data-s="3">V = 30&pi; cm&sup3;</div>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="4"><em>Q2 Formula</em><span><b>V = &pi;r&sup2;(h + <span class="frac"><span>1</span><span>3</span></span>h<sub>1</sub>)</b></span></div>
+          <div class="rv pl" data-s="5"><em>Q2 Substitute</em><span>= <span class="frac"><span>22</span><span>7</span></span> &times; 7&sup2; &times; (10 + <span class="frac"><span>3</span><span>3</span></span>) = 154 &times; 11</span></div>
+          <div class="rv answer" data-s="6">V = 1694 cm&sup3;</div>
+        </div>
+      </div>
+    `,
+    n: "In Q1, 12*pi + 18*pi = 30*pi. In Q2, 154 times 11 gives 1694 cm³!",
+    init: null
+  },
+  {
+    c: 3,
+    t: "Your Turn Solution: Q3 + Class 3 Wrap-Up!",
+    b: `
+      <div class="proof">
+        <div class="rv pl" data-s="1"><em>Q3 Overflow Volume</em><span>Water overflowed = <span class="frac"><span>1</span><span>4</span></span> &times; 200&pi; = <b>50&pi; cm&sup3;</b>.</span></div>
+        <div class="rv pl" data-s="2"><em>Equate to n Spheres</em><span>n &times; (<span class="frac"><span>&pi;</span><span>2</span></span>) = 50&pi;</span></div>
+        <div class="rv pl" data-s="3"><em>Cancel &pi; &amp; Solve</em><span><span class="frac"><span>n</span><span>2</span></span> = 50 &rArr; n = 50 &times; 2</span></div>
+        <div class="rv answer" data-s="4">n = 100 spheres!</div>
+      </div>
+      <div class="rv hint" data-s="5">Class 3 Complete! Next up in Class 4: 100/100 Board Booster (MCQs, Assertion-Reason, Case Studies &amp; HOTS)!</div>
+    `,
+    n: "Awesome work finishing Class 3! In Class 4, we conquer Board MCQs, Assertion-Reason, Case Studies, and 5-mark HOTS!",
+    init: null
+  }
+];
+
+const D = D_ALL.filter(d => d.c === 3);
+let i = 0, step = 0, max = 0;
+
+function show(n, s = 0){
+  i = Math.max(0, Math.min(D.length - 1, n));
+  const d = D[i];
+  $('#tag').textContent = `CLASS ${d.c} · ${names[d.c - 1]}`;
+  $('#title').innerHTML = d.t;
+  $('#body').innerHTML = d.b;
+  $('#note').textContent = 'Teacher Script: ' + d.n;
+  $('#prog').style.width = (((i + 1) / D.length) * 100) + '%';
+
+  max = Math.max(0, ...[...document.querySelectorAll('#body [data-s]')].map(e => +e.dataset.s).filter(v => v !== 9));
+  step = s < 0 ? max : s;
+  $('#stage').offsetWidth;
+  apply();
+  document.querySelectorAll('#topbar [data-c]').forEach(b => b.classList.toggle('sel', +b.dataset.c === d.c));
+}
+
+function apply(){
+  document.querySelectorAll('#body [data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s !== 9 && +e.dataset.s <= step));
+  $('#pos').textContent = `Slide ${i + 1}/${D.length} · Step ${step}/${max}`;
+}
+
+const next = () => { if(step < max){ step++; apply(); } else if(i < D.length - 1) show(i + 1); };
+const prev = () => { if(step > 0){ step--; apply(); } else if(i > 0) show(i - 1, -1); };
+
+function fit(){
+  const w = $('#wrap');
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(w.clientWidth / 1296, w.clientHeight / 736)})`;
+}
+
+names.forEach((n, k) => {
+  if(k + 1 !== 3) return;
+  const b = document.createElement('button');
+  b.dataset.c = k + 1;
+  b.textContent = `${k + 1}. ${n}`;
+  b.onclick = () => { show(D.findIndex(d => d.c === k + 1)); b.blur(); };
+  $('#topbar').append(b);
+});
+
+$('#nx').onclick = next;
+$('#pv').onclick = prev;
+$('#rp').onclick = () => show(i);
+$('#tn').onclick = () => { $('#note').classList.toggle('show'); fit(); };
+$('#fs').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
+$('#stage').onclick = next;
+
+addEventListener('keydown', e => {
+  if(['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft', 'PageUp'].includes(e.key)) prev();
+  else if(e.key.toLowerCase() === 't') $('#tn').click();
+});
+addEventListener('resize', fit);
+fit();
+show(0);
+</script>
+<!-- MVG-FIT-START: size-up + overflow guard (injected enhancement) -->
+<style id="mvg-bump">
+ :root{--muted:#334155 !important}
+ .why{color:#1e293b !important}
+ h1{font-size:38px !important;margin:2px 0 13px !important}
+ .box{font-size:24px !important}
+ .say{font-size:27px !important}
+ .pl{font-size:23px !important;padding:11px 18px !important}
+ .pl em{min-width:150px !important;font-size:22px !important}
+ .pl .why{font-size:21px !important}
+ .svg{max-height:480px !important}
+ #body{gap:16px !important}
+</style>
+<script>
+(function(){
+  function fitSvgs(bd){
+    bd.querySelectorAll('svg').forEach(function(svg){
+      var vb=svg.getAttribute('viewBox');
+      if(!vb) return;
+      var parts=vb.trim().split(/[\s,]+/).map(Number);
+      if(parts.length!==4||parts.some(isNaN)) return;
+      if(!svg.dataset.origVb) svg.dataset.origVb=vb;
+      else parts=svg.dataset.origVb.trim().split(/[\s,]+/).map(Number);
+      try{
+        var bb=svg.getBBox();
+        if(!bb||bb.width<=0||bb.height<=0) return;
+        var pad=10;
+        var nx=Math.min(parts[0], Math.floor(bb.x-pad));
+        var ny=Math.min(parts[1], Math.floor(bb.y-pad));
+        var nr=Math.max(parts[0]+parts[2], Math.ceil(bb.x+bb.width+pad));
+        var nb=Math.max(parts[1]+parts[3], Math.ceil(bb.y+bb.height+pad));
+        svg.setAttribute('viewBox', nx+' '+ny+' '+(nr-nx)+' '+(nb-ny));
+      }catch(e){}
+    });
+  }
+  function fit(){
+    var bd=document.getElementById('body'); if(!bd||!bd.children.length) return;
+    fitSvgs(bd);
+    bd.style.transformOrigin='top center';
+    bd.style.transform='none';
+    var sy=(bd.clientHeight-16)/Math.max(bd.scrollHeight,1);
+    var sx=(bd.clientWidth-16)/Math.max(bd.scrollWidth,1);
+    var sc=Math.min(1,sx,sy);
+    var tgt=(sc<1)?('scale('+sc.toFixed(4)+')'):'none';
+    if(bd.style.transform!==tgt) bd.style.transform=tgt;
+  }
+  window.__mvgFit=fit;
+  function init(){
+    var bd=document.getElementById('body'); if(!bd) return;
+    var rafId=0;
+    try{
+      new MutationObserver(function(){
+        cancelAnimationFrame(rafId);
+        rafId=requestAnimationFrame(fit);
+      }).observe(bd,{childList:true,subtree:true,attributeFilter:['class']});
+    }catch(e){}
+    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- MVG-FIT-END -->
+<!-- MVG-MIDROLL-START -->
+<style id="mvg-midroll-css">
+  .mr-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;width:100%;height:100%;align-items:stretch}
+  .mr-card{border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .mr-p{background:#ecfdf5;border:3px solid #10b981}
+  .mr-l{background:#fff1f2;border:3px solid #f43f5e}
+  .mr-s{background:linear-gradient(165deg,#fffbeb 0%,#e0f2fe 100%);border:3px solid #0284c7;box-shadow:0 8px 22px rgba(2,132,199,.14)}
+  .mr-ct{font-size:23px;font-weight:900;line-height:1.15}
+  .mr-p .mr-ct{color:#065f46}
+  .mr-l .mr-ct{color:#9f1239}
+  .mr-s .mr-ct{color:#0c4a6e}
+  .mr-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .mr-tag{border-radius:12px;padding:9px 10px;font-size:18px;font-weight:900}
+  .mr-tg{background:#d1fae5;border:2px solid #059669;color:#065f46}
+  .mr-tr{background:#ffe4e6;border:2px solid #e11d48;color:#9f1239}
+  .mr-chips{display:flex;gap:8px;width:100%}
+  .mr-cu,.mr-cc{flex:1;border-radius:12px;padding:8px 6px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mr-cu{background:#ffffff;border:2px solid #0284c7;color:#0369a1}
+  .mr-cc{background:#fef3c7;border:2px solid #d97706;color:#92400e}
+  .mr-cta{width:100%;background:#0284c7;color:#fff;border-radius:12px;padding:9px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mr-bob{animation:mrBob 2.6s ease-in-out infinite}
+  .mr-pop{animation:mrPop 2s ease-in-out infinite}
+  .mr-tilt{animation:mrTilt 2.4s ease-in-out infinite;transform-origin:center}
+  .mr-st1{animation:mrSteam 1.8s ease-in-out infinite}
+  .mr-st2{animation:mrSteam 1.8s ease-in-out .5s infinite}
+  .mr-tw{animation:mrTw 1.5s ease-in-out infinite;transform-origin:center}
+  .mr-ar{animation:mrAr 1.4s ease-in-out infinite}
+  @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes mrPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.08) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+  @keyframes mrTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  @keyframes mrSteam{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+  @keyframes mrTw{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  @keyframes mrAr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+</style>
+<script>
+(function(){
+  if (typeof D === 'undefined' || !Array.isArray(D) || !D.length) return;
+  if (D.some(function(x){ return x && x._mvgMidRoll; })) return;
+  var mid = Math.floor(D.length / 2);
+  var bodyHtml =
+    '<div class="mr-grid">' +
+      '<div class="mr-card mr-p">' +
+        '<div class="mr-ct">PRACTICE &amp; FREE NOTES</div>' +
+        '<svg class="mr-bob" width="145" height="145" viewBox="0 0 160 160">' +
+          '<rect x="30" y="24" width="88" height="112" rx="14" fill="#fff" stroke="#059669" stroke-width="5"/>' +
+          '<rect x="30" y="24" width="22" height="112" rx="8" fill="#10b981"/>' +
+          '<line x1="64" y1="54" x2="104" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="76" x2="104" y2="76" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="98" x2="94" y2="98" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<g class="mr-tilt"><rect x="96" y="64" width="18" height="58" rx="4" transform="rotate(32 105 93)" fill="#fbbf24" stroke="#92400e" stroke-width="3.5"/><polygon points="82,118 96,126 80,136" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g>' +
+          '<polygon class="mr-tw" points="132,30 136,40 146,44 136,48 132,58 128,48 118,44 128,40" fill="#f59e0b"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tg">Re-Try Examples</div><div class="mr-tag mr-tg">Free PDF in Description</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-l">' +
+        '<div class="mr-ct">LIKE, SUBSCRIBE &amp; SHARE</div>' +
+        '<svg class="mr-pop" width="150" height="150" viewBox="0 0 160 160">' +
+          '<circle cx="80" cy="84" r="56" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>' +
+          '<path d="M54 78 L54 114 L40 114 L40 78 Z" fill="#e11d48"/>' +
+          '<path d="M58 78 L72 48 C75 41 85 43 85 52 L83 68 L108 68 C116 68 120 75 117 83 L111 106 C109 112 104 115 97 115 L58 115 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path class="mr-tw" d="M122 36 C122 29 131 27 135 33 C139 27 148 29 148 36 C148 45 135 54 135 54 C135 54 122 45 122 36 Z" fill="#f43f5e"/>' +
+          '<circle cx="38" cy="44" r="18" fill="#ef4444" stroke="#fff" stroke-width="3"/>' +
+          '<path d="M38 34 C33 34 30 38 30 43 L30 49 L27 52 L49 52 L46 49 L46 43 C46 38 43 34 38 34 Z" fill="#fff"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tr">Tap Like &amp; Bell</div><div class="mr-tag mr-tr">Share With Friends</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-s">' +
+        '<div class="mr-ct">SUPPORT REAL KNOWLEDGE</div>' +
+        '<svg width="150" height="150" viewBox="0 0 170 170">' +
+          '<path class="mr-st1" d="M64 46 C58 34 72 28 66 16" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="mr-st2" d="M88 44 C82 32 96 26 90 14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 58 L112 58 L104 118 C102 130 92 136 76 136 C60 136 50 130 48 118 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<path d="M111 68 C130 68 134 98 109 102" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="64" cy="86" r="4.5" fill="#78350f"/><circle cx="88" cy="86" r="4.5" fill="#78350f"/>' +
+          '<path d="M66 99 Q76 109 86 99" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="mr-pop"><circle cx="132" cy="120" r="24" fill="#0284c7" stroke="#fff" stroke-width="3.5"/><text x="132" y="127" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">UPI</text></g>' +
+        '</svg>' +
+        '<div class="mr-chips"><div class="mr-cu">UPI LINK</div><div class="mr-cc">BUY ME A COFFEE</div></div>' +
+        '<div class="mr-cta"><span>LINKS IN DESCRIPTION BELOW</span><svg class="mr-ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>' +
+      '</div>' +
+    '</div>';
+  D.splice(mid, 0, {
+    _mvgMidRoll: true,
+    c: D[0].c,
+    t: 'Pause &amp; Practice Time!',
+    b: bodyHtml,
+    n: 'Quick pause right here! Take a moment to practice the examples we just solved, and remember, all free study materials and practice sheets for this class are linked in the description below! If you are enjoying this video, please tap Like, Subscribe to Real Knowledge, and Share it with your friends and classmates. Alright, let us jump right back into the next part!'
+  });
+  if (typeof show === 'function') show(0);
+})();
+</script>
+<!-- MVG-MIDROLL-END -->
+</body>
+</html>

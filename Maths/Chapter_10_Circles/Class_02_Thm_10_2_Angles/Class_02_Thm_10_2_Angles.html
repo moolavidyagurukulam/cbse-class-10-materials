@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths &middot; Chapter 10 &middot; Class 2: Theorem 10.2 & Angle Rules | MoolaVidya Gurukulam</title>
+<style>
+  :root{
+    --bg:#f1f5f9;
+    --stage:#ffffff;
+    --ink:#182840;
+    --muted:#52657d;
+    --blue:#1d63b8;
+    --orange:#e06d1b;
+    --green:#187a4e;
+    --purple:#7342b8;
+    --red:#c93b2b;
+    --gold:#e59d14;
+    --border:#dbe4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#132033;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    user-select:none;
+  }
+  #topbar{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    border-bottom:1px solid #223552;
+  }
+  .brand-pill{
+    color:#ffd269;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:.06em;
+    margin-right:8px;
+    text-transform:uppercase;
+  }
+  button{
+    font:inherit;
+    font-weight:800;
+    border:0;
+    border-radius:999px;
+    padding:7px 14px;
+    background:#ffffff;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s, background .15s;
+    font-size:14px;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.sel{background:#ffb83d;color:#182840}
+
+  #wrap{flex:1;position:relative;overflow:hidden}
+  #stage{
+    position:absolute;
+    width:1280px;
+    height:720px;
+    left:50%;
+    top:50%;
+    background:var(--stage);
+    border-radius:22px;
+    padding:20px 44px 24px;
+    transform-origin:center;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:4px;
+  }
+  #tag{
+    display:inline-block;
+    background:#eef5ff;
+    border:2px solid #bfd7f5;
+    color:var(--blue);
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:.07em;
+    padding:4px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .ch-brand{
+    font-size:13px;
+    font-weight:900;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  h1{
+    margin:2px 0 10px;
+    font-size:32px;
+    line-height:1.14;
+    text-align:center;
+    color:var(--ink);
+  }
+  #body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:10px;
+    min-height:0;
+  }
+  .progress-bar{
+    position:absolute;
+    left:0;
+    bottom:0;
+    height:6px;
+    background:var(--blue);
+    transition:width .25s ease;
+  }
+
+  #note{
+    display:none;
+    text-align:center;
+    background:#fff6cc;
+    color:#3a2f00;
+    padding:9px 18px;
+    font-size:16px;
+    font-weight:700;
+    border-top:2px solid #f0d775;
+  }
+  #note.show{display:block}
+  #nav{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    color:#fff;
+    font-size:14px;
+  }
+  #pos{min-width:170px;text-align:center;font-weight:800;color:#cbd5e1}
+
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .4s ease, transform .55s cubic-bezier(.25,1.2,.45,1)}
+  .rv.on{opacity:1;transform:none}
+
+  .two{display:flex;gap:22px;align-items:center;justify-content:center}
+  .two>*{flex:1;min-width:0}
+  .center{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+  .box{
+    border-radius:16px;
+    padding:14px 18px;
+    text-align:center;
+    font-size:20px;
+    line-height:1.38;
+    border:2px solid transparent;
+  }
+  .box h3{margin:0 0 6px;font-size:23px}
+  .g{background:#e7f7ed;border-color:#9cd6b5}
+  .y{background:#fff6d6;border-color:#f0ce6e}
+  .p{background:#f2ebfc;border-color:#c6a9ec}
+  .r{background:#fde9e6;border-color:#efaba2}
+  .b{background:#e6f2fc;border-color:#9ec6ec}
+  .o{background:#fff1e6;border-color:#f2b68a}
+
+  .qbox{
+    background:#eef5ff;
+    border:2px solid #9ec6ec;
+    border-left:8px solid var(--blue);
+    border-radius:14px;
+    padding:10px 16px;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.35;
+    text-align:left;
+  }
+  .qbox b.lbl{color:var(--blue);text-transform:uppercase;font-size:15px;letter-spacing:.05em;margin-right:6px}
+
+  .say{font-size:22px;text-align:center;line-height:1.35;font-weight:700}
+  .answer{
+    font-size:24px;
+    font-weight:900;
+    background:#ffdf78;
+    border:2px solid #dfa218;
+    border-radius:14px;
+    padding:8px 20px;
+    text-align:center;
+    align-self:center;
+  }
+  .warn{
+    font-size:19px;
+    font-weight:800;
+    background:#fde9e6;
+    border:2px solid #e79990;
+    color:#8e2217;
+    border-radius:12px;
+    padding:8px 16px;
+    text-align:center;
+  }
+  .badge{
+    display:inline-block;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:.05em;
+    padding:3px 10px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .badge.blue{background:#dbeafe;color:#1e40af;border:1.5px solid #93c5fd}
+  .badge.green{background:#dcfce7;color:#166534;border:1.5px solid #86efac}
+  .badge.red{background:#fee2e2;color:#991b1b;border:1.5px solid #fca5a5}
+  .badge.gold{background:#fef3c7;color:#92400e;border:1.5px solid #fcd34d}
+
+  .sqrt{display:inline-flex;align-items:baseline;white-space:nowrap;vertical-align:middle}
+  .sqrt-sym{font-size:1.12em;line-height:1;margin-right:1px;font-weight:900}
+  .rad{border-top:2.5px solid currentColor;padding:1px 4px 0 3px;line-height:1.08;display:inline-block}
+
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-size:.9em}
+  .frac .num{border-bottom:2px solid currentColor;padding:0 4px 1px}
+  .frac .den{padding:1px 4px 0}
+
+  .proof{flex:1.6!important;display:flex;flex-direction:column;gap:7px}
+  .pl{
+    display:flex;
+    gap:12px;
+    align-items:baseline;
+    background:#f8fafc;
+    border:1px solid var(--border);
+    border-left:7px solid var(--blue);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.32;
+    text-align:left;
+  }
+  .pl.g-line{border-left-color:var(--green);background:#f0fdf4}
+  .pl.o-line{border-left-color:var(--orange);background:#fff7ed}
+  .pl.p-line{border-left-color:var(--purple);background:#faf5ff}
+  .pl em{min-width:130px;color:#c0560c;font-weight:900;font-style:normal;flex-shrink:0}
+  .pl .why{color:var(--muted);font-size:18px;font-weight:800;margin-left:auto;padding-left:10px;white-space:nowrap}
+
+  .quiz{display:flex;flex-direction:column;gap:10px}
+  .q{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:#f8fafc;
+    border:2px solid var(--border);
+    border-radius:14px;
+    padding:10px 16px;
+    font-size:20px;
+    font-weight:700;
+    min-height:60px;
+  }
+  .q>b{
+    background:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    min-width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    font-size:18px;
+  }
+  .q span{flex:1}
+  .ans{
+    background:#e7f7ed;
+    border:2px solid #52b788;
+    color:#14532d;
+    border-radius:12px;
+    padding:6px 14px;
+    font-weight:900;
+  }
+
+  .svg{width:100%;max-height:390px;display:block}
+  svg text{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-weight:900;fill:#182840}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="brand-pill">MoolaVidya Gurukulam &middot; Class 10 Maths &middot; Chapter 10: Circles</span>
+  <button class="sel" data-c="2">2. Theorem 10.2 & Angle Rules</button>
+</div>
+<div id="wrap">
+  <div id="stage">
+    <div class="stage-head">
+      <div id="tag">CLASS 2 &middot; THEOREM 10.2 & ANGLE RULES</div>
+      <div class="ch-brand">CHAPTER 10 &middot; CIRCLES</div>
+    </div>
+    <h1 id="title"></h1>
+    <div id="body"></div>
+    <div class="progress-bar" id="prog"></div>
+  </div>
+</div>
+<div id="note"></div>
+<div id="nav">
+  <button id="pv">&#9664; Prev</button>
+  <span id="pos">Slide 1/12 &middot; Step 0/0</span>
+  <button id="nx">Next &#9654;</button>
+  <button id="rp">Replay</button>
+  <button id="tn">Script (T)</button>
+  <button id="fs">Fullscreen</button>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const D = [
+  {
+    "t": "Welcome! Kite Symmetry &amp; Two Tangents",
+    "b": "\n      <div class=\"two\">\n        <div class=\"center\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"345\" y2=\"145\" stroke=\"#e06d1b\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">Q</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">R</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">P</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  \n</svg>\n</div>\n        <div class=\"side\">\n          <div class=\"box y rv\" data-s=\"1\" style=\"text-align:left\">\n            <h3>Quick Recap (Class 1)</h3>\n            From an <b>external point P</b>, we can draw exactly <b>2 tangents</b>: <b>PQ</b> and <b>PR</b>.\n          </div>\n          <div class=\"box g rv\" data-s=\"2\" style=\"text-align:left\">\n            <h3>Look at the Shape OQPR!</h3>\n            It looks just like a <b>symmetric kite</b>! If you fold along the dotted line <b>OP</b>, tangent <b>PQ</b> lands squarely on <b>PR</b>!\n          </div>\n          <div class=\"box b rv\" data-s=\"3\" style=\"text-align:left\">\n            <h3>Today's Goal</h3>\n            Prove <b>Theorem 10.2</b> (<b>PQ = PR</b>) and master all angle &amp; length board problems!\n          </div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 1: Welcome to Class 2! Introduce kite symmetry for two tangents from an external point P."
+  },
+  {
+    "t": "Theorem 10.2 (Part 1 &amp; 2): Intuition &amp; Diagram",
+    "b": "\n      <div class=\"two\">\n        <div class=\"center\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"345\" y2=\"145\" stroke=\"#e06d1b\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">Q</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">R</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">P</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  \n</svg>\n</div>\n        <div class=\"side\">\n          <div class=\"box y rv\" data-s=\"1\" style=\"text-align:left\">\n            <h3>Statement (Theorem 10.2)</h3>\n            The lengths of tangents drawn from an external point to a circle are <b>equal</b>.\n          </div>\n          <div class=\"box b rv\" data-s=\"2\" style=\"text-align:left\">\n            <h3>Intuition: Mirror Symmetry</h3>\n            Join <b>OP</b>, <b>OQ</b>, and <b>OR</b>. Top triangle <b>&Delta;OQP</b> and bottom triangle <b>&Delta;ORP</b> are exact mirror twins: same hypotenuse <b>OP</b>, equal radii <b>OQ = OR</b>, and both have a <b>90&deg;</b> corner by Theorem 10.1!\n          </div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 2: Theorem 10.2 Parts 1 and 2: Statement, mirror-twin intuition, and SVG joining OP, OQ, OR."
+  },
+  {
+    "t": "Theorem 10.2 (Part 3 &amp; 4): Full Board Proof",
+    "b": "\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"345\" y2=\"145\" stroke=\"#e06d1b\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">Q</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">R</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">P</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  \n</svg>\n</div>\n        <div class=\"proof\">\n          <div class=\"pl rv\" data-s=\"1\"><em>Given</em><span>Circle with centre O, external point P, tangents PQ and PR.</span></div>\n          <div class=\"pl rv\" data-s=\"1\"><em>To Prove</em><span>PQ = PR</span></div>\n          <div class=\"pl rv\" data-s=\"2\"><em>Construction</em><span>Join OQ, OR, and OP.</span></div>\n          <div class=\"pl o-line rv\" data-s=\"3\"><em>Step 1 (R)</em><span>&ang;OQP = &ang;ORP = 90&deg; <span class=\"why\">[Theorem 10.1]</span></span></div>\n          <div class=\"pl o-line rv\" data-s=\"4\"><em>Step 2 (H, S)</em><span>OP = OP <span class=\"why\">[Common Hypotenuse]</span>; OQ = OR <span class=\"why\">[Radii]</span></span></div>\n          <div class=\"pl g-line rv\" data-s=\"5\"><em>Conclusion</em><span>&Delta;OQP &cong; &Delta;ORP <span class=\"why\">[RHS]</span> &rArr; <b>PQ = PR [CPCT, Hence Proved!]</b></span></div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 3: Theorem 10.2 Parts 3 and 4: Given, To Prove, Construction, Proof via RHS congruence and CPCT, Hence Proved."
+  },
+  {
+    "t": "Two Golden Corollaries from Theorem 10.2",
+    "b": "\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"345\" y2=\"145\" stroke=\"#e06d1b\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">Q</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">R</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">P</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"278\" y=\"152\" font-size=\"18\" fill=\"#c93b2b\">2x</text>\n</svg>\n</div>\n        <div class=\"side\">\n          <div class=\"box p rv\" data-s=\"1\" style=\"text-align:left\">\n            <h3>1. OP is the Angle Bisector!</h3>\n            Since &Delta;OQP &cong; &Delta;ORP [RHS]:<br>\n            <b>&ang;QPO = &ang;RPO</b> (OP bisects &ang;QPR) AND<br>\n            <b>&ang;QOP = &ang;ROP</b> (OP bisects &ang;QOR)!\n          </div>\n          <div class=\"box g rv\" data-s=\"2\" style=\"text-align:left\">\n            <h3>2. Supplementary Rule (Sum = 180&deg;)</h3>\n            In quadrilateral OQPR:<br>\n            90&deg; + &ang;QPR + 90&deg; + &ang;QOR = 360&deg;<br>\n            &rArr; <b>&ang;QPR + &ang;QOR = 180&deg;</b>!\n          </div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 4: Two corollaries: OP bisects both angles, and angle between tangents plus angle at centre equals 180 degrees."
+  },
+  {
+    "t": "Easy Level: NCERT Ex 10.2 Q2 (Find &ang;PTQ)",
+    "b": "\n      <div class=\"qbox\">\n        <b class=\"lbl\">Question (Ex 10.2 Q2):</b> In the figure, TP and TQ are two tangents to a circle with centre O so that &ang;POQ = 110&deg;. Find &ang;PTQ.\n      </div>\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  \n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">P</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">Q</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">T</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"278\" y=\"152\" font-size=\"18\" fill=\"#c93b2b\">?</text>\n</svg>\n</div>\n        <div class=\"proof\">\n          <div class=\"pl rv\" data-s=\"1\"><em>Theorem 10.1</em><span>&ang;OPT = 90&deg; and &ang;OQT = 90&deg; <span class=\"why\">[Radius &perp; Tangent]</span></span></div>\n          <div class=\"pl rv\" data-s=\"2\"><em>Quad Sum</em><span>In quad OPTQ: &ang;OPT + &ang;POQ + &ang;OQT + &ang;PTQ = 360&deg;</span></div>\n          <div class=\"pl o-line rv\" data-s=\"3\"><em>Substitute</em><span>90&deg; + 110&deg; + 90&deg; + &ang;PTQ = 360&deg;</span></div>\n          <div class=\"pl o-line rv\" data-s=\"4\"><em>Simplify</em><span>290&deg; + &ang;PTQ = 360&deg; &rArr; &ang;PTQ = 360&deg; &minus; 290&deg;</span></div>\n          <div class=\"pl g-line rv\" data-s=\"5\"><em>Answer</em><span>&ang;PTQ = <b>70&deg;</b></span></div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 5: NCERT Ex 10.2 Q2: 90 plus 110 plus 90 plus angle PTQ equals 360, giving angle PTQ equals 70 degrees."
+  },
+  {
+    "t": "Medium Level: NCERT Ex 10.2 Q3 (The 80&deg; Trap!)",
+    "b": "\n      <div class=\"qbox\">\n        <b class=\"lbl\">Question (Ex 10.2 Q3):</b> If tangents PA and PB from a point P to a circle with centre O are inclined to each other at angle of 80&deg;, then find &ang;POA.\n      </div>\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"345\" y2=\"145\" stroke=\"#e06d1b\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">A</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">B</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">P</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"278\" y=\"152\" font-size=\"18\" fill=\"#c93b2b\">80°</text>\n</svg>\n</div>\n        <div class=\"proof\">\n          <div class=\"pl rv\" data-s=\"1\"><em>Caution!</em><span>Question asks <b>&ang;POA</b> (half!), NOT full &ang;AOB!</span></div>\n          <div class=\"pl o-line rv\" data-s=\"2\"><em>Step 1</em><span>&ang;APB + &ang;AOB = 180&deg; &rArr; 80&deg; + &ang;AOB = 180&deg; &rArr; &ang;AOB = 100&deg;</span></div>\n          <div class=\"pl o-line rv\" data-s=\"3\"><em>Step 2</em><span>&Delta;OAP &cong; &Delta;OBP [RHS] &rArr; &ang;POA = &ang;POB = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> &ang;AOB</span></div>\n          <div class=\"pl g-line rv\" data-s=\"4\"><em>Answer</em><span>&ang;POA = <span class=\"frac\"><span class=\"num\">100&deg;</span><span class=\"den\">2</span></span> = <b>50&deg;</b></span></div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 6: NCERT Ex 10.2 Q3: angle APB equals 80 degrees gives angle AOB equals 100 degrees, and half is angle POA equals 50 degrees."
+  },
+  {
+    "t": "Medium-Hard: Perimeter &amp; Tangent Length Proof",
+    "b": "\n      <div class=\"qbox\">\n        <b class=\"lbl\">Question (Board PYQ):</b> A circle touches side BC of &Delta;ABC at P and extended sides AB, AC at Q and R. Prove that AQ = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> (Perimeter of &Delta;ABC).\n      </div>\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 420 290\" class=\"svg\" style=\"max-height:290px\">\n  <!-- Circle centred at (270, 145), r=70; tangent from A(55, 145) to Q & R -->\n  <!-- dist = 215, sin=70/215=0.3256, cos=0.9455 -> Q(292.8, 78.8), R(292.8, 211.2) -->\n  <!-- Tangent at left point P(200, 145) vertical: B on AQ, C on AR -->\n  <!-- Line AQ slope: (78.8-145)/(292.8-55) = -66.2/237.8 = -0.2784. At x=200: y = 145 - 0.2784*145 = 104.6 -->\n  <circle cx=\"270\" cy=\"145\" r=\"70\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"55\" y1=\"145\" x2=\"355\" y2=\"61.5\" stroke=\"#187a4e\" stroke-width=\"4\"/>\n  <line x1=\"55\" y1=\"145\" x2=\"355\" y2=\"228.5\" stroke=\"#187a4e\" stroke-width=\"4\"/>\n  <line x1=\"200\" y1=\"104.6\" x2=\"200\" y2=\"185.4\" stroke=\"#e06d1b\" stroke-width=\"4.5\"/>\n  <circle cx=\"55\" cy=\"145\" r=\"5.5\" fill=\"#182840\"/>\n  <circle cx=\"200\" cy=\"104.6\" r=\"5\" fill=\"#e06d1b\"/>\n  <circle cx=\"200\" cy=\"185.4\" r=\"5\" fill=\"#e06d1b\"/>\n  <circle cx=\"200\" cy=\"145\" r=\"5\" fill=\"#c93b2b\"/>\n  <circle cx=\"292.8\" cy=\"78.8\" r=\"5\" fill=\"#c93b2b\"/>\n  <circle cx=\"292.8\" cy=\"211.2\" r=\"5\" fill=\"#c93b2b\"/>\n  <text x=\"38\" y=\"152\" font-size=\"22\">A</text>\n  <text x=\"195\" y=\"90\" font-size=\"21\" fill=\"#e06d1b\">B</text>\n  <text x=\"195\" y=\"212\" font-size=\"21\" fill=\"#e06d1b\">C</text>\n  <text x=\"184\" y=\"151\" font-size=\"20\" fill=\"#c93b2b\">P</text>\n  <text x=\"296\" y=\"65\" font-size=\"21\" fill=\"#c93b2b\">Q</text>\n  <text x=\"296\" y=\"236\" font-size=\"21\" fill=\"#c93b2b\">R</text>\n</svg>\n</div>\n        <div class=\"proof\">\n          <div class=\"pl rv\" data-s=\"1\"><em>Thm 10.2</em><span>AQ = AR, &nbsp;BP = BQ, &nbsp;CP = CR <span class=\"why\">[Equal Tangents]</span></span></div>\n          <div class=\"pl rv\" data-s=\"2\"><em>Perimeter</em><span>Perimeter = AB + BC + CA = AB + (BP + PC) + CA</span></div>\n          <div class=\"pl o-line rv\" data-s=\"3\"><em>Substitute</em><span>= AB + BQ + CR + CA = (AB + BQ) + (CA + CR)</span></div>\n          <div class=\"pl o-line rv\" data-s=\"4\"><em>Combine</em><span>= AQ + AR = AQ + AQ = 2 AQ <span class=\"why\">[Since AQ = AR]</span></span></div>\n          <div class=\"pl g-line rv\" data-s=\"5\"><em>Result</em><span><b>AQ = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> (Perimeter of &Delta;ABC) [Hence Proved!]</b></span></div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 7: Board PYQ proof that AQ equals half the perimeter of triangle ABC using three pairs of equal tangents."
+  },
+  {
+    "t": "Hard Level (PYQ): Find Tangent Length at 60&deg;",
+    "b": "\n      <div class=\"qbox\">\n        <b class=\"lbl\">Question (Board PYQ):</b> Two tangents TP and TQ are drawn from an external point T to a circle of radius 6 cm such that &ang;PTQ = 60&deg;. Find the length of TP and TQ.\n      </div>\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"345\" y2=\"145\" stroke=\"#e06d1b\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">P</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">Q</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">T</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"278\" y=\"152\" font-size=\"18\" fill=\"#c93b2b\">60°</text><text x=\"128\" y=\"102\" font-size=\"19\" fill=\"#1d63b8\">6 cm</text><text x=\"268\" y=\"88\" font-size=\"19\" fill=\"#187a4e\">TP = ?</text>\n</svg>\n</div>\n        <div class=\"proof\">\n          <div class=\"pl rv\" data-s=\"1\"><em>Bisect Angle</em><span>OT bisects &ang;PTQ &rArr; &ang;OTP = <span class=\"frac\"><span class=\"num\">60&deg;</span><span class=\"den\">2</span></span> = 30&deg;</span></div>\n          <div class=\"pl rv\" data-s=\"2\"><em>Right Triangle</em><span>In &Delta;OPT: &ang;OPT = 90&deg; [Thm 10.1], OP = 6 cm</span></div>\n          <div class=\"pl o-line rv\" data-s=\"3\"><em>Trigonometry</em><span>tan 30&deg; = <span class=\"frac\"><span class=\"num\">OP</span><span class=\"den\">TP</span></span> &rArr; <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\"><span class=\"sqrt\"><span class=\"sqrt-sym\">&radic;</span><span class=\"rad\">3</span></span></span></span> = <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">TP</span></span></span></div>\n          <div class=\"pl g-line rv\" data-s=\"4\"><em>Answer</em><span>TP = <b>6<span class=\"sqrt\"><span class=\"sqrt-sym\">&radic;</span><span class=\"rad\">3</span></span> cm</b>, and TQ = TP = <b>6<span class=\"sqrt\"><span class=\"sqrt-sym\">&radic;</span><span class=\"rad\">3</span></span> cm</b> [Thm 10.2]!</span></div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 8: Hard Board PYQ: half of 60 degrees is 30 degrees, tan 30 equals 6 over TP, so TP equals TQ equals 6 root 3 cm."
+  },
+  {
+    "t": "Your Turn! Pause and Solve All 3 Questions",
+    "b": "\n      <div class=\"quiz\">\n        <div class=\"q rv\" data-s=\"1\"><b>1</b><span><b>[Easy]</b> Tangents PA and PB are drawn from P to a circle with centre O. If <b>&ang;AOB = 130&deg;</b>, find <b>&ang;APB</b>.</span></div>\n        <div class=\"q rv\" data-s=\"2\"><b>2</b><span><b>[Medium]</b> Tangents PA and PB from P are inclined to each other at <b>70&deg;</b>. Find <b>&ang;POA</b>.</span></div>\n        <div class=\"q rv\" data-s=\"3\"><b>3</b><span><b>[Hard]</b> Two tangents PA and PB to a circle of radius <b>4 cm</b> are inclined at <b>60&deg;</b>. Find the length of <b>PA</b>.</span></div>\n      </div>\n      <div class=\"warn rv\" data-s=\"4\">Pause the video! Solve all 3 carefully before checking the solutions!</div>\n    ",
+    "n": "Slide 9: Your Turn! Three graded practice questions for Class 2. No answers shown yet."
+  },
+  {
+    "t": "Your Turn Solution: Q1 (Find &ang;APB)",
+    "b": "\n      <div class=\"qbox\">\n        <b class=\"lbl\">Q1:</b> Tangents PA and PB from P to circle centre O. If &ang;AOB = 130&deg;, find &ang;APB.\n      </div>\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  \n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">A</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">B</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">P</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"278\" y=\"152\" font-size=\"18\" fill=\"#c93b2b\">?</text>\n</svg>\n</div>\n        <div class=\"proof\">\n          <div class=\"pl rv\" data-s=\"1\"><em>Rule</em><span>&ang;APB + &ang;AOB = 180&deg; <span class=\"why\">[Supplementary Rule]</span></span></div>\n          <div class=\"pl o-line rv\" data-s=\"2\"><em>Substitute</em><span>&ang;APB + 130&deg; = 180&deg;</span></div>\n          <div class=\"pl g-line rv\" data-s=\"3\"><em>Answer</em><span>&ang;APB = 180&deg; &minus; 130&deg; = <b>50&deg;</b>!</span></div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 10: Solution to Your Turn Q1: 180 minus 130 equals 50 degrees."
+  },
+  {
+    "t": "Your Turn Solution: Q2 (Find &ang;POA)",
+    "b": "\n      <div class=\"qbox\">\n        <b class=\"lbl\">Q2:</b> Tangents PA and PB from P are inclined at 70&deg;. Find &ang;POA.\n      </div>\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"345\" y2=\"145\" stroke=\"#e06d1b\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">A</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">B</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">P</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"278\" y=\"152\" font-size=\"18\" fill=\"#c93b2b\">70°</text>\n</svg>\n</div>\n        <div class=\"proof\">\n          <div class=\"pl rv\" data-s=\"1\"><em>Step 1</em><span>&ang;APB + &ang;AOB = 180&deg; &rArr; 70&deg; + &ang;AOB = 180&deg; &rArr; &ang;AOB = 110&deg;</span></div>\n          <div class=\"pl o-line rv\" data-s=\"2\"><em>Step 2</em><span>OP bisects &ang;AOB &rArr; &ang;POA = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> &ang;AOB</span></div>\n          <div class=\"pl g-line rv\" data-s=\"3\"><em>Answer</em><span>&ang;POA = <span class=\"frac\"><span class=\"num\">110&deg;</span><span class=\"den\">2</span></span> = <b>55&deg;</b>!</span></div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 11: Solution to Your Turn Q2: angle AOB is 110 degrees, so angle POA is 55 degrees."
+  },
+  {
+    "t": "Your Turn Solution: Q3 (Find PA) + Wrap-Up",
+    "b": "\n      <div class=\"qbox\">\n        <b class=\"lbl\">Q3:</b> Two tangents PA and PB to a circle of radius 4 cm are inclined at 60&deg;. Find PA.\n      </div>\n      <div class=\"two\">\n        <div class=\"center\" style=\"flex:0.85\">\n<svg viewBox=\"0 0 400 290\" class=\"svg\" style=\"max-height:295px\">\n  <circle cx=\"135\" cy=\"145\" r=\"85\" fill=\"#eef5ff\" stroke=\"#1d63b8\" stroke-width=\"4\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"345\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#187a4e\" stroke-width=\"4.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"67.3\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"169.4\" y2=\"222.7\" stroke=\"#1d63b8\" stroke-width=\"3.5\"/>\n  <line x1=\"135\" y1=\"145\" x2=\"345\" y2=\"145\" stroke=\"#e06d1b\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n  <circle cx=\"135\" cy=\"145\" r=\"5\" fill=\"#182840\"/>\n  <circle cx=\"169.4\" cy=\"67.3\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"169.4\" cy=\"222.7\" r=\"5.5\" fill=\"#c93b2b\"/>\n  <circle cx=\"345\" cy=\"145\" r=\"6\" fill=\"#e06d1b\"/>\n  <text x=\"116\" y=\"152\" font-size=\"23\">O</text>\n  <text x=\"169\" y=\"50\" font-size=\"23\" fill=\"#c93b2b\">A</text>\n  <text x=\"169\" y=\"252\" font-size=\"23\" fill=\"#c93b2b\">B</text>\n  <text x=\"366\" y=\"152\" font-size=\"23\" fill=\"#e06d1b\">P</text>\n  <text x=\"180\" y=\"92\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"180\" y=\"210\" font-size=\"16\" fill=\"#c93b2b\">90&deg;</text>\n  <text x=\"278\" y=\"152\" font-size=\"18\" fill=\"#c93b2b\">60°</text><text x=\"128\" y=\"102\" font-size=\"19\" fill=\"#1d63b8\">4 cm</text><text x=\"268\" y=\"88\" font-size=\"19\" fill=\"#187a4e\">PA = ?</text>\n</svg>\n</div>\n        <div class=\"proof\">\n          <div class=\"pl rv\" data-s=\"1\"><em>Bisect Angle</em><span>&ang;OPA = <span class=\"frac\"><span class=\"num\">60&deg;</span><span class=\"den\">2</span></span> = 30&deg;, &ang;OAP = 90&deg; [Thm 10.1]</span></div>\n          <div class=\"pl o-line rv\" data-s=\"2\"><em>Trigonometry</em><span>tan 30&deg; = <span class=\"frac\"><span class=\"num\">OA</span><span class=\"den\">PA</span></span> &rArr; <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\"><span class=\"sqrt\"><span class=\"sqrt-sym\">&radic;</span><span class=\"rad\">3</span></span></span></span> = <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">PA</span></span></span></div>\n          <div class=\"pl g-line rv\" data-s=\"3\"><em>Final Answer</em><span>PA = <b>4<span class=\"sqrt\"><span class=\"sqrt-sym\">&radic;</span><span class=\"rad\">3</span></span> cm</b>! See you in Class 3!</span></div>\n        </div>\n      </div>\n    ",
+    "n": "Slide 12: Solution to Your Turn Q3: PA equals 4 root 3 cm, plus Class 2 wrap-up."
+  }
+];
+let i = 0, step = 0, max = 0;
+
+function show(n, s = 0){
+  i = Math.max(0, Math.min(D.length - 1, n));
+  const d = D[i];
+  $('#title').innerHTML = d.t;
+  $('#body').innerHTML = d.b;
+  $('#note').textContent = 'Teacher Script: ' + d.n;
+  $('#prog').style.width = (((i + 1) / D.length) * 100) + '%';
+  max = Math.max(0, ...[...document.querySelectorAll('#body [data-s]')].map(e => +e.dataset.s));
+  step = s < 0 ? max : s;
+  $('#stage').offsetWidth;
+  apply();
+}
+
+function apply(){
+  document.querySelectorAll('#body [data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s <= step));
+  $('#pos').textContent = `Slide ${i + 1}/${D.length} · Step ${step}/${max}`;
+}
+
+const next = () => { if(step < max){ step++; apply(); } else if(i < D.length - 1) show(i + 1); };
+const prev = () => { if(step > 0){ step--; apply(); } else if(i > 0) show(i - 1, -1); };
+
+function fit(){
+  const w = $('#wrap');
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(w.clientWidth / 1296, w.clientHeight / 736)})`;
+}
+
+$('#nx').onclick = next;
+$('#pv').onclick = prev;
+$('#rp').onclick = () => show(i);
+$('#tn').onclick = () => { $('#note').classList.toggle('show'); fit(); };
+$('#fs').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
+$('#stage').onclick = next;
+
+addEventListener('keydown', e => {
+  if(['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft', 'PageUp'].includes(e.key)) prev();
+  else if(e.key.toLowerCase() === 't') $('#tn').click();
+});
+addEventListener('resize', fit);
+fit();
+show(0);
+</script>
+<!-- MVG-FIT-START: size-up + overflow guard (injected enhancement) -->
+<style id="mvg-bump">
+ :root{--muted:#334155 !important}
+ .why{color:#1e293b !important}
+ h1{font-size:38px !important;margin:2px 0 13px !important}
+ .box{font-size:24px !important}
+ .say{font-size:27px !important}
+ .pl{font-size:23px !important;padding:11px 18px !important}
+ .pl em{min-width:150px !important;font-size:22px !important}
+ .pl .why{font-size:21px !important}
+ .svg{max-height:480px !important}
+ #body{gap:16px !important}
+</style>
+<script>
+(function(){
+  function fitSvgs(bd){
+    bd.querySelectorAll('svg').forEach(function(svg){
+      var vb=svg.getAttribute('viewBox');
+      if(!vb) return;
+      var parts=vb.trim().split(/[\s,]+/).map(Number);
+      if(parts.length!==4||parts.some(isNaN)) return;
+      if(!svg.dataset.origVb) svg.dataset.origVb=vb;
+      else parts=svg.dataset.origVb.trim().split(/[\s,]+/).map(Number);
+      try{
+        var bb=svg.getBBox();
+        if(!bb||bb.width<=0||bb.height<=0) return;
+        var pad=10;
+        var nx=Math.min(parts[0], Math.floor(bb.x-pad));
+        var ny=Math.min(parts[1], Math.floor(bb.y-pad));
+        var nr=Math.max(parts[0]+parts[2], Math.ceil(bb.x+bb.width+pad));
+        var nb=Math.max(parts[1]+parts[3], Math.ceil(bb.y+bb.height+pad));
+        svg.setAttribute('viewBox', nx+' '+ny+' '+(nr-nx)+' '+(nb-ny));
+      }catch(e){}
+    });
+  }
+  function fit(){
+    var bd=document.getElementById('body'); if(!bd||!bd.children.length) return;
+    fitSvgs(bd);
+    bd.style.transformOrigin='top center';
+    bd.style.transform='none';
+    var sy=(bd.clientHeight-16)/Math.max(bd.scrollHeight,1);
+    var sx=(bd.clientWidth-16)/Math.max(bd.scrollWidth,1);
+    var sc=Math.min(1,sx,sy);
+    var tgt=(sc<1)?('scale('+sc.toFixed(4)+')'):'none';
+    if(bd.style.transform!==tgt) bd.style.transform=tgt;
+  }
+  window.__mvgFit=fit;
+  function init(){
+    var bd=document.getElementById('body'); if(!bd) return;
+    var rafId=0;
+    try{
+      new MutationObserver(function(){
+        cancelAnimationFrame(rafId);
+        rafId=requestAnimationFrame(fit);
+      }).observe(bd,{childList:true,subtree:true,attributeFilter:['class']});
+    }catch(e){}
+    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- MVG-FIT-END -->
+<!-- MVG-MIDROLL-START -->
+<style id="mvg-midroll-css">
+  .mr-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;width:100%;height:100%;align-items:stretch}
+  .mr-card{border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .mr-p{background:#ecfdf5;border:3px solid #10b981}
+  .mr-l{background:#fff1f2;border:3px solid #f43f5e}
+  .mr-s{background:linear-gradient(165deg,#fffbeb 0%,#e0f2fe 100%);border:3px solid #0284c7;box-shadow:0 8px 22px rgba(2,132,199,.14)}
+  .mr-ct{font-size:23px;font-weight:900;line-height:1.15}
+  .mr-p .mr-ct{color:#065f46}
+  .mr-l .mr-ct{color:#9f1239}
+  .mr-s .mr-ct{color:#0c4a6e}
+  .mr-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .mr-tag{border-radius:12px;padding:9px 10px;font-size:18px;font-weight:900}
+  .mr-tg{background:#d1fae5;border:2px solid #059669;color:#065f46}
+  .mr-tr{background:#ffe4e6;border:2px solid #e11d48;color:#9f1239}
+  .mr-chips{display:flex;gap:8px;width:100%}
+  .mr-cu,.mr-cc{flex:1;border-radius:12px;padding:8px 6px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mr-cu{background:#ffffff;border:2px solid #0284c7;color:#0369a1}
+  .mr-cc{background:#fef3c7;border:2px solid #d97706;color:#92400e}
+  .mr-cta{width:100%;background:#0284c7;color:#fff;border-radius:12px;padding:9px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mr-bob{animation:mrBob 2.6s ease-in-out infinite}
+  .mr-pop{animation:mrPop 2s ease-in-out infinite}
+  .mr-tilt{animation:mrTilt 2.4s ease-in-out infinite;transform-origin:center}
+  .mr-st1{animation:mrSteam 1.8s ease-in-out infinite}
+  .mr-st2{animation:mrSteam 1.8s ease-in-out .5s infinite}
+  .mr-tw{animation:mrTw 1.5s ease-in-out infinite;transform-origin:center}
+  .mr-ar{animation:mrAr 1.4s ease-in-out infinite}
+  @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes mrPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.08) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+  @keyframes mrTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  @keyframes mrSteam{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+  @keyframes mrTw{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  @keyframes mrAr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+</style>
+<script>
+(function(){
+  if (typeof D === 'undefined' || !Array.isArray(D) || !D.length) return;
+  if (D.some(function(x){ return x && x._mvgMidRoll; })) return;
+  var mid = Math.floor(D.length / 2);
+  var bodyHtml =
+    '<div class="mr-grid">' +
+      '<div class="mr-card mr-p">' +
+        '<div class="mr-ct">PRACTICE &amp; FREE NOTES</div>' +
+        '<svg class="mr-bob" width="145" height="145" viewBox="0 0 160 160">' +
+          '<rect x="30" y="24" width="88" height="112" rx="14" fill="#fff" stroke="#059669" stroke-width="5"/>' +
+          '<rect x="30" y="24" width="22" height="112" rx="8" fill="#10b981"/>' +
+          '<line x1="64" y1="54" x2="104" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="76" x2="104" y2="76" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="98" x2="94" y2="98" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<g class="mr-tilt"><rect x="96" y="64" width="18" height="58" rx="4" transform="rotate(32 105 93)" fill="#fbbf24" stroke="#92400e" stroke-width="3.5"/><polygon points="82,118 96,126 80,136" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g>' +
+          '<polygon class="mr-tw" points="132,30 136,40 146,44 136,48 132,58 128,48 118,44 128,40" fill="#f59e0b"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tg">Re-Try Examples</div><div class="mr-tag mr-tg">Free PDF in Description</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-l">' +
+        '<div class="mr-ct">LIKE, SUBSCRIBE &amp; SHARE</div>' +
+        '<svg class="mr-pop" width="150" height="150" viewBox="0 0 160 160">' +
+          '<circle cx="80" cy="84" r="56" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>' +
+          '<path d="M54 78 L54 114 L40 114 L40 78 Z" fill="#e11d48"/>' +
+          '<path d="M58 78 L72 48 C75 41 85 43 85 52 L83 68 L108 68 C116 68 120 75 117 83 L111 106 C109 112 104 115 97 115 L58 115 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path class="mr-tw" d="M122 36 C122 29 131 27 135 33 C139 27 148 29 148 36 C148 45 135 54 135 54 C135 54 122 45 122 36 Z" fill="#f43f5e"/>' +
+          '<circle cx="38" cy="44" r="18" fill="#ef4444" stroke="#fff" stroke-width="3"/>' +
+          '<path d="M38 34 C33 34 30 38 30 43 L30 49 L27 52 L49 52 L46 49 L46 43 C46 38 43 34 38 34 Z" fill="#fff"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tr">Tap Like &amp; Bell</div><div class="mr-tag mr-tr">Share With Friends</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-s">' +
+        '<div class="mr-ct">SUPPORT REAL KNOWLEDGE</div>' +
+        '<svg width="150" height="150" viewBox="0 0 170 170">' +
+          '<path class="mr-st1" d="M64 46 C58 34 72 28 66 16" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="mr-st2" d="M88 44 C82 32 96 26 90 14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 58 L112 58 L104 118 C102 130 92 136 76 136 C60 136 50 130 48 118 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<path d="M111 68 C130 68 134 98 109 102" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="64" cy="86" r="4.5" fill="#78350f"/><circle cx="88" cy="86" r="4.5" fill="#78350f"/>' +
+          '<path d="M66 99 Q76 109 86 99" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="mr-pop"><circle cx="132" cy="120" r="24" fill="#0284c7" stroke="#fff" stroke-width="3.5"/><text x="132" y="127" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">UPI</text></g>' +
+        '</svg>' +
+        '<div class="mr-chips"><div class="mr-cu">UPI LINK</div><div class="mr-cc">BUY ME A COFFEE</div></div>' +
+        '<div class="mr-cta"><span>LINKS IN DESCRIPTION BELOW</span><svg class="mr-ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>' +
+      '</div>' +
+    '</div>';
+  D.splice(mid, 0, {
+    _mvgMidRoll: true,
+    c: D[0].c,
+    t: 'Pause &amp; Practice Time!',
+    b: bodyHtml,
+    n: 'Quick pause right here! Take a moment to practice the examples we just solved, and remember, all free study materials and practice sheets for this class are linked in the description below! If you are enjoying this video, please tap Like, Subscribe to Real Knowledge, and Share it with your friends and classmates. Alright, let us jump right back into the next part!'
+  });
+  if (typeof show === 'function') show(0);
+})();
+</script>
+<!-- MVG-MIDROLL-END -->
+</body>
+</html>

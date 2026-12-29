@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths · Chapter 14 · Class 4: 100/100 Board Booster | MoolaVidya Gurukulam</title>
+<style>
+  :root{
+    --stage:#ffffff;
+    --ink:#182840;
+    --muted:#52657d;
+    --blue:#1d63b8;
+    --orange:#e06d1b;
+    --green:#187a4e;
+    --purple:#7342b8;
+    --red:#c93b2b;
+    --border:#dbe4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:#132033;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none;
+  }
+  #topbar{
+    display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+    padding:8px 12px;background:#0d1726;border-bottom:1px solid #223552;
+  }
+  .brand-pill{color:#ffd269;font-weight:900;font-size:13px;letter-spacing:.06em;margin-right:8px;text-transform:uppercase}
+  button{
+    font:inherit;font-weight:800;border:0;border-radius:999px;padding:7px 14px;
+    background:#ffffff;color:var(--ink);cursor:pointer;transition:transform .12s, background .15s;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.sel{background:#ffb83d;color:#182840}
+
+  #wrap{flex:1;position:relative;overflow:hidden}
+  #stage{
+    position:absolute;width:1280px;height:720px;left:50%;top:50%;background:var(--stage);
+    border-radius:22px;padding:20px 44px 24px;transform-origin:center;display:flex;
+    flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  #tag{
+    display:inline-block;background:#eef5ff;border:2px solid #bfd7f5;color:var(--blue);
+    font-weight:900;font-size:14px;letter-spacing:.07em;padding:4px 14px;border-radius:999px;text-transform:uppercase;
+  }
+  .ch-brand{font-size:13px;font-weight:900;color:var(--muted);letter-spacing:.05em}
+  h1{margin:4px 0 10px;font-size:33px;line-height:1.12;text-align:center;color:var(--ink)}
+  #body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:11px;min-height:0}
+  .progress-bar{position:absolute;left:0;bottom:0;height:6px;background:var(--blue);transition:width .25s ease}
+  #note{
+    display:none;text-align:center;background:#fff6cc;color:#3a2f00;padding:9px 18px;
+    font-size:16px;font-weight:700;border-top:2px solid #f0d775;
+  }
+  #note.show{display:block}
+  #nav{
+    display:flex;gap:10px;justify-content:center;align-items:center;padding:8px 12px;
+    background:#0d1726;color:#fff;font-size:14px;
+  }
+  #pos{min-width:160px;text-align:center;font-weight:800;color:#cbd5e1}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .4s ease, transform .6s cubic-bezier(.25,1.2,.45,1)}
+  .rv.on{opacity:1;transform:none}
+
+  .two{display:flex;gap:22px;align-items:stretch;justify-content:center}
+  .two>*{flex:1;min-width:0}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+  .box{border-radius:16px;padding:14px 18px;text-align:center;font-size:19px;line-height:1.4;border:2px solid transparent}
+  .box h3{margin:0 0 8px;font-size:22px}
+  .g{background:#e7f7ed;border-color:#9cd6b5}
+  .y{background:#fff6d6;border-color:#f0ce6e}
+  .p{background:#f2ebfc;border-color:#c6a9ec}
+  .r{background:#fde9e6;border-color:#efaba2}
+  .b{background:#e6f2fc;border-color:#9ec6ec}
+  .o{background:#fff0e1;border-color:#f4ba80}
+
+  .say{font-size:22px;text-align:center;line-height:1.35;font-weight:800}
+  .answer{
+    font-size:23px;font-weight:900;background:#ffdf78;border:2px solid #dfa218;
+    border-radius:14px;padding:8px 20px;text-align:center;align-self:center;
+  }
+  .warn{
+    font-size:19px;font-weight:800;background:#fde9e6;border:2px solid #e79990;
+    color:#8e2217;border-radius:14px;padding:8px 16px;text-align:center;
+  }
+  .qbanner{
+    background:#eef5ff;border:2px solid #9ec6ec;border-radius:14px;
+    padding:10px 18px;font-size:19px;font-weight:800;text-align:left;line-height:1.35;
+  }
+  .step-line{
+    background:#f8fafc;border:2px solid var(--border);border-radius:12px;
+    padding:8px 14px;font-size:19px;font-weight:700;text-align:left;line-height:1.35;
+  }
+  .day-pill{
+    display:inline-block;padding:5px 10px;border-radius:8px;font-weight:900;font-size:17px;
+    background:#fff;border:2px solid #cbd5e1;margin:3px;
+  }
+  .day-pill.hit{background:#dcfce7;border-color:#16a34a;color:#14532d}
+
+  .quiz{display:flex;flex-direction:column;gap:10px}
+  .q{
+    display:flex;align-items:center;gap:14px;background:#f8fafc;border:2px solid var(--border);
+    border-radius:14px;padding:10px 16px;font-size:20px;font-weight:700;
+  }
+  .q>b{
+    background:var(--blue);color:#fff;border-radius:50%;min-width:36px;height:36px;
+    display:grid;place-items:center;font-size:19px;
+  }
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="brand-pill">MoolaVidya Gurukulam · Ch 14</span>
+</div>
+<div id="wrap">
+  <div id="stage">
+    <div class="stage-head">
+      <div id="tag">CLASS 4 · 100/100 BOARD BOOSTER</div>
+      <div class="ch-brand">REAL KNOWLEDGE · CLASS 10 MATHS</div>
+    </div>
+    <h1 id="title"></h1>
+    <div id="body"></div>
+    <div class="progress-bar" id="prog"></div>
+  </div>
+</div>
+<div id="note"></div>
+<div id="nav">
+  <button id="pv">&larr; Back</button>
+  <button id="nx">Next &rarr;</button>
+  <span id="pos"></span>
+  <button id="rp">Replay Slide</button>
+  <button id="tn">Script (T)</button>
+  <button id="fs">Full Screen</button>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const names = ["Scale, Formula & Coins", "1 & 2 Dice (36 Grid)", "52 Playing Cards", "100/100 Board Booster"];
+
+const D = [
+  {
+    c: 4,
+    t: "Welcome! Non-Leap Year (365 Days): 53 Sundays HOTS PYQ",
+    b: `
+      <div class="qbanner rv" data-s="1">
+        <b>Board PYQ (2/3 Marks):</b> Find the probability that a <b>non-leap year</b> (ordinary year) selected at random will contain <b>53 Sundays</b>.
+      </div>
+      <div class="step-line rv" data-s="2">
+        <b>Step 1 (Divide 365 by 7):</b> &nbsp; 365 = <b>52 weeks &times; 7 days + 1 extra day</b> (52 &times; 7 = 364, remainder = <b>1</b>).<br>
+        Every non-leap year ALREADY has 52 Sundays! We need that <b>1 extra day</b> to be a Sunday!
+      </div>
+      <div class="box y rv" data-s="3">
+        <b>Step 2 (All 7 Possible Days for the 1 Extra Day):</b><br>
+        <span class="day-pill">Mon</span>
+        <span class="day-pill">Tue</span>
+        <span class="day-pill">Wed</span>
+        <span class="day-pill">Thu</span>
+        <span class="day-pill">Fri</span>
+        <span class="day-pill">Sat</span>
+        <span class="day-pill hit">Sun</span>
+      </div>
+      <div class="answer rv" data-s="4">Favourable = 1 {Sun} out of 7 &nbsp;&rArr;&nbsp; P(53 Sundays in Non-Leap Year) = 1/7!</div>
+    `,
+    n: "Slide 1: Non-leap year (365 days) 53 Sundays HOTS PYQ = 1/7."
+  },
+  {
+    c: 4,
+    t: "Leap Year (366 Days): 53 Sundays HOTS PYQ!",
+    b: `
+      <div class="qbanner rv" data-s="1">
+        <b>Most Repeated HOTS PYQ:</b> Find the probability that a <b>leap year</b> selected at random will contain <b>53 Sundays</b>.
+      </div>
+      <div class="step-line rv" data-s="2">
+        <b>Step 1 (Divide 366 by 7):</b> &nbsp; 366 = <b>52 weeks &times; 7 days + 2 consecutive extra days</b>!
+      </div>
+      <div class="box p rv" data-s="3">
+        <b>Step 2 (7 Possible Consecutive Pairs for the 2 Extra Days):</b><br>
+        <span class="day-pill">(Mon, Tue)</span>
+        <span class="day-pill">(Tue, Wed)</span>
+        <span class="day-pill">(Wed, Thu)</span>
+        <span class="day-pill">(Thu, Fri)</span>
+        <span class="day-pill">(Fri, Sat)</span>
+        <span class="day-pill hit">(Sat, Sun)</span>
+        <span class="day-pill hit">(Sun, Mon)</span>
+      </div>
+      <div class="two rv" data-s="4">
+        <div class="answer" style="width:100%">Leap Year (53 Sundays) = <b>2/7</b>!</div>
+        <div class="box r" style="padding:9px 14px;font-weight:900">Compare: Non-Leap = 1/7 &nbsp;|&nbsp; Leap = 2/7!</div>
+      </div>
+    `,
+    n: "Slide 2: Leap year (366 days) 53 Sundays HOTS PYQ = 2/7 vs Non-Leap = 1/7."
+  },
+  {
+    c: 4,
+    t: "Same Birthday vs Different Birthday (NCERT Ex 14.1 Q7)",
+    b: `
+      <div class="qbanner rv" data-s="1">
+        <b>NCERT Ex 14.1 Q7:</b> It is given that in a group of 3 students, the probability of 2 students <b>not having the same birthday</b> is <b>0.992</b>. What is the probability that the 2 students <b>have the same birthday</b>?
+      </div>
+      <div class="step-line rv" data-s="2">
+        <b>Step 1 (Identify Complement):</b> &ldquo;Same birthday&rdquo; and &ldquo;Not same birthday&rdquo; are complementary events!<br>
+        P(Same) + P(Not Same) = 1
+      </div>
+      <div class="step-line rv" data-s="3" style="background:#fff6d6;border-color:#f0ce6e">
+        <b>Step 2 (Line Up Decimals Carefully!):</b><br>
+        P(Same) = 1.000 &minus; 0.992 = <b>0.008</b>
+      </div>
+      <div class="warn rv" data-s="4">Decimal Trap: 1 &minus; 0.992 is <b>0.008</b> (NOT 0.08 and NOT 0.8)!</div>
+    `,
+    n: "Slide 3: Same birthday vs different birthday NCERT Ex 14.1 Q7 = 0.008."
+  },
+  {
+    c: 4,
+    t: "Defective Pens (NCERT Ex 14.1 Q16): Don&rsquo;t Forget to Add!",
+    b: `
+      <div class="qbanner rv" data-s="1">
+        <b>NCERT Ex 14.1 Q16:</b> <b>12 defective</b> pens are accidentally mixed with <b>132 good</b> ones. It is not possible to just look at a pen and tell whether or not it is defective. One pen is taken out at random. Find P(pen taken out is a <b>good one</b>).
+      </div>
+      <div class="step-line rv" data-s="2" style="background:#fde9e6;border-color:#efaba2">
+        <b>Step 1 (Total Pens = Defective + Good!):</b><br>
+        Total = 12 + 132 = <b>144</b> pens &nbsp; (Trap: NEVER use 132 as the denominator!)
+      </div>
+      <div class="step-line rv" data-s="3">
+        <b>Step 2 (Calculate &amp; Simplify):</b><br>
+        P(Good Pen) = 132 / 144 &nbsp;&rArr;&nbsp; Divide top &amp; bottom by 12:<br>
+        132 &divide; 12 = <b>11</b>, &nbsp; 144 &divide; 12 = <b>12</b>
+      </div>
+      <div class="answer rv" data-s="4">P(Good Pen) = 11/12!</div>
+    `,
+    n: "Slide 4: Defective pens Ex 14.1 Q16 solved step-by-step = 11/12."
+  },
+  {
+    c: 4,
+    t: "Defective Bulbs &amp; &lsquo;Not Replaced&rsquo; Twist (Ex 14.1 Q17)",
+    b: `
+      <div class="qbanner rv" data-s="1">
+        <b>NCERT Ex 14.1 Q17:</b> A lot of <b>20 bulbs</b> contain <b>4 defective</b> ones.<br>
+        (i) One bulb is drawn at random. What is P(defective)?<br>
+        (ii) Suppose the bulb drawn in (i) is <b>not defective and is not replaced</b>. Now one bulb is drawn from the rest. What is P(not defective)?
+      </div>
+      <div class="two rv" data-s="2">
+        <div class="box r" style="text-align:left">
+          <h3 style="text-align:center">(i) First Draw (Total = 20)</h3>
+          Defective = 4, Good = 20 &minus; 4 = 16<br>
+          P(Defective) = 4/20 (&divide; 4)<br><br>
+          <div class="answer" style="width:100%">P = 1/5</div>
+        </div>
+        <div class="box g" style="text-align:left">
+          <h3 style="text-align:center">(ii) 1 Good Bulb Removed!</h3>
+          New Total = 20 &minus; 1 = <b>19</b>!<br>
+          Good left = 16 &minus; 1 = <b>15</b>!<br><br>
+          <div class="answer" style="width:100%">P(Not Defective) = 15/19</div>
+        </div>
+      </div>
+    `,
+    n: "Slide 5: Defective bulbs Ex 14.1 Q17 with 'not replaced' denominator change."
+  },
+  {
+    c: 4,
+    t: "1-Mark MCQ Traps: Valid Probabilities &amp; Ratio Shortcut",
+    b: `
+      <div class="grid2 rv" data-s="1">
+        <div class="box r" style="text-align:left">
+          <h3 style="text-align:center">MCQ Trap 1: Invalid Values</h3>
+          Can P(E) be <b>1.5</b>, <b>&minus;0.2</b>, or <b>105%</b>?<br>
+          <b>NO!</b> Only <b>0 &le; P(E) &le; 1</b> is valid!<br>
+          Is <b>15%</b> valid? <b>YES</b> (15/100 = 0.15)!
+        </div>
+        <div class="box b" style="text-align:left">
+          <h3 style="text-align:center">MCQ Trap 2: Win &amp; Lose</h3>
+          If P(win) = 0.65, find P(lose):<br>
+          1.00 &minus; 0.65 = <b>0.35</b>!
+        </div>
+      </div>
+      <div class="box y rv" data-s="2" style="text-align:left">
+        <h3 style="text-align:center">MCQ Trap 3: Ratio P(E) : P(not E) = 3 : 5 (Board PYQ!)</h3>
+        Let P(E) = 3k and P(not E) = 5k. Since P(E) + P(not E) = 1:<br>
+        3k + 5k = 1 &rArr; 8k = 1 &rArr; k = 1/8 &nbsp;&rArr;&nbsp; <b>P(E) = 3/8</b> and <b>P(not E) = 5/8</b>!
+      </div>
+    `,
+    n: "Slide 6: 1-mark MCQ traps on valid probabilities and P(E) : P(not E) ratio."
+  },
+  {
+    c: 4,
+    t: "Assertion&ndash;Reason Masterclass (CBSE Section A)",
+    b: `
+      <div class="two">
+        <div class="box g rv" data-s="1" style="text-align:left;font-size:18px">
+          <h3 style="text-align:center">A&ndash;R 1: Leap Year</h3>
+          <b>Assertion (A):</b> Probability that a leap year has 53 Sundays is 2/7.<br>
+          <b>Reason (R):</b> A leap year has 52 full weeks and 2 extra days, giving 2 favourable pairs out of 7.<br><br>
+          <div class="answer" style="width:100%;font-size:19px">Both True &amp; R explains A &rArr; Option (A)</div>
+        </div>
+        <div class="box p rv" data-s="2" style="text-align:left;font-size:18px">
+          <h3 style="text-align:center">A&ndash;R 2: Impossible vs Sure</h3>
+          <b>Assertion (A):</b> If P(E) = 0.07, then P(not E) = 0.93.<br>
+          <b>Reason (R):</b> The probability of a sure event is 1.<br><br>
+          <div class="answer" style="width:100%;font-size:19px">Both True, R is NOT reason for A &rArr; Option (B)!</div>
+        </div>
+      </div>
+      <div class="warn rv" data-s="3">In Option (B), both A and R are true facts, but R does not explain WHY A works!</div>
+    `,
+    n: "Slide 7: Assertion-Reason masterclass comparing Option A vs Option B."
+  },
+  {
+    c: 4,
+    t: "4-Mark CBSE Case Study: Carnival Spinner (8 Equal Sectors)",
+    b: `
+      <div class="qbanner rv" data-s="1">
+        <b>Case Study (4 Marks):</b> A carnival spinner has <b>8 equal sectors</b> numbered <b>1 to 8</b>. Find P that the arrow points to:<br>
+        (i) an <b>even number</b> &nbsp;&nbsp;&nbsp; (ii) a <b>prime number</b> &nbsp;&nbsp;&nbsp; (iii) a number <b>greater than 5</b>.
+      </div>
+      <div class="two rv" data-s="2" style="align-items:center">
+        <div style="flex:0.85;text-align:center">
+          <svg viewBox="0 0 260 260" style="width:240px;height:240px">
+            <circle cx="130" cy="130" r="115" fill="#fff" stroke="#182840" stroke-width="5"/>
+            <path d="M130,130 L130,15 A115,115 0 0,1 211,49 Z" fill="#fde68a" stroke="#182840" stroke-width="2"/>
+            <path d="M130,130 L211,49 A115,115 0 0,1 245,130 Z" fill="#bbf7d0" stroke="#182840" stroke-width="2"/>
+            <path d="M130,130 L245,130 A115,115 0 0,1 211,211 Z" fill="#bfdbfe" stroke="#182840" stroke-width="2"/>
+            <path d="M130,130 L211,211 A115,115 0 0,1 130,245 Z" fill="#fecaca" stroke="#182840" stroke-width="2"/>
+            <path d="M130,130 L130,245 A115,115 0 0,1 49,211 Z" fill="#e9d5ff" stroke="#182840" stroke-width="2"/>
+            <path d="M130,130 L49,211 A115,115 0 0,1 15,130 Z" fill="#fed7aa" stroke="#182840" stroke-width="2"/>
+            <path d="M130,130 L15,130 A115,115 0 0,1 49,49 Z" fill="#a7f3d0" stroke="#182840" stroke-width="2"/>
+            <path d="M130,130 L49,49 A115,115 0 0,1 130,15 Z" fill="#fbcfe8" stroke="#182840" stroke-width="2"/>
+            <text x="163" y="64" font-size="24" font-weight="900" text-anchor="middle">1</text>
+            <text x="202" y="106" font-size="24" font-weight="900" text-anchor="middle">2</text>
+            <text x="202" y="168" font-size="24" font-weight="900" text-anchor="middle">3</text>
+            <text x="163" y="210" font-size="24" font-weight="900" text-anchor="middle">4</text>
+            <text x="97" y="210" font-size="24" font-weight="900" text-anchor="middle">5</text>
+            <text x="58" y="168" font-size="24" font-weight="900" text-anchor="middle">6</text>
+            <text x="58" y="106" font-size="24" font-weight="900" text-anchor="middle">7</text>
+            <text x="97" y="64" font-size="24" font-weight="900" text-anchor="middle">8</text>
+            <circle cx="130" cy="130" r="14" fill="#182840"/>
+            <polygon points="130,52 122,126 138,126" fill="#c93b2b"/>
+          </svg>
+        </div>
+        <div class="box b" style="flex:1.25;text-align:left;font-size:19px;line-height:1.55">
+          <b>Total Outcomes = 8</b><br>
+          <b>(i) Even:</b> {2, 4, 6, 8} = 4 &rArr; 4/8 = <b>1/2</b><br>
+          <b>(ii) Prime:</b> {2, 3, 5, 7} = 4 &rArr; 4/8 = <b>1/2</b> (1 is NOT prime!)<br>
+          <b>(iii) Greater than 5:</b> {6, 7, 8} = 3 &rArr; <b>3/8</b>
+        </div>
+      </div>
+    `,
+    n: "Slide 8: 4-mark CBSE Case Study on an 8-sector carnival spinner."
+  },
+  {
+    c: 4,
+    t: "Final Boss Challenge: Numbered Cards 11 to 60 (Count Trap!)",
+    b: `
+      <div class="qbanner rv" data-s="1">
+        <b>Final Boss PYQ:</b> Cards marked with numbers <b>11 to 60</b> are placed in a box. One card is drawn at random. Find P that the number on the card is:<br>
+        (i) a <b>perfect square</b> &nbsp;&nbsp;&nbsp;&nbsp; (ii) a <b>2-digit number divisible by 5</b>.
+      </div>
+      <div class="step-line rv" data-s="2" style="background:#fde9e6;border-color:#efaba2">
+        <b>Step 1 (The Counting Trap!):</b> How many cards from 11 to 60?<br>
+        60 &minus; 11 + 1 = <b>50 cards</b>! &nbsp; (Trap: 60 &minus; 11 = 49 is WRONG! Always add 1!)
+      </div>
+      <div class="two rv" data-s="3">
+        <div class="box g" style="text-align:left">
+          <h3 style="text-align:center">(i) Perfect Square (11 to 60)</h3>
+          Squares: 4<sup>2</sup>=16, 5<sup>2</sup>=25, 6<sup>2</sup>=36, 7<sup>2</sup>=49<br>
+          (9 is &lt; 11; 64 is &gt; 60) &rArr; <b>4</b> cards<br>
+          <b>P = 4/50 = 2/25</b>!
+        </div>
+        <div class="box y" style="text-align:left">
+          <h3 style="text-align:center">(ii) Divisible by 5 (11 to 60)</h3>
+          15, 20, 25, 30, 35, 40, 45, 50, 55, 60<br>
+          Count = <b>10</b> cards (10 is &lt; 11!)<br>
+          <b>P = 10/50 = 1/5</b>!
+        </div>
+      </div>
+    `,
+    n: "Slide 9: Final Boss Challenge with cards numbered 11 to 60 (60 - 11 + 1 = 50)."
+  },
+  {
+    c: 4,
+    t: "Your Turn! Final 100/100 Board Exam Mock Test",
+    b: `
+      <div class="say" style="color:var(--blue)">Hit PAUSE! Score 4 out of 4 to unlock 100/100 Board Readiness!</div>
+      <div class="quiz">
+        <div class="q rv" data-s="1"><b>1</b><span><b>[PYQ]</b> Find the probability that a <b>leap year</b> has <b>53 Fridays</b>.</span></div>
+        <div class="q rv" data-s="2"><b>2</b><span><b>[NCERT]</b> <b>30 defective</b> pens are mixed with <b>150 good</b> pens. Find P(drawing a <b>good pen</b>).</span></div>
+        <div class="q rv" data-s="3"><b>3</b><span><b>[Boss]</b> Cards numbered <b>5 to 50</b> are in a box. Find P(drawing a <b>perfect square</b>).</span></div>
+        <div class="q rv" data-s="4"><b>4</b><span><b>[HOTS]</b> If <b>P(E) : P(not E) = 2 : 7</b>, find <b>P(not E)</b>.</span></div>
+      </div>
+    `,
+    n: "Slide 10: Your Turn final board exam mock test Q1 to Q4 (Question Phase only)."
+  },
+  {
+    c: 4,
+    t: "Your Turn Solutions: Q1 &amp; Q2 (Full Step-by-Step)",
+    b: `
+      <div class="two">
+        <div class="box p rv" data-s="1" style="text-align:left">
+          <h3 style="text-align:center">Solution Q1: Leap Year 53 Fridays</h3>
+          366 days = 52 weeks + <b>2 extra days</b><br>
+          Favourable pairs: <b>(Thu, Fri), (Fri, Sat)</b> = <b>2</b><br>
+          Total pairs = 7<br><br>
+          <div class="answer" style="width:100%">P(53 Fridays) = 2/7</div>
+        </div>
+        <div class="box g rv" data-s="2" style="text-align:left">
+          <h3 style="text-align:center">Solution Q2: Good Pen</h3>
+          Total pens = 30 + 150 = <b>180</b><br>
+          Good pens = 150<br>
+          P = 150/180 (&divide; 30)<br><br>
+          <div class="answer" style="width:100%">P(Good Pen) = 5/6</div>
+        </div>
+      </div>
+    `,
+    n: "Slide 11: Full step-by-step solutions for Mock Test Q1 and Q2."
+  },
+  {
+    c: 4,
+    t: "Your Turn Solutions: Q3 &amp; Q4 + Chapter 14 Victory!",
+    b: `
+      <div class="two">
+        <div class="box y rv" data-s="1" style="text-align:left">
+          <h3 style="text-align:center">Solution Q3: Cards 5 to 50</h3>
+          Total cards = 50 &minus; 5 + 1 = <b>46</b>!<br>
+          Perfect squares in 5..50: <b>9, 16, 25, 36, 49</b> (<b>5</b>)<br><br>
+          <div class="answer" style="width:100%">P(Perfect Square) = 5/46</div>
+        </div>
+        <div class="box b rv" data-s="2" style="text-align:left">
+          <h3 style="text-align:center">Solution Q4: Ratio 2 : 7</h3>
+          2k + 7k = 1 &rArr; 9k = 1 &rArr; k = 1/9<br>
+          P(not E) = 7k<br><br>
+          <div class="answer" style="width:100%">P(not E) = 7/9</div>
+        </div>
+      </div>
+      <div class="say rv" data-s="3" style="color:var(--green)">CONGRATULATIONS! Chapter 14 Probability 100% Complete &mdash; Go Score 100/100!</div>
+    `,
+    n: "Slide 12: Full solutions for Mock Test Q3 and Q4 plus Chapter 14 victory wrap-up."
+  }
+];
+
+let i = 0, step = 0, max = 0;
+
+function show(n, s = 0){
+  i = Math.max(0, Math.min(D.length - 1, n));
+  const d = D[i];
+  $('#tag').textContent = `CLASS ${d.c} · ${names[d.c - 1]}`;
+  $('#title').innerHTML = d.t;
+  $('#body').innerHTML = d.b;
+  $('#note').textContent = 'Teacher Script: ' + d.n;
+  $('#prog').style.width = (((i + 1) / D.length) * 100) + '%';
+
+  max = Math.max(0, ...[...document.querySelectorAll('#body [data-s]')].map(e => +e.dataset.s).filter(v => v !== 9));
+  step = s < 0 ? max : s;
+  $('#stage').offsetWidth;
+  apply();
+  document.querySelectorAll('#topbar [data-c]').forEach(b => b.classList.toggle('sel', +b.dataset.c === d.c));
+}
+
+function apply(){
+  document.querySelectorAll('#body [data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s !== 9 && +e.dataset.s <= step));
+  $('#pos').textContent = `Slide ${i + 1}/${D.length} · Step ${step}/${max}`;
+}
+
+const next = () => { if(step < max){ step++; apply(); } else if(i < D.length - 1) show(i + 1); };
+const prev = () => { if(step > 0){ step--; apply(); } else if(i > 0) show(i - 1, -1); };
+
+function fit(){
+  const w = $('#wrap');
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(w.clientWidth / 1296, w.clientHeight / 736)})`;
+}
+
+names.forEach((n, k) => {
+  if(k + 1 !== 4) return;
+  const b = document.createElement('button');
+  b.dataset.c = k + 1;
+  b.textContent = `${k + 1}. ${n}`;
+  b.onclick = () => { show(0); b.blur(); };
+  $('#topbar').append(b);
+});
+
+$('#nx').onclick = next;
+$('#pv').onclick = prev;
+$('#rp').onclick = () => show(i);
+$('#tn').onclick = () => { $('#note').classList.toggle('show'); fit(); };
+$('#fs').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
+$('#stage').onclick = next;
+
+addEventListener('keydown', e => {
+  if(['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft', 'PageUp'].includes(e.key)) prev();
+  else if(e.key.toLowerCase() === 't') $('#tn').click();
+});
+addEventListener('resize', fit);
+fit();
+show(0);
+</script>
+<!-- MVG-FIT-START: size-up + overflow guard (injected enhancement) -->
+<style id="mvg-bump">
+ :root{--muted:#334155 !important}
+ .why{color:#1e293b !important}
+ h1{font-size:38px !important;margin:2px 0 13px !important}
+ .box{font-size:24px !important}
+ .say{font-size:27px !important}
+ .pl{font-size:23px !important;padding:11px 18px !important}
+ .pl em{min-width:150px !important;font-size:22px !important}
+ .pl .why{font-size:21px !important}
+ .svg{max-height:480px !important}
+ #body{gap:16px !important}
+</style>
+<script>
+(function(){
+  function fitSvgs(bd){
+    bd.querySelectorAll('svg').forEach(function(svg){
+      var vb=svg.getAttribute('viewBox');
+      if(!vb) return;
+      var parts=vb.trim().split(/[\s,]+/).map(Number);
+      if(parts.length!==4||parts.some(isNaN)) return;
+      if(!svg.dataset.origVb) svg.dataset.origVb=vb;
+      else parts=svg.dataset.origVb.trim().split(/[\s,]+/).map(Number);
+      try{
+        var bb=svg.getBBox();
+        if(!bb||bb.width<=0||bb.height<=0) return;
+        var pad=10;
+        var nx=Math.min(parts[0], Math.floor(bb.x-pad));
+        var ny=Math.min(parts[1], Math.floor(bb.y-pad));
+        var nr=Math.max(parts[0]+parts[2], Math.ceil(bb.x+bb.width+pad));
+        var nb=Math.max(parts[1]+parts[3], Math.ceil(bb.y+bb.height+pad));
+        svg.setAttribute('viewBox', nx+' '+ny+' '+(nr-nx)+' '+(nb-ny));
+      }catch(e){}
+    });
+  }
+  function fit(){
+    var bd=document.getElementById('body'); if(!bd||!bd.children.length) return;
+    fitSvgs(bd);
+    bd.style.transformOrigin='top center';
+    bd.style.transform='none';
+    var sy=(bd.clientHeight-16)/Math.max(bd.scrollHeight,1);
+    var sx=(bd.clientWidth-16)/Math.max(bd.scrollWidth,1);
+    var sc=Math.min(1,sx,sy);
+    var tgt=(sc<1)?('scale('+sc.toFixed(4)+')'):'none';
+    if(bd.style.transform!==tgt) bd.style.transform=tgt;
+  }
+  window.__mvgFit=fit;
+  function init(){
+    var bd=document.getElementById('body'); if(!bd) return;
+    var rafId=0;
+    try{
+      new MutationObserver(function(){
+        cancelAnimationFrame(rafId);
+        rafId=requestAnimationFrame(fit);
+      }).observe(bd,{childList:true,subtree:true,attributeFilter:['class']});
+    }catch(e){}
+    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- MVG-FIT-END -->
+<!-- MVG-MIDROLL-START -->
+<style id="mvg-midroll-css">
+  .mr-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;width:100%;height:100%;align-items:stretch}
+  .mr-card{border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .mr-p{background:#ecfdf5;border:3px solid #10b981}
+  .mr-l{background:#fff1f2;border:3px solid #f43f5e}
+  .mr-s{background:linear-gradient(165deg,#fffbeb 0%,#e0f2fe 100%);border:3px solid #0284c7;box-shadow:0 8px 22px rgba(2,132,199,.14)}
+  .mr-ct{font-size:23px;font-weight:900;line-height:1.15}
+  .mr-p .mr-ct{color:#065f46}
+  .mr-l .mr-ct{color:#9f1239}
+  .mr-s .mr-ct{color:#0c4a6e}
+  .mr-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .mr-tag{border-radius:12px;padding:9px 10px;font-size:18px;font-weight:900}
+  .mr-tg{background:#d1fae5;border:2px solid #059669;color:#065f46}
+  .mr-tr{background:#ffe4e6;border:2px solid #e11d48;color:#9f1239}
+  .mr-chips{display:flex;gap:8px;width:100%}
+  .mr-cu,.mr-cc{flex:1;border-radius:12px;padding:8px 6px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mr-cu{background:#ffffff;border:2px solid #0284c7;color:#0369a1}
+  .mr-cc{background:#fef3c7;border:2px solid #d97706;color:#92400e}
+  .mr-cta{width:100%;background:#0284c7;color:#fff;border-radius:12px;padding:9px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mr-bob{animation:mrBob 2.6s ease-in-out infinite}
+  .mr-pop{animation:mrPop 2s ease-in-out infinite}
+  .mr-tilt{animation:mrTilt 2.4s ease-in-out infinite;transform-origin:center}
+  .mr-st1{animation:mrSteam 1.8s ease-in-out infinite}
+  .mr-st2{animation:mrSteam 1.8s ease-in-out .5s infinite}
+  .mr-tw{animation:mrTw 1.5s ease-in-out infinite;transform-origin:center}
+  .mr-ar{animation:mrAr 1.4s ease-in-out infinite}
+  @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes mrPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.08) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+  @keyframes mrTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  @keyframes mrSteam{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+  @keyframes mrTw{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  @keyframes mrAr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+</style>
+<script>
+(function(){
+  if (typeof D === 'undefined' || !Array.isArray(D) || !D.length) return;
+  if (D.some(function(x){ return x && x._mvgMidRoll; })) return;
+  var mid = Math.floor(D.length / 2);
+  var bodyHtml =
+    '<div class="mr-grid">' +
+      '<div class="mr-card mr-p">' +
+        '<div class="mr-ct">PRACTICE &amp; FREE NOTES</div>' +
+        '<svg class="mr-bob" width="145" height="145" viewBox="0 0 160 160">' +
+          '<rect x="30" y="24" width="88" height="112" rx="14" fill="#fff" stroke="#059669" stroke-width="5"/>' +
+          '<rect x="30" y="24" width="22" height="112" rx="8" fill="#10b981"/>' +
+          '<line x1="64" y1="54" x2="104" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="76" x2="104" y2="76" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="98" x2="94" y2="98" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<g class="mr-tilt"><rect x="96" y="64" width="18" height="58" rx="4" transform="rotate(32 105 93)" fill="#fbbf24" stroke="#92400e" stroke-width="3.5"/><polygon points="82,118 96,126 80,136" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g>' +
+          '<polygon class="mr-tw" points="132,30 136,40 146,44 136,48 132,58 128,48 118,44 128,40" fill="#f59e0b"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tg">Re-Try Examples</div><div class="mr-tag mr-tg">Free PDF in Description</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-l">' +
+        '<div class="mr-ct">LIKE, SUBSCRIBE &amp; SHARE</div>' +
+        '<svg class="mr-pop" width="150" height="150" viewBox="0 0 160 160">' +
+          '<circle cx="80" cy="84" r="56" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>' +
+          '<path d="M54 78 L54 114 L40 114 L40 78 Z" fill="#e11d48"/>' +
+          '<path d="M58 78 L72 48 C75 41 85 43 85 52 L83 68 L108 68 C116 68 120 75 117 83 L111 106 C109 112 104 115 97 115 L58 115 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path class="mr-tw" d="M122 36 C122 29 131 27 135 33 C139 27 148 29 148 36 C148 45 135 54 135 54 C135 54 122 45 122 36 Z" fill="#f43f5e"/>' +
+          '<circle cx="38" cy="44" r="18" fill="#ef4444" stroke="#fff" stroke-width="3"/>' +
+          '<path d="M38 34 C33 34 30 38 30 43 L30 49 L27 52 L49 52 L46 49 L46 43 C46 38 43 34 38 34 Z" fill="#fff"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tr">Tap Like &amp; Bell</div><div class="mr-tag mr-tr">Share With Friends</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-s">' +
+        '<div class="mr-ct">SUPPORT REAL KNOWLEDGE</div>' +
+        '<svg width="150" height="150" viewBox="0 0 170 170">' +
+          '<path class="mr-st1" d="M64 46 C58 34 72 28 66 16" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="mr-st2" d="M88 44 C82 32 96 26 90 14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 58 L112 58 L104 118 C102 130 92 136 76 136 C60 136 50 130 48 118 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<path d="M111 68 C130 68 134 98 109 102" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="64" cy="86" r="4.5" fill="#78350f"/><circle cx="88" cy="86" r="4.5" fill="#78350f"/>' +
+          '<path d="M66 99 Q76 109 86 99" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="mr-pop"><circle cx="132" cy="120" r="24" fill="#0284c7" stroke="#fff" stroke-width="3.5"/><text x="132" y="127" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">UPI</text></g>' +
+        '</svg>' +
+        '<div class="mr-chips"><div class="mr-cu">UPI LINK</div><div class="mr-cc">BUY ME A COFFEE</div></div>' +
+        '<div class="mr-cta"><span>LINKS IN DESCRIPTION BELOW</span><svg class="mr-ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>' +
+      '</div>' +
+    '</div>';
+  D.splice(mid, 0, {
+    _mvgMidRoll: true,
+    c: D[0].c,
+    t: 'Pause &amp; Practice Time!',
+    b: bodyHtml,
+    n: 'Quick pause right here! Take a moment to practice the examples we just solved, and remember, all free study materials and practice sheets for this class are linked in the description below! If you are enjoying this video, please tap Like, Subscribe to Real Knowledge, and Share it with your friends and classmates. Alright, let us jump right back into the next part!'
+  });
+  if (typeof show === 'function') show(0);
+})();
+</script>
+<!-- MVG-MIDROLL-END -->
+</body>
+</html>

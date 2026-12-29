@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths · Chapter 5 · Class 3: 2 Terms & From End | MoolaVidya Gurukulam</title>
+<style>
+  :root{
+    --bg:#f1f5f9;
+    --stage:#ffffff;
+    --ink:#182840;
+    --muted:#52657d;
+    --blue:#1d63b8;
+    --orange:#e06d1b;
+    --green:#187a4e;
+    --purple:#7342b8;
+    --red:#c93b2b;
+    --gold:#e59d14;
+    --border:#dbe4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#132033;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    user-select:none;
+  }
+  #topbar{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    border-bottom:1px solid #223552;
+  }
+  .brand-pill{
+    color:#ffd269;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:.06em;
+    margin-right:8px;
+    text-transform:uppercase;
+  }
+  button{
+    font:inherit;
+    font-weight:800;
+    border:0;
+    border-radius:999px;
+    padding:7px 14px;
+    background:#ffffff;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s, background .15s;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.sel{background:#ffb83d;color:#182840}
+
+  #wrap{flex:1;position:relative;overflow:hidden}
+  #stage{
+    position:absolute;
+    width:1280px;
+    height:720px;
+    left:50%;
+    top:50%;
+    background:var(--stage);
+    border-radius:22px;
+    padding:18px 34px 20px;
+    transform-origin:center;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:4px;
+  }
+  #tag{
+    display:inline-block;
+    background:#eef5ff;
+    border:2px solid #bfd7f5;
+    color:var(--blue);
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:.07em;
+    padding:4px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .ch-brand{
+    font-size:13px;
+    font-weight:900;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  h1{
+    margin:2px 0 10px;
+    font-size:38px;
+    line-height:1.12;
+    text-align:center;
+    color:var(--ink);
+  }
+  #body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+    min-height:0;
+  }
+  .progress-bar{
+    position:absolute;
+    left:0;
+    bottom:0;
+    height:6px;
+    background:var(--blue);
+    transition:width .25s ease;
+  }
+
+  #note{
+    display:none;
+    text-align:center;
+    background:#fff6cc;
+    color:#3a2f00;
+    padding:9px 18px;
+    font-size:18.5px;
+    font-weight:700;
+    border-top:2px solid #f0d775;
+  }
+  #note.show{display:block}
+  #nav{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    padding:8px 12px;
+    background:#0d1726;
+    border-top:1px solid #223552;
+    color:#e2e8f0;
+  }
+  #pos{min-width:160px;text-align:center;font-weight:800;color:#cbd5e1}
+
+  .rv{transition:opacity .45s ease, transform .75s cubic-bezier(.25,1.25,.45,1);opacity:0;transform:translateY(12px)}
+  .rv.on{opacity:1;transform:none}
+
+  .two{display:flex;gap:22px;align-items:center;justify-content:center}
+  .two>*{flex:1;min-width:0}
+  .center{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+  .box{
+    border-radius:16px;
+    padding:12px 16px;
+    text-align:center;
+    font-size:20px;
+    line-height:1.35;
+    border:2px solid transparent;
+  }
+  .box h3{margin:0 0 6px;font-size:22px}
+  .g{background:#e7f7ed;border-color:#9cd6b5}
+  .y{background:#fff6d6;border-color:#f0ce6e}
+  .p{background:#f2ebfc;border-color:#c6a9ec}
+  .r{background:#fde9e6;border-color:#efaba2}
+  .b{background:#e6f2fc;border-color:#9ec6ec}
+  .o{background:#fff1e6;border-color:#f4a261}
+
+  .say{font-size:22px;text-align:center;line-height:1.35;font-weight:700}
+  .answer{
+    font-size:22px;
+    font-weight:900;
+    background:#ffdf78;
+    border:2px solid #dfa218;
+    border-radius:14px;
+    padding:8px 20px;
+    text-align:center;
+    align-self:center;
+  }
+  .warn{
+    font-size:19px;
+    font-weight:800;
+    background:#fde9e6;
+    border:2px solid #e79990;
+    color:#8e2217;
+    border-radius:12px;
+    padding:8px 16px;
+    text-align:center;
+  }
+
+  .svg{width:100%;max-height:420px}
+  svg text{font-size:19px;text-anchor:middle;font-weight:900;fill:#182840}
+  svg text.sm{font-size:15.5px;fill:#334155}
+  .ax{stroke:#64748b;stroke-width:3}
+  .l2{fill:none;stroke:#e06d1b;stroke-width:4.5;stroke-linecap:round}
+  .l3{fill:none;stroke:#187a4e;stroke-width:4.5;stroke-linecap:round}
+  .soft{fill:#e6f2fc;stroke:#1d63b8;stroke-width:3}
+  .mint{fill:#e7f7ed;stroke:#187a4e;stroke-width:3}
+
+  .proof{flex:2.2!important;display:flex;flex-direction:column;gap:7px}
+  .pl{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    background:#f8fafc;
+    border:1px solid var(--border);
+    border-left:7px solid var(--blue);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:20px;
+    font-weight:700;
+    line-height:1.3;
+  }
+  .pl em{min-width:165px;color:#c0560c;font-weight:900;font-style:normal}
+
+  .quiz{display:flex;flex-direction:column;gap:8px}
+  .q{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#f8fafc;
+    border:2px solid var(--border);
+    border-radius:14px;
+    padding:9px 16px;
+    font-size:21px;
+    font-weight:700;
+    min-height:60px;
+  }
+  .q>b{
+    background:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    min-width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    font-size:17px;
+  }
+  .q span{flex:1}
+  .ans{
+    background:#e7f7ed;
+    border:2px solid #52b788;
+    color:#14532d;
+    border-radius:10px;
+    padding:5px 12px;
+    font-weight:900;
+    max-width:52%;
+    font-size:19px;
+  }
+  .hint{text-align:center;color:var(--muted);font-size:18.5px;font-weight:800}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;line-height:1.1;font-family:Consolas,monospace;font-weight:800}
+  .frac>span:first-child{border-bottom:2.5px solid #182840;padding:0 5px 2px}
+  .frac>span:last-child{padding:2px 5px 0}
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <span class="brand-pill">MoolaVidya Gurukulam · Real Knowledge</span>
+  </div>
+  <div id="wrap">
+    <div id="stage">
+      <div class="stage-head">
+        <div id="tag"></div>
+        <div class="ch-brand">CBSE CLASS 10 · CHAPTER 5: ARITHMETIC PROGRESSIONS (2026–27 SYLLABUS)</div>
+      </div>
+      <h1 id="title"></h1>
+      <div id="body"></div>
+      <div class="progress-bar" id="prog"></div>
+    </div>
+  </div>
+  <div id="note"></div>
+  <div id="nav">
+    <button id="pv">Back</button>
+    <button id="nx">Next</button>
+    <span id="pos"></span>
+    <button id="rp">Replay Slide</button>
+    <button id="tn">Teacher Script (T)</button>
+    <button id="fs">Full Screen</button>
+  </div>
+
+<script>
+const $ = s => document.querySelector(s);
+const names = [
+  "What Is an AP? (Ex 5.1)",
+  "The n-th Term (Ex 5.2)",
+  "2 Terms & From End",
+  "Sum of n Terms (Ex 5.3)",
+  "Word Problems & HOTS",
+  "100/100 Board Booster"
+];
+
+const D_ALL = [
+  {
+    c: 3,
+    t: "Two-Term Puzzle Strategy (Unlock a &amp; d Together!)",
+    b: `
+      <div class="box b" style="max-width:980px;margin:0 auto">
+        <h3>When you know ANY two terms a<sub>p</sub> and a<sub>q</sub>:</h3>
+        <div style="font-size:21px">Write 2 linear equations in <b>a</b> and <b>d</b>, then subtract to eliminate <b>a</b>!</div>
+      </div>
+      <div class="proof" style="flex:none!important;max-width:980px;margin:0 auto;width:100%">
+        <div class="rv pl" data-s="1"><em>Step 1: Equation (1)</em><span>a<sub>p</sub> = a + (p &minus; 1)d</span></div>
+        <div class="rv pl" data-s="2"><em>Step 2: Equation (2)</em><span>a<sub>q</sub> = a + (q &minus; 1)d</span></div>
+        <div class="rv pl" data-s="3"><em>Step 3: Subtract</em><span>(Eq 2) &minus; (Eq 1) kills <b>a</b> instantly and gives <b>d</b>!</span></div>
+        <div class="rv pl" data-s="4"><em>Step 4: Plug Back</em><span>Put <b>d</b> into Eq (1) to find <b>a</b>. Now you know the entire AP!</span></div>
+      </div>
+    `,
+    n: "Slide 1: Strategy for finding an AP from two given terms."
+  },
+  {
+    c: 3,
+    t: "Easy Level (NCERT Ex 5.2 Q16): Build AP From Conditions",
+    b: `
+      <div class="box b"><b>Question:</b> Determine the AP whose <b>3rd term is 16</b> and the <b>7th term exceeds the 5th term by 12</b>.</div>
+      <div class="proof" style="flex:none!important">
+        <div class="rv pl" data-s="1"><em>Condition 2 First!</em><span>a<sub>7</sub> &minus; a<sub>5</sub> = 12 &rArr; (a + 6d) &minus; (a + 4d) = 12 &rArr; 2d = 12 &rArr; <b>d = 6</b></span></div>
+        <div class="rv pl" data-s="2"><em>Use Condition 1</em><span>a<sub>3</sub> = 16 &rArr; a + 2d = 16</span></div>
+        <div class="rv pl" data-s="3"><em>Substitute d = 6</em><span>a + 2(6) = 16 &rArr; a + 12 = 16 &rArr; <b>a = 4</b></span></div>
+        <div class="rv pl" data-s="4"><em>Write the AP</em><span>4, &nbsp; 4 + 6 = 10, &nbsp; 10 + 6 = 16, &nbsp; 16 + 6 = 22, ...</span></div>
+      </div>
+      <div class="rv answer" data-s="5">The AP is 4, 10, 16, 22, ...</div>
+    `,
+    n: "Slide 2: Easy worked example determining the AP from Ex 5.2 Q16."
+  },
+  {
+    c: 3,
+    t: "Medium Level (NCERT Ex 5.2 Q7): Find 31st Term From a<sub>11</sub> &amp; a<sub>16</sub>",
+    b: `
+      <div class="box b"><b>Question:</b> Find the <b>31st term</b> of an AP whose <b>11th term is 38</b> and <b>16th term is 73</b>.</div>
+      <div class="proof" style="flex:none!important">
+        <div class="rv pl" data-s="1"><em>Write Equations</em><span>a + 10d = 38 &nbsp; ...(1) &nbsp;&nbsp; and &nbsp;&nbsp; a + 15d = 73 &nbsp; ...(2)</span></div>
+        <div class="rv pl" data-s="2"><em>Subtract (2) &minus; (1)</em><span>(a + 15d) &minus; (a + 10d) = 73 &minus; 38 &rArr; 5d = 35 &rArr; <b>d = 7</b></span></div>
+        <div class="rv pl" data-s="3"><em>Find a from (1)</em><span>a + 10(7) = 38 &rArr; a + 70 = 38 &rArr; a = 38 &minus; 70 = <b>&minus;32</b></span></div>
+        <div class="rv pl" data-s="4"><em>Find a<sub>31</sub></em><span>a<sub>31</sub> = a + 30d = &minus;32 + 30(7) = &minus;32 + 210 = <b>178</b></span></div>
+      </div>
+    `,
+    n: "Slide 3: Medium worked example Ex 5.2 Q7 finding 31st term."
+  },
+  {
+    c: 3,
+    t: "Hard Level (NCERT Ex 5.2 Q9): Which Term Is Zero?",
+    b: `
+      <div class="box b"><b>Question:</b> If the <b>3rd</b> and <b>9th</b> terms of an AP are <b>4</b> and <b>&minus;8</b> respectively, which term of this AP is <b>0</b>?</div>
+      <div class="proof" style="flex:none!important">
+        <div class="rv pl" data-s="1"><em>Write Equations</em><span>a + 2d = 4 &nbsp; ...(1) &nbsp;&nbsp; and &nbsp;&nbsp; a + 8d = &minus;8 &nbsp; ...(2)</span></div>
+        <div class="rv pl" data-s="2"><em>Subtract (2) &minus; (1)</em><span>6d = &minus;8 &minus; 4 = &minus;12 &rArr; <b>d = &minus;2</b></span></div>
+        <div class="rv pl" data-s="3"><em>Find a from (1)</em><span>a + 2(&minus;2) = 4 &rArr; a &minus; 4 = 4 &rArr; <b>a = 8</b></span></div>
+        <div class="rv pl" data-s="4"><em>Set a<sub>n</sub> = 0</em><span>8 + (n &minus; 1)(&minus;2) = 0 &rArr; &minus;2(n &minus; 1) = &minus;8 &rArr; n &minus; 1 = 4 &rArr; <b>n = 5 (5th term)</b></span></div>
+      </div>
+    `,
+    n: "Slide 4: Hard worked example Ex 5.2 Q9 finding which term is zero."
+  },
+  {
+    c: 3,
+    t: "Shortcut Trick: n-th Term From the END!",
+    b: `
+      <div class="two">
+        <div class="center">
+          <svg viewBox="0 0 380 200" class="svg">
+            <line x1="25" y1="120" x2="355" y2="120" class="ax"/>
+            <circle cx="50" cy="120" r="18" class="soft"/><text x="50" y="126">a</text>
+            <circle cx="135" cy="120" r="18" class="soft"/><text x="135" y="126" class="sm">a+d</text>
+            <text x="195" y="126">...</text>
+            <circle cx="255" cy="120" r="18" class="mint"/><text x="255" y="126" class="sm">l&minus;d</text>
+            <circle cx="335" cy="120" r="18" class="mint"/><text x="335" y="126">l</text>
+            <path d="M50 96 Q92 55 135 96" class="l2 rv" data-s="1"/><text x="92" y="64" class="sm rv" data-s="1">Forward: +d</text>
+            <path d="M335 96 Q295 55 255 96" class="l3 rv" data-s="2"/><text x="295" y="64" class="sm rv" data-s="2">Reverse: &minus;d</text>
+            <text x="335" y="160" class="sm">Last</text>
+            <text x="255" y="160" class="sm">2nd last</text>
+          </svg>
+        </div>
+        <div class="proof">
+          <div class="rv pl" data-s="1"><em>Going Forward</em><span>Start at <b>a</b> and add <b>+d</b> each step.</span></div>
+          <div class="rv pl" data-s="2"><em>Going Backward</em><span>Start at last term <b>l</b> and subtract <b>&minus;d</b> each step!</span></div>
+          <div class="rv pl" data-s="3"><em>Magic Formula</em><span>n-th term from END = <b>l &minus; (n &minus; 1)d</b></span></div>
+          <div class="rv pl" data-s="4"><em>Trap Alert</em><span>Keep <b>d = a<sub>2</sub> &minus; a<sub>1</sub></b> as usual; the minus sign is already in the formula!</span></div>
+        </div>
+      </div>
+    `,
+    n: "Slide 5: Deriving the n-th term from the end formula l - (n-1)d."
+  },
+  {
+    c: 3,
+    t: "Medium Level (NCERT Ex 5.2 Q17): 20th Term From the End",
+    b: `
+      <div class="box b"><b>Question:</b> Find the <b>20th term from the last term</b> of the AP: <b>3, 8, 13, ..., 253</b>.</div>
+      <div class="proof" style="flex:none!important">
+        <div class="rv pl" data-s="1"><em>Extract Values</em><span>Last term <b>l = 253</b>, &nbsp; d = 8 &minus; 3 = <b>5</b>, &nbsp; n = <b>20</b></span></div>
+        <div class="rv pl" data-s="2"><em>Name Formula</em><span>n-th term from end = <b>l &minus; (n &minus; 1)d</b></span></div>
+        <div class="rv pl" data-s="3"><em>Substitute</em><span>20th term from end = 253 &minus; (20 &minus; 1) &times; 5 = 253 &minus; 19 &times; 5</span></div>
+        <div class="rv pl" data-s="4"><em>Calculate</em><span>253 &minus; 95 = <b>158</b></span></div>
+      </div>
+      <div class="rv answer" data-s="5">20th term from the end = 158!</div>
+    `,
+    n: "Slide 6: Medium worked example Ex 5.2 Q17 finding 20th term from the end."
+  },
+  {
+    c: 3,
+    t: "Hard Level (NCERT Ex 5.2 Q13): 3-Digit Numbers Divisible by 7",
+    b: `
+      <div class="box b"><b>Question:</b> How many <b>3-digit numbers</b> are divisible by <b>7</b>?</div>
+      <div class="proof" style="flex:none!important">
+        <div class="rv pl" data-s="1"><em>Find First (a)</em><span>Smallest 3-digit is 100. 100 = 7(14) + 2 &rArr; Add (7 &minus; 2) = 5 &rArr; <b>a = 105</b></span></div>
+        <div class="rv pl" data-s="2"><em>Find Last (a<sub>n</sub>)</em><span>Largest 3-digit is 999. 999 = 7(142) + 5 &rArr; Subtract 5 &rArr; <b>a<sub>n</sub> = 994</b></span></div>
+        <div class="rv pl" data-s="3"><em>Plug Into Formula</em><span>AP: 105, 112, ..., 994 (d = 7). &nbsp; 994 = 105 + (n &minus; 1)7</span></div>
+        <div class="rv pl" data-s="4"><em>Solve for n</em><span>889 = 7(n &minus; 1) &rArr; n &minus; 1 = <span class="frac"><span>889</span><span>7</span></span> = 127 &rArr; <b>n = 128</b></span></div>
+      </div>
+    `,
+    n: "Slide 7: Hard worked example Ex 5.2 Q13 counting 3-digit numbers divisible by 7."
+  },
+  {
+    c: 3,
+    t: "Very Hard / HOTS: Middle Term(s) of a Finite AP",
+    b: `
+      <div class="box b"><b>Question (Board PYQ):</b> Find the <b>middle term</b> of the finite AP: <b>6, 13, 20, ..., 216</b>.</div>
+      <div class="proof" style="flex:none!important">
+        <div class="rv pl" data-s="1"><em>Find Total Terms n</em><span>a = 6, d = 7, a<sub>n</sub> = 216 &rArr; 216 = 6 + (n &minus; 1)7 &rArr; 210 = 7(n &minus; 1) &rArr; <b>n = 31</b></span></div>
+        <div class="rv pl" data-s="2"><em>Odd vs Even Rule</em><span>n = 31 is <b>ODD</b> &rArr; 1 middle term at position <span class="frac"><span>n + 1</span><span>2</span></span> = <span class="frac"><span>31 + 1</span><span>2</span></span> = <b>16th term</b>!</span></div>
+        <div class="rv pl" data-s="3"><em>Calculate a<sub>16</sub></em><span>a<sub>16</sub> = a + 15d = 6 + 15(7) = 6 + 105 = <b>111</b></span></div>
+      </div>
+      <div class="rv answer" data-s="4">Note: If n is EVEN, there are TWO middle terms: <span class="frac"><span>n</span><span>2</span></span>th and (<span class="frac"><span>n</span><span>2</span></span> + 1)th!</div>
+    `,
+    n: "Slide 8: HOTS middle term of a finite AP."
+  },
+  {
+    c: 3,
+    t: "1-Mark MCQ &amp; Assertion-Reason Traps (Class 3)",
+    b: `
+      <div class="two">
+        <div class="box y">
+          <h3>Famous 1-Mark MCQ Traps</h3>
+          <div style="text-align:left;font-size:19px;line-height:1.55">
+            <div class="rv" data-s="1"><b>1.</b> In l &minus; (n &minus; 1)d, keep d = a<sub>2</sub> &minus; a<sub>1</sub>. Do NOT negate d twice!</div>
+            <div class="rv" data-s="2"><b>2.</b> How many 2-digit numbers are divisible by 3? (12 to 99 &rArr; <b>30</b>).</div>
+            <div class="rv" data-s="3"><b>3.</b> 1st term from end = l; 2nd term from end = l &minus; d.</div>
+          </div>
+        </div>
+        <div class="box p">
+          <h3>Assertion-Reason (Q19/Q20 Style)</h3>
+          <div style="text-align:left;font-size:19px;line-height:1.5">
+            <div class="rv" data-s="4"><b>A:</b> 10th term from end of 4, 9, 14, ..., 254 is 209. <b>(254 &minus; 9(5) = 209 &rArr; True!)</b></div>
+            <div class="rv" data-s="4"><b>R:</b> The n-th term from the end of an AP is l &minus; (n &minus; 1)d. <b>(True!)</b></div>
+            <div class="rv" data-s="5" style="margin-top:8px;color:#14532d"><b>Answer: Option (A)</b> &mdash; Both true and R explains A!</div>
+          </div>
+        </div>
+      </div>
+    `,
+    n: "Slide 9: 1-Mark MCQ traps and Assertion-Reason question for Class 3."
+  },
+  {
+    c: 3,
+    t: "Your Turn! Pause &amp; Solve All 4 Questions",
+    b: `
+      <div class="quiz">
+        <div class="q" onclick="this.querySelector('.ans').classList.toggle('on')"><b>1</b><span><b>Easy:</b> An AP has 50 terms, a<sub>3</sub> = 12 and a<sub>50</sub> = 106. Find a<sub>29</sub>.</span><span class="ans rv" data-s="9">64</span></div>
+        <div class="q" onclick="this.querySelector('.ans').classList.toggle('on')"><b>2</b><span><b>Medium:</b> Find the 11th term from the end of 10, 7, 4, ..., &minus;62.</span><span class="ans rv" data-s="9">&minus;32</span></div>
+        <div class="q" onclick="this.querySelector('.ans').classList.toggle('on')"><b>3</b><span><b>Hard:</b> How many multiples of 4 lie between 10 and 250?</span><span class="ans rv" data-s="9">60</span></div>
+        <div class="q" onclick="this.querySelector('.ans').classList.toggle('on')"><b>4</b><span><b>HOTS:</b> Find the middle term of the AP: 7, 13, 19, ..., 241.</span><span class="ans rv" data-s="9">124 (20th term)</span></div>
+      </div>
+      <div class="hint">Pause the video and solve all 4 cleanly! Click any row to peek, or continue for full solutions.</div>
+    `,
+    n: "Slide 10: Your Turn pause and solve all 4 questions."
+  },
+  {
+    c: 3,
+    t: "Your Turn Solutions Q1 &amp; Q2 (Step-by-Step)",
+    b: `
+      <div class="two">
+        <div class="box g">
+          <h3>Q1: a<sub>3</sub> = 12, a<sub>50</sub> = 106 &rarr; a<sub>29</sub></h3>
+          <div style="text-align:left;font-size:19px;line-height:1.55">
+            <div class="rv" data-s="1">a + 2d = 12 ...(1); &nbsp; a + 49d = 106 ...(2)</div>
+            <div class="rv" data-s="2">Subtract: 47d = 94 &rArr; <b>d = 2</b></div>
+            <div class="rv" data-s="2">a + 2(2) = 12 &rArr; <b>a = 8</b></div>
+            <div class="rv" data-s="3">a<sub>29</sub> = 8 + 28(2) = 8 + 56 = <b>64</b></div>
+          </div>
+        </div>
+        <div class="box b">
+          <h3>Q2: 11th from end of 10, 7, ..., &minus;62</h3>
+          <div style="text-align:left;font-size:19px;line-height:1.55">
+            <div class="rv" data-s="3">l = &minus;62, &nbsp; d = 7 &minus; 10 = <b>&minus;3</b>, &nbsp; n = 11</div>
+            <div class="rv" data-s="4">l &minus; (n &minus; 1)d = &minus;62 &minus; 10(&minus;3)</div>
+            <div class="rv" data-s="5">= &minus;62 + 30 = <b>&minus;32</b></div>
+          </div>
+        </div>
+      </div>
+    `,
+    n: "Slide 11: Step-by-step solutions for Your Turn Q1 and Q2."
+  },
+  {
+    c: 3,
+    t: "Your Turn Solutions Q3 &amp; Q4 + Wrap-Up!",
+    b: `
+      <div class="two">
+        <div class="box r">
+          <h3>Q3: Multiples of 4 in (10, 250)</h3>
+          <div style="text-align:left;font-size:19px;line-height:1.55">
+            <div class="rv" data-s="1">AP: 12, 16, 20, ..., 248 (a = 12, d = 4)</div>
+            <div class="rv" data-s="2">248 = 12 + (n &minus; 1)4 &rArr; 236 = 4(n &minus; 1)</div>
+            <div class="rv" data-s="3">n &minus; 1 = 59 &rArr; <b>n = 60</b></div>
+          </div>
+        </div>
+        <div class="box p">
+          <h3>Q4: Middle of 7, 13, 19, ..., 241</h3>
+          <div style="text-align:left;font-size:19px;line-height:1.55">
+            <div class="rv" data-s="3">241 = 7 + (n &minus; 1)6 &rArr; 234 = 6(n &minus; 1) &rArr; <b>n = 40</b></div>
+            <div class="rv" data-s="4">Even n &rArr; 20th &amp; 21st terms!</div>
+            <div class="rv" data-s="5">a<sub>20</sub> = 7 + 19(6) = <b>121</b>; &nbsp; a<sub>21</sub> = <b>127</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="rv say" data-s="6">Great work! Next up in Class 4: Sum of n Terms (S<sub>n</sub>) &amp; Gauss's Rainbow Trick!</div>
+    `,
+    n: "Slide 12: Step-by-step solutions for Your Turn Q3 and Q4 plus wrap-up."
+  }
+];
+
+const D = D_ALL.filter(d => d.c === 3);
+let i = 0, step = 0, max = 0;
+
+function show(n, s = 0){
+  i = Math.max(0, Math.min(D.length - 1, n));
+  const d = D[i];
+  $('#tag').textContent = `CLASS ${d.c} · ${names[d.c - 1]}`;
+  $('#title').innerHTML = d.t;
+  $('#body').innerHTML = d.b;
+  $('#note').textContent = 'Teacher Script: ' + d.n;
+  $('#prog').style.width = (((i + 1) / D.length) * 100) + '%';
+
+  max = Math.max(0, ...[...document.querySelectorAll('#body [data-s]')].map(e => +e.dataset.s).filter(v => v !== 9));
+  step = s < 0 ? max : s;
+  $('#stage').offsetWidth;
+  apply();
+  document.querySelectorAll('#topbar [data-c]').forEach(b => b.classList.toggle('sel', +b.dataset.c === d.c));
+}
+
+function apply(){
+  document.querySelectorAll('#body [data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s !== 9 && +e.dataset.s <= step));
+  $('#pos').textContent = `Slide ${i + 1}/${D.length} · Step ${step}/${max}`;
+}
+
+const next = () => { if(step < max){ step++; apply(); } else if(i < D.length - 1) show(i + 1); };
+const prev = () => { if(step > 0){ step--; apply(); } else if(i > 0) show(i - 1, -1); };
+
+function fit(){
+  const w = $('#wrap');
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(w.clientWidth / 1296, w.clientHeight / 736)})`;
+}
+
+names.forEach((n, k) => {
+  if(k + 1 !== 3) return;
+  const b = document.createElement('button');
+  b.dataset.c = k + 1;
+  b.textContent = `${k + 1}. ${n}`;
+  b.onclick = () => { show(D.findIndex(d => d.c === k + 1)); b.blur(); };
+  $('#topbar').append(b);
+});
+
+$('#nx').onclick = next;
+$('#pv').onclick = prev;
+$('#rp').onclick = () => show(i);
+$('#tn').onclick = () => { $('#note').classList.toggle('show'); fit(); };
+$('#fs').onclick = () => document.documentElement.requestFullscreen?.().catch(() => {});
+$('#stage').onclick = next;
+
+addEventListener('keydown', e => {
+  if(['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft', 'PageUp'].includes(e.key)) prev();
+  else if(e.key.toLowerCase() === 't') $('#tn').click();
+});
+addEventListener('resize', fit);
+fit();
+show(0);
+</script>
+<!-- MVG-FIT-START: size-up + overflow guard (injected enhancement) -->
+<style id="mvg-bump">
+ :root{--muted:#334155 !important}
+ .why{color:#1e293b !important}
+ h1{font-size:38px !important;margin:2px 0 13px !important}
+ .box{font-size:24px !important}
+ .say{font-size:27px !important}
+ .pl{font-size:23px !important;padding:11px 18px !important}
+ .pl em{min-width:150px !important;font-size:22px !important}
+ .pl .why{font-size:21px !important}
+ .svg{max-height:480px !important}
+ #body{gap:16px !important}
+</style>
+<script>
+(function(){
+  function fitSvgs(bd){
+    bd.querySelectorAll('svg').forEach(function(svg){
+      var vb=svg.getAttribute('viewBox');
+      if(!vb) return;
+      var parts=vb.trim().split(/[\s,]+/).map(Number);
+      if(parts.length!==4||parts.some(isNaN)) return;
+      if(!svg.dataset.origVb) svg.dataset.origVb=vb;
+      else parts=svg.dataset.origVb.trim().split(/[\s,]+/).map(Number);
+      try{
+        var bb=svg.getBBox();
+        if(!bb||bb.width<=0||bb.height<=0) return;
+        var pad=10;
+        var nx=Math.min(parts[0], Math.floor(bb.x-pad));
+        var ny=Math.min(parts[1], Math.floor(bb.y-pad));
+        var nr=Math.max(parts[0]+parts[2], Math.ceil(bb.x+bb.width+pad));
+        var nb=Math.max(parts[1]+parts[3], Math.ceil(bb.y+bb.height+pad));
+        svg.setAttribute('viewBox', nx+' '+ny+' '+(nr-nx)+' '+(nb-ny));
+      }catch(e){}
+    });
+  }
+  function fit(){
+    var bd=document.getElementById('body'); if(!bd||!bd.children.length) return;
+    fitSvgs(bd);
+    bd.style.transformOrigin='top center';
+    bd.style.transform='none';
+    var sy=(bd.clientHeight-16)/Math.max(bd.scrollHeight,1);
+    var sx=(bd.clientWidth-16)/Math.max(bd.scrollWidth,1);
+    var sc=Math.min(1,sx,sy);
+    var tgt=(sc<1)?('scale('+sc.toFixed(4)+')'):'none';
+    if(bd.style.transform!==tgt) bd.style.transform=tgt;
+  }
+  window.__mvgFit=fit;
+  function init(){
+    var bd=document.getElementById('body'); if(!bd) return;
+    var rafId=0;
+    try{
+      new MutationObserver(function(){
+        cancelAnimationFrame(rafId);
+        rafId=requestAnimationFrame(fit);
+      }).observe(bd,{childList:true,subtree:true,attributeFilter:['class']});
+    }catch(e){}
+    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- MVG-FIT-END -->
+<!-- MVG-MIDROLL-START -->
+<style id="mvg-midroll-css">
+  .mr-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;width:100%;height:100%;align-items:stretch}
+  .mr-card{border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .mr-p{background:#ecfdf5;border:3px solid #10b981}
+  .mr-l{background:#fff1f2;border:3px solid #f43f5e}
+  .mr-s{background:linear-gradient(165deg,#fffbeb 0%,#e0f2fe 100%);border:3px solid #0284c7;box-shadow:0 8px 22px rgba(2,132,199,.14)}
+  .mr-ct{font-size:23px;font-weight:900;line-height:1.15}
+  .mr-p .mr-ct{color:#065f46}
+  .mr-l .mr-ct{color:#9f1239}
+  .mr-s .mr-ct{color:#0c4a6e}
+  .mr-tags{display:flex;flex-direction:column;gap:8px;width:100%}
+  .mr-tag{border-radius:12px;padding:9px 10px;font-size:18px;font-weight:900}
+  .mr-tg{background:#d1fae5;border:2px solid #059669;color:#065f46}
+  .mr-tr{background:#ffe4e6;border:2px solid #e11d48;color:#9f1239}
+  .mr-chips{display:flex;gap:8px;width:100%}
+  .mr-cu,.mr-cc{flex:1;border-radius:12px;padding:8px 6px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .mr-cu{background:#ffffff;border:2px solid #0284c7;color:#0369a1}
+  .mr-cc{background:#fef3c7;border:2px solid #d97706;color:#92400e}
+  .mr-cta{width:100%;background:#0284c7;color:#fff;border-radius:12px;padding:9px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mr-bob{animation:mrBob 2.6s ease-in-out infinite}
+  .mr-pop{animation:mrPop 2s ease-in-out infinite}
+  .mr-tilt{animation:mrTilt 2.4s ease-in-out infinite;transform-origin:center}
+  .mr-st1{animation:mrSteam 1.8s ease-in-out infinite}
+  .mr-st2{animation:mrSteam 1.8s ease-in-out .5s infinite}
+  .mr-tw{animation:mrTw 1.5s ease-in-out infinite;transform-origin:center}
+  .mr-ar{animation:mrAr 1.4s ease-in-out infinite}
+  @keyframes mrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes mrPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.08) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+  @keyframes mrTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  @keyframes mrSteam{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-7px);opacity:1}100%{transform:translateY(-14px);opacity:.25}}
+  @keyframes mrTw{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+  @keyframes mrAr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+</style>
+<script>
+(function(){
+  if (typeof D === 'undefined' || !Array.isArray(D) || !D.length) return;
+  if (D.some(function(x){ return x && x._mvgMidRoll; })) return;
+  var mid = Math.floor(D.length / 2);
+  var bodyHtml =
+    '<div class="mr-grid">' +
+      '<div class="mr-card mr-p">' +
+        '<div class="mr-ct">PRACTICE &amp; FREE NOTES</div>' +
+        '<svg class="mr-bob" width="145" height="145" viewBox="0 0 160 160">' +
+          '<rect x="30" y="24" width="88" height="112" rx="14" fill="#fff" stroke="#059669" stroke-width="5"/>' +
+          '<rect x="30" y="24" width="22" height="112" rx="8" fill="#10b981"/>' +
+          '<line x1="64" y1="54" x2="104" y2="54" stroke="#059669" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="76" x2="104" y2="76" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="98" x2="94" y2="98" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>' +
+          '<g class="mr-tilt"><rect x="96" y="64" width="18" height="58" rx="4" transform="rotate(32 105 93)" fill="#fbbf24" stroke="#92400e" stroke-width="3.5"/><polygon points="82,118 96,126 80,136" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g>' +
+          '<polygon class="mr-tw" points="132,30 136,40 146,44 136,48 132,58 128,48 118,44 128,40" fill="#f59e0b"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tg">Re-Try Examples</div><div class="mr-tag mr-tg">Free PDF in Description</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-l">' +
+        '<div class="mr-ct">LIKE, SUBSCRIBE &amp; SHARE</div>' +
+        '<svg class="mr-pop" width="150" height="150" viewBox="0 0 160 160">' +
+          '<circle cx="80" cy="84" r="56" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>' +
+          '<path d="M54 78 L54 114 L40 114 L40 78 Z" fill="#e11d48"/>' +
+          '<path d="M58 78 L72 48 C75 41 85 43 85 52 L83 68 L108 68 C116 68 120 75 117 83 L111 106 C109 112 104 115 97 115 L58 115 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path class="mr-tw" d="M122 36 C122 29 131 27 135 33 C139 27 148 29 148 36 C148 45 135 54 135 54 C135 54 122 45 122 36 Z" fill="#f43f5e"/>' +
+          '<circle cx="38" cy="44" r="18" fill="#ef4444" stroke="#fff" stroke-width="3"/>' +
+          '<path d="M38 34 C33 34 30 38 30 43 L30 49 L27 52 L49 52 L46 49 L46 43 C46 38 43 34 38 34 Z" fill="#fff"/>' +
+        '</svg>' +
+        '<div class="mr-tags"><div class="mr-tag mr-tr">Tap Like &amp; Bell</div><div class="mr-tag mr-tr">Share With Friends</div></div>' +
+      '</div>' +
+      '<div class="mr-card mr-s">' +
+        '<div class="mr-ct">SUPPORT REAL KNOWLEDGE</div>' +
+        '<svg width="150" height="150" viewBox="0 0 170 170">' +
+          '<path class="mr-st1" d="M64 46 C58 34 72 28 66 16" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="mr-st2" d="M88 44 C82 32 96 26 90 14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 58 L112 58 L104 118 C102 130 92 136 76 136 C60 136 50 130 48 118 Z" fill="#fbbf24" stroke="#92400e" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<path d="M111 68 C130 68 134 98 109 102" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="64" cy="86" r="4.5" fill="#78350f"/><circle cx="88" cy="86" r="4.5" fill="#78350f"/>' +
+          '<path d="M66 99 Q76 109 86 99" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="mr-pop"><circle cx="132" cy="120" r="24" fill="#0284c7" stroke="#fff" stroke-width="3.5"/><text x="132" y="127" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">UPI</text></g>' +
+        '</svg>' +
+        '<div class="mr-chips"><div class="mr-cu">UPI LINK</div><div class="mr-cc">BUY ME A COFFEE</div></div>' +
+        '<div class="mr-cta"><span>LINKS IN DESCRIPTION BELOW</span><svg class="mr-ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>' +
+      '</div>' +
+    '</div>';
+  D.splice(mid, 0, {
+    _mvgMidRoll: true,
+    c: D[0].c,
+    t: 'Pause &amp; Practice Time!',
+    b: bodyHtml,
+    n: 'Quick pause right here! Take a moment to practice the examples we just solved, and remember, all free study materials and practice sheets for this class are linked in the description below! If you are enjoying this video, please tap Like, Subscribe to Real Knowledge, and Share it with your friends and classmates. Alright, let us jump right back into the next part!'
+  });
+  if (typeof show === 'function') show(0);
+})();
+</script>
+<!-- MVG-MIDROLL-END -->
+</body>
+</html>
